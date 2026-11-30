@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-11-29T15:29:27+00:00",
+ "generated_at": "2026-11-30T19:01:48+00:00",
  "season": "Season 1, 2026",
  "base_game": "Modern Warfare 4",
  "source": "wzstats.gg",
- "previous_generated_at": "2026-11-28T15:27:35+00:00",
+ "previous_generated_at": "2026-11-29T15:29:27+00:00",
  "warnings": [],
  "changes": [
   {
@@ -127,6 +127,27 @@
   },
   {
    "mode": "battle_royale",
+   "weapon": "TYPE 73",
+   "kind": "sube",
+   "from": "D",
+   "to": "A"
+  },
+  {
+   "mode": "battle_royale",
+   "weapon": "ORIS 8.6",
+   "kind": "sube",
+   "from": "D",
+   "to": "A"
+  },
+  {
+   "mode": "battle_royale",
+   "weapon": "MAR-9",
+   "kind": "sube",
+   "from": "D",
+   "to": "A"
+  },
+  {
+   "mode": "battle_royale",
    "weapon": "SIGNAL 50",
    "kind": "sube",
    "from": "C",
@@ -154,6 +175,13 @@
    "mode": "battle_royale",
    "weapon": "KASTOV 762",
    "kind": "entra",
+   "to": "C"
+  },
+  {
+   "mode": "battle_royale",
+   "weapon": "SANG 9MM",
+   "kind": "sube",
+   "from": "D",
    "to": "C"
   },
   {
@@ -238,7 +266,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "WZ.55 STRIGA",
@@ -292,7 +320,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "MOSIN-NAGANT",
@@ -364,7 +392,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "X-58 NYX",
@@ -418,7 +446,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "ASTAROTH .57",
@@ -490,7 +518,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "APOC-338",
@@ -598,7 +626,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "WARLORD",
@@ -5275,7 +5303,7 @@
      "tags": [
       "Marksman"
      ],
-     "image": "",
+     "image": "https://img.wzstats.gg/mar-9-mw4_version1/gunFullDisplay",
      "desde": "2026-11-06"
     },
     {
@@ -5347,7 +5375,7 @@
      "tags": [
       "LMG"
      ],
-     "image": "",
+     "image": "https://img.wzstats.gg/type-73-mw4_version1/gunFullDisplay",
      "desde": "2026-11-06"
     },
     {
@@ -5814,7 +5842,7 @@
      ],
      "weapon_type": "LMG",
      "tags": [],
-     "image": "",
+     "image": "https://img.wzstats.gg/type-73-mw4_version1/gunFullDisplay",
      "desde": "2026-11-06"
     },
     {
@@ -5830,7 +5858,7 @@
      ],
      "weapon_type": "Marksman",
      "tags": [],
-     "image": "",
+     "image": "https://img.wzstats.gg/mar-9-mw4_version1/gunFullDisplay",
      "desde": "2026-11-06"
     },
     {
@@ -7333,7 +7361,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/kastov-762-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "VEL 46",
@@ -7351,7 +7379,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "M4",
@@ -7369,7 +7397,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "CSG-35",
@@ -7441,7 +7469,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "ASTAROTH .57",
@@ -7513,7 +7541,25 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
+    },
+    {
+     "name": "FINN LMG",
+     "slug": "finn-lmg-mw4",
+     "tier": "A",
+     "positions": [
+      {
+       "range": "Long Range",
+       "rank": 9,
+       "role": "largo"
+      }
+     ],
+     "weapon_type": "LMG",
+     "tags": [
+      "LMG"
+     ],
+     "image": "https://img.wzstats.gg/finn-lmg-mw4_version1/gunFullDisplay",
+     "desde": "2026-11-06"
     },
     {
      "name": "APOC-338",
@@ -7522,7 +7568,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 9,
+       "rank": 10,
        "role": "largo"
       }
      ],
@@ -7540,7 +7586,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 10,
+       "rank": 11,
        "role": "largo"
       }
      ],
@@ -7552,13 +7598,13 @@
      "desde": "2026-11-06"
     },
     {
-     "name": "FINN LMG",
-     "slug": "finn-lmg-mw4",
+     "name": "TYPE 73",
+     "slug": "type-73-mw4",
      "tier": "A",
      "positions": [
       {
        "range": "Long Range",
-       "rank": 11,
+       "rank": 12,
        "role": "largo"
       }
      ],
@@ -7566,8 +7612,8 @@
      "tags": [
       "LMG"
      ],
-     "image": "https://img.wzstats.gg/finn-lmg-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-06"
+     "image": "https://img.wzstats.gg/type-73-mw4_version1/gunFullDisplay",
+     "desde": "2026-11-30"
     },
     {
      "name": "KRAIT P68",
@@ -7606,6 +7652,42 @@
      "desde": "2026-11-06"
     },
     {
+     "name": "ORIS 8.6",
+     "slug": "oris-86-mw4",
+     "tier": "A",
+     "positions": [
+      {
+       "range": "Long Range",
+       "rank": 13,
+       "role": "largo"
+      }
+     ],
+     "weapon_type": "Marksman",
+     "tags": [
+      "Marksman"
+     ],
+     "image": "https://img.wzstats.gg/oris-86-mw4_version1/gunFullDisplay",
+     "desde": "2026-11-30"
+    },
+    {
+     "name": "MAR-9",
+     "slug": "mar-9-mw4",
+     "tier": "A",
+     "positions": [
+      {
+       "range": "Long Range",
+       "rank": 14,
+       "role": "largo"
+      }
+     ],
+     "weapon_type": "Marksman",
+     "tags": [
+      "Marksman"
+     ],
+     "image": "https://img.wzstats.gg/mar-9-mw4_version1/gunFullDisplay",
+     "desde": "2026-11-30"
+    },
+    {
      "name": "SIGNAL 50",
      "slug": "signal-50-mw4",
      "tier": "A",
@@ -7621,7 +7703,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-29"
+     "desde": "2026-11-30"
     },
     {
      "name": "WARLORD",
@@ -7648,7 +7730,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 12,
+       "rank": 15,
        "role": "largo"
       }
      ],
@@ -7684,7 +7766,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 13,
+       "rank": 16,
        "role": "largo"
       }
      ],
@@ -7720,7 +7802,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 14,
+       "rank": 17,
        "role": "largo"
       }
      ],
@@ -7792,7 +7874,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 15,
+       "rank": 18,
        "role": "largo"
       }
      ],
@@ -7828,7 +7910,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 16,
+       "rank": 19,
        "role": "largo"
       }
      ],
@@ -7864,7 +7946,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 17,
+       "rank": 20,
        "role": "largo"
       }
      ],
@@ -7900,7 +7982,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 18,
+       "rank": 21,
        "role": "largo"
       }
      ],
@@ -7918,7 +8000,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 19,
+       "rank": 22,
        "role": "largo"
       }
      ],
@@ -7936,7 +8018,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 20,
+       "rank": 23,
        "role": "largo"
       }
      ],
@@ -7954,7 +8036,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 21,
+       "rank": 24,
        "role": "largo"
       }
      ],
@@ -8026,7 +8108,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 22,
+       "rank": 25,
        "role": "largo"
       }
      ],
@@ -8062,7 +8144,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 23,
+       "rank": 26,
        "role": "largo"
       }
      ],
@@ -8134,7 +8216,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 24,
+       "rank": 27,
        "role": "largo"
       }
      ],
@@ -8152,7 +8234,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 25,
+       "rank": 28,
        "role": "largo"
       }
      ],
@@ -8170,7 +8252,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 26,
+       "rank": 29,
        "role": "largo"
       }
      ],
@@ -8188,7 +8270,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 27,
+       "rank": 30,
        "role": "largo"
       }
      ],
@@ -8224,7 +8306,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 28,
+       "rank": 31,
        "role": "largo"
       }
      ],
@@ -8242,7 +8324,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 29,
+       "rank": 32,
        "role": "largo"
       }
      ],
@@ -8260,7 +8342,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 30,
+       "rank": 33,
        "role": "largo"
       }
      ],
@@ -8494,7 +8576,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 31,
+       "rank": 34,
        "role": "largo"
       }
      ],
@@ -8530,7 +8612,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 32,
+       "rank": 35,
        "role": "largo"
       }
      ],
@@ -8548,7 +8630,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 33,
+       "rank": 36,
        "role": "largo"
       }
      ],
@@ -8571,7 +8653,7 @@
       },
       {
        "range": "Long Range",
-       "rank": 60,
+       "rank": 63,
        "role": "largo"
       }
      ],
@@ -8589,7 +8671,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 34,
+       "rank": 37,
        "role": "largo"
       }
      ],
@@ -8607,7 +8689,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 35,
+       "rank": 38,
        "role": "largo"
       }
      ],
@@ -8625,7 +8707,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 36,
+       "rank": 39,
        "role": "largo"
       }
      ],
@@ -8679,7 +8761,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 37,
+       "rank": 40,
        "role": "largo"
       }
      ],
@@ -8733,7 +8815,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 38,
+       "rank": 41,
        "role": "largo"
       }
      ],
@@ -8751,7 +8833,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 39,
+       "rank": 42,
        "role": "largo"
       }
      ],
@@ -8931,7 +9013,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 40,
+       "rank": 43,
        "role": "largo"
       }
      ],
@@ -8985,7 +9067,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 41,
+       "rank": 44,
        "role": "largo"
       }
      ],
@@ -9003,7 +9085,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 42,
+       "rank": 45,
        "role": "largo"
       }
      ],
@@ -9021,7 +9103,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 43,
+       "rank": 46,
        "role": "largo"
       }
      ],
@@ -9039,7 +9121,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 44,
+       "rank": 47,
        "role": "largo"
       }
      ],
@@ -9057,7 +9139,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 45,
+       "rank": 48,
        "role": "largo"
       }
      ],
@@ -9075,7 +9157,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 46,
+       "rank": 49,
        "role": "largo"
       }
      ],
@@ -9093,7 +9175,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 47,
+       "rank": 50,
        "role": "largo"
       }
      ],
@@ -9111,7 +9193,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 48,
+       "rank": 51,
        "role": "largo"
       }
      ],
@@ -9237,7 +9319,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 49,
+       "rank": 52,
        "role": "largo"
       }
      ],
@@ -9255,7 +9337,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 50,
+       "rank": 53,
        "role": "largo"
       },
       {
@@ -9279,7 +9361,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 51,
+       "rank": 54,
        "role": "largo"
       }
      ],
@@ -9297,7 +9379,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 52,
+       "rank": 55,
        "role": "largo"
       }
      ],
@@ -9333,7 +9415,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 53,
+       "rank": 56,
        "role": "largo"
       },
       {
@@ -9392,7 +9474,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 54,
+       "rank": 57,
        "role": "largo"
       }
      ],
@@ -9415,7 +9497,7 @@
       },
       {
        "range": "Close Range",
-       "rank": 97,
+       "rank": 98,
        "role": "corto"
       }
      ],
@@ -9452,7 +9534,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 55,
+       "rank": 58,
        "role": "largo"
       }
      ],
@@ -9470,7 +9552,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 56,
+       "rank": 59,
        "role": "largo"
       }
      ],
@@ -9506,7 +9588,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 57,
+       "rank": 60,
        "role": "largo"
       }
      ],
@@ -9578,7 +9660,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 58,
+       "rank": 61,
        "role": "largo"
       }
      ],
@@ -9637,7 +9719,7 @@
       },
       {
        "range": "Long Range",
-       "rank": 70,
+       "rank": 73,
        "role": "largo"
       }
      ],
@@ -9661,7 +9743,7 @@
       },
       {
        "range": "Close Range",
-       "rank": 100,
+       "rank": 101,
        "role": "corto"
       }
      ],
@@ -9680,12 +9762,12 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 59,
+       "rank": 62,
        "role": "largo"
       },
       {
        "range": "Long Range",
-       "rank": 72,
+       "rank": 75,
        "role": "largo"
       }
      ],
@@ -9704,7 +9786,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 61,
+       "rank": 64,
        "role": "largo"
       }
      ],
@@ -9722,7 +9804,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 62,
+       "rank": 65,
        "role": "largo"
       }
      ],
@@ -9745,7 +9827,7 @@
       },
       {
        "range": "Close Range",
-       "rank": 94,
+       "rank": 95,
        "role": "corto"
       }
      ],
@@ -9842,7 +9924,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 63,
+       "rank": 66,
        "role": "largo"
       }
      ],
@@ -9860,7 +9942,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 64,
+       "rank": 67,
        "role": "largo"
       }
      ],
@@ -9896,7 +9978,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 65,
+       "rank": 68,
        "role": "largo"
       }
      ],
@@ -9914,7 +9996,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 66,
+       "rank": 69,
        "role": "largo"
       },
       {
@@ -9938,7 +10020,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 67,
+       "rank": 70,
        "role": "largo"
       }
      ],
@@ -9956,7 +10038,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 68,
+       "rank": 71,
        "role": "largo"
       }
      ],
@@ -9974,7 +10056,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 69,
+       "rank": 72,
        "role": "largo"
       }
      ],
@@ -9992,7 +10074,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 71,
+       "rank": 74,
        "role": "largo"
       }
      ],
@@ -10010,7 +10092,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 73,
+       "rank": 76,
        "role": "largo"
       }
      ],
@@ -10028,12 +10110,12 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 74,
+       "rank": 77,
        "role": "largo"
       },
       {
        "range": "Long Range",
-       "rank": 99,
+       "rank": 102,
        "role": "largo"
       }
      ],
@@ -10052,7 +10134,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 75,
+       "rank": 78,
        "role": "largo"
       }
      ],
@@ -10070,7 +10152,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 76,
+       "rank": 79,
        "role": "largo"
       }
      ],
@@ -10088,7 +10170,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 77,
+       "rank": 80,
        "role": "largo"
       }
      ],
@@ -10124,7 +10206,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 78,
+       "rank": 81,
        "role": "largo"
       }
      ],
@@ -10142,12 +10224,12 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 79,
+       "rank": 82,
        "role": "largo"
       },
       {
        "range": "Long Range",
-       "rank": 98,
+       "rank": 101,
        "role": "largo"
       }
      ],
@@ -10166,7 +10248,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 80,
+       "rank": 83,
        "role": "largo"
       }
      ],
@@ -10184,7 +10266,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 81,
+       "rank": 84,
        "role": "largo"
       }
      ],
@@ -10225,7 +10307,7 @@
       },
       {
        "range": "Long Range",
-       "rank": 126,
+       "rank": 129,
        "role": "largo"
       }
      ],
@@ -10244,12 +10326,12 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 82,
+       "rank": 85,
        "role": "largo"
       },
       {
        "range": "Long Range",
-       "rank": 106,
+       "rank": 109,
        "role": "largo"
       }
      ],
@@ -10268,7 +10350,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 83,
+       "rank": 86,
        "role": "largo"
       }
      ],
@@ -10286,7 +10368,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 84,
+       "rank": 87,
        "role": "largo"
       }
      ],
@@ -10304,7 +10386,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 85,
+       "rank": 88,
        "role": "largo"
       }
      ],
@@ -10322,7 +10404,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 86,
+       "rank": 89,
        "role": "largo"
       }
      ],
@@ -10340,7 +10422,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 87,
+       "rank": 90,
        "role": "largo"
       }
      ],
@@ -10358,7 +10440,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 88,
+       "rank": 91,
        "role": "largo"
       }
      ],
@@ -10376,7 +10458,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 89,
+       "rank": 92,
        "role": "largo"
       }
      ],
@@ -10417,7 +10499,7 @@
       },
       {
        "range": "Close Range",
-       "rank": 88,
+       "rank": 89,
        "role": "corto"
       }
      ],
@@ -10436,7 +10518,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 90,
+       "rank": 93,
        "role": "largo"
       }
      ],
@@ -10454,7 +10536,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 91,
+       "rank": 94,
        "role": "largo"
       }
      ],
@@ -10472,7 +10554,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 92,
+       "rank": 95,
        "role": "largo"
       }
      ],
@@ -10490,7 +10572,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 93,
+       "rank": 96,
        "role": "largo"
       }
      ],
@@ -10508,7 +10590,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 94,
+       "rank": 97,
        "role": "largo"
       }
      ],
@@ -10580,7 +10662,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 95,
+       "rank": 98,
        "role": "largo"
       }
      ],
@@ -10670,7 +10752,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 96,
+       "rank": 99,
        "role": "largo"
       }
      ],
@@ -10754,13 +10836,31 @@
      "desde": "2026-08-20"
     },
     {
+     "name": "SANG 9MM",
+     "slug": "sang-9mm-mw4",
+     "tier": "C",
+     "positions": [
+      {
+       "range": "Close Range",
+       "rank": 85,
+       "role": "corto"
+      }
+     ],
+     "weapon_type": "Pistol",
+     "tags": [
+      "Pistol"
+     ],
+     "image": "",
+     "desde": "2026-11-30"
+    },
+    {
      "name": "STRYDER .22",
      "slug": "stryder-22",
      "tier": "C",
      "positions": [
       {
        "range": "Close Range",
-       "rank": 85,
+       "rank": 86,
        "role": "corto"
       }
      ],
@@ -10778,7 +10878,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 86,
+       "rank": 87,
        "role": "corto"
       }
      ],
@@ -10796,7 +10896,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 87,
+       "rank": 88,
        "role": "corto"
       }
      ],
@@ -10814,7 +10914,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 89,
+       "rank": 90,
        "role": "corto"
       }
      ],
@@ -10832,12 +10932,12 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 90,
+       "rank": 91,
        "role": "corto"
       },
       {
        "range": "Close Range",
-       "rank": 108,
+       "rank": 109,
        "role": "corto"
       }
      ],
@@ -10856,7 +10956,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 97,
+       "rank": 100,
        "role": "largo"
       }
      ],
@@ -10874,7 +10974,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 100,
+       "rank": 103,
        "role": "largo"
       }
      ],
@@ -10892,7 +10992,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 91,
+       "rank": 92,
        "role": "corto"
       }
      ],
@@ -10964,7 +11064,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 101,
+       "rank": 104,
        "role": "largo"
       }
      ],
@@ -10982,7 +11082,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 102,
+       "rank": 105,
        "role": "largo"
       }
      ],
@@ -11000,7 +11100,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 103,
+       "rank": 106,
        "role": "largo"
       }
      ],
@@ -11018,7 +11118,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 104,
+       "rank": 107,
        "role": "largo"
       }
      ],
@@ -11036,7 +11136,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 105,
+       "rank": 108,
        "role": "largo"
       }
      ],
@@ -11054,7 +11154,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 92,
+       "rank": 93,
        "role": "corto"
       }
      ],
@@ -11072,7 +11172,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 93,
+       "rank": 94,
        "role": "corto"
       }
      ],
@@ -11090,7 +11190,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 107,
+       "rank": 110,
        "role": "largo"
       }
      ],
@@ -11108,7 +11208,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 108,
+       "rank": 111,
        "role": "largo"
       }
      ],
@@ -11126,7 +11226,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 95,
+       "rank": 96,
        "role": "corto"
       }
      ],
@@ -11144,7 +11244,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 96,
+       "rank": 97,
        "role": "corto"
       }
      ],
@@ -11162,12 +11262,12 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 109,
+       "rank": 112,
        "role": "largo"
       },
       {
        "range": "Long Range",
-       "rank": 129,
+       "rank": 132,
        "role": "largo"
       }
      ],
@@ -11240,7 +11340,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 98,
+       "rank": 99,
        "role": "corto"
       }
      ],
@@ -11276,7 +11376,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 110,
+       "rank": 113,
        "role": "largo"
       }
      ],
@@ -11294,7 +11394,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 111,
+       "rank": 114,
        "role": "largo"
       }
      ],
@@ -11312,7 +11412,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 112,
+       "rank": 115,
        "role": "largo"
       }
      ],
@@ -11330,7 +11430,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 99,
+       "rank": 100,
        "role": "corto"
       }
      ],
@@ -11348,12 +11448,12 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 113,
+       "rank": 116,
        "role": "largo"
       },
       {
        "range": "Long Range",
-       "rank": 124,
+       "rank": 127,
        "role": "largo"
       }
      ],
@@ -11372,7 +11472,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 114,
+       "rank": 117,
        "role": "largo"
       }
      ],
@@ -11390,7 +11490,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 115,
+       "rank": 118,
        "role": "largo"
       }
      ],
@@ -11408,7 +11508,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 116,
+       "rank": 119,
        "role": "largo"
       }
      ],
@@ -11444,7 +11544,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 117,
+       "rank": 120,
        "role": "largo"
       }
      ],
@@ -11462,7 +11562,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 118,
+       "rank": 121,
        "role": "largo"
       }
      ],
@@ -11480,7 +11580,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 119,
+       "rank": 122,
        "role": "largo"
       }
      ],
@@ -11498,7 +11598,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 120,
+       "rank": 123,
        "role": "largo"
       }
      ],
@@ -11516,7 +11616,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 101,
+       "rank": 102,
        "role": "corto"
       }
      ],
@@ -11534,7 +11634,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 102,
+       "rank": 103,
        "role": "corto"
       }
      ],
@@ -11552,7 +11652,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 103,
+       "rank": 104,
        "role": "corto"
       }
      ],
@@ -11570,7 +11670,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 104,
+       "rank": 105,
        "role": "corto"
       }
      ],
@@ -11588,7 +11688,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 121,
+       "rank": 124,
        "role": "largo"
       }
      ],
@@ -11606,7 +11706,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 122,
+       "rank": 125,
        "role": "largo"
       }
      ],
@@ -11624,7 +11724,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 123,
+       "rank": 126,
        "role": "largo"
       }
      ],
@@ -11642,7 +11742,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 105,
+       "rank": 106,
        "role": "corto"
       }
      ],
@@ -11660,7 +11760,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 106,
+       "rank": 107,
        "role": "corto"
       }
      ],
@@ -11678,7 +11778,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 107,
+       "rank": 108,
        "role": "corto"
       }
      ],
@@ -11696,7 +11796,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 125,
+       "rank": 128,
        "role": "largo"
       }
      ],
@@ -11714,7 +11814,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 109,
+       "rank": 110,
        "role": "corto"
       }
      ],
@@ -11732,7 +11832,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 110,
+       "rank": 111,
        "role": "corto"
       }
      ],
@@ -11750,7 +11850,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 127,
+       "rank": 130,
        "role": "largo"
       }
      ],
@@ -11768,7 +11868,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 111,
+       "rank": 112,
        "role": "corto"
       }
      ],
@@ -11786,7 +11886,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 112,
+       "rank": 113,
        "role": "corto"
       }
      ],
@@ -11804,7 +11904,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 113,
+       "rank": 114,
        "role": "corto"
       }
      ],
@@ -11822,7 +11922,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 128,
+       "rank": 131,
        "role": "largo"
       }
      ],
@@ -11840,7 +11940,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 114,
+       "rank": 115,
        "role": "corto"
       }
      ],
@@ -11858,7 +11958,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 115,
+       "rank": 116,
        "role": "corto"
       }
      ],
@@ -11876,7 +11976,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 116,
+       "rank": 117,
        "role": "corto"
       }
      ],
@@ -11894,7 +11994,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 117,
+       "rank": 118,
        "role": "corto"
       }
      ],
@@ -11912,7 +12012,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 118,
+       "rank": 119,
        "role": "corto"
       }
      ],
@@ -11930,7 +12030,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 119,
+       "rank": 120,
        "role": "corto"
       }
      ],
@@ -11948,7 +12048,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 120,
+       "rank": 121,
        "role": "corto"
       }
      ],
@@ -11966,7 +12066,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 121,
+       "rank": 122,
        "role": "corto"
       }
      ],
@@ -11984,7 +12084,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 122,
+       "rank": 123,
        "role": "corto"
       }
      ],
@@ -12002,7 +12102,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 123,
+       "rank": 124,
        "role": "corto"
       }
      ],
@@ -12020,7 +12120,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 124,
+       "rank": 125,
        "role": "corto"
       }
      ],
@@ -12038,7 +12138,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 130,
+       "rank": 133,
        "role": "largo"
       }
      ],
@@ -12056,7 +12156,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 131,
+       "rank": 134,
        "role": "largo"
       }
      ],
@@ -12074,7 +12174,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 125,
+       "rank": 126,
        "role": "corto"
       }
      ],
@@ -12092,7 +12192,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 132,
+       "rank": 135,
        "role": "largo"
       }
      ],
@@ -12110,7 +12210,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 126,
+       "rank": 127,
        "role": "corto"
       }
      ],
@@ -12128,7 +12228,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 127,
+       "rank": 128,
        "role": "corto"
       }
      ],
@@ -12146,7 +12246,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 133,
+       "rank": 136,
        "role": "largo"
       }
      ],
@@ -12164,7 +12264,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 128,
+       "rank": 129,
        "role": "corto"
       }
      ],
@@ -12182,7 +12282,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 134,
+       "rank": 137,
        "role": "largo"
       }
      ],
@@ -12200,7 +12300,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 129,
+       "rank": 130,
        "role": "corto"
       }
      ],
@@ -12218,7 +12318,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 135,
+       "rank": 138,
        "role": "largo"
       }
      ],
@@ -12236,7 +12336,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 130,
+       "rank": 131,
        "role": "corto"
       }
      ],
@@ -12254,7 +12354,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 131,
+       "rank": 132,
        "role": "corto"
       }
      ],
@@ -12272,7 +12372,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 136,
+       "rank": 139,
        "role": "largo"
       }
      ],
@@ -12284,62 +12384,8 @@
      "desde": "2026-09-16"
     },
     {
-     "name": "MAR-9",
-     "slug": "mar-9-mw4",
-     "tier": "D",
-     "positions": [
-      {
-       "range": "Long Range",
-       "rank": 137,
-       "role": "largo"
-      }
-     ],
-     "weapon_type": "Marksman",
-     "tags": [
-      "Marksman"
-     ],
-     "image": "",
-     "desde": "2026-11-06"
-    },
-    {
      "name": "MOJAVE .357",
      "slug": "mojave-357-mw4",
-     "tier": "D",
-     "positions": [
-      {
-       "range": "Close Range",
-       "rank": 132,
-       "role": "corto"
-      }
-     ],
-     "weapon_type": "Pistol",
-     "tags": [
-      "Pistol"
-     ],
-     "image": "",
-     "desde": "2026-11-06"
-    },
-    {
-     "name": "ORIS 8.6",
-     "slug": "oris-86-mw4",
-     "tier": "D",
-     "positions": [
-      {
-       "range": "Long Range",
-       "rank": 138,
-       "role": "largo"
-      }
-     ],
-     "weapon_type": "Marksman",
-     "tags": [
-      "Marksman"
-     ],
-     "image": "https://img.wzstats.gg/oris-86-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-06"
-    },
-    {
-     "name": "SANG 9MM",
-     "slug": "sang-9mm-mw4",
      "tier": "D",
      "positions": [
       {
@@ -12351,24 +12397,6 @@
      "weapon_type": "Pistol",
      "tags": [
       "Pistol"
-     ],
-     "image": "",
-     "desde": "2026-11-06"
-    },
-    {
-     "name": "TYPE 73",
-     "slug": "type-73-mw4",
-     "tier": "D",
-     "positions": [
-      {
-       "range": "Long Range",
-       "rank": 139,
-       "role": "largo"
-      }
-     ],
-     "weapon_type": "LMG",
-     "tags": [
-      "LMG"
      ],
      "image": "",
      "desde": "2026-11-06"
@@ -14594,11 +14622,6 @@
      "code": "",
      "attachments": [
       {
-       "slot": "Optic",
-       "name": "IOTA-D",
-       "unlock": ""
-      },
-      {
        "slot": "Muzzle",
        "name": "XRK MIL-TAC SUPPRESSOR",
        "unlock": ""
@@ -14614,40 +14637,13 @@
        "unlock": ""
       },
       {
+       "slot": "Stock",
+       "name": "EXP BULLDOG-9",
+       "unlock": ""
+      },
+      {
        "slot": "Laser",
        "name": "SZ GEN.6 PEQ",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Modern Warfare 4 Multiplayer",
-     "label": "Low Level",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "SLIMLINE ELITE",
-       "unlock": ""
-      },
-      {
-       "slot": "Muzzle",
-       "name": "FTAC DOMINION",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "FTAC MOD3-LK 15\"",
-       "unlock": ""
-      },
-      {
-       "slot": "Rear Grip",
-       "name": "XRK SINGULARITY-13",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "HANBIT TECH50 GEN.5",
        "unlock": ""
       }
      ]
@@ -15454,49 +15450,12 @@
      "attachments": [
       {
        "slot": "",
-       "name": "HYEON HYPERBURST",
+       "name": "HYEON AUTO",
        "unlock": "Apex"
       },
       {
        "slot": "Muzzle",
-       "name": "FSS IS40",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "MUGI INGOEM 559MM",
-       "unlock": ""
-      },
-      {
-       "slot": "Underbarrel",
-       "name": "FSS TAC90 GRIP",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "HVY-80 STOCKPAD",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "SZ GEN.6 PEQ",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Modern Warfare 4 Multiplayer",
-     "label": "Burst",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Muzzle",
-       "name": "ZLR REVERB90",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "MUGI INGOEM 559MM",
+       "name": "XRK MIL-TAC SUPPRESSOR",
        "unlock": ""
       },
       {
@@ -15506,7 +15465,44 @@
       },
       {
        "slot": "Rear Grip",
-       "name": "HYN-MEIPEUL",
+       "name": "MUGI UN-R5 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "HYEON STOCKPAD TAC",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "SA LAZ-500",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Modern Warfare 4 Multiplayer",
+     "label": "Non Apex",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "FSS IS300",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "FSS TAC90 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Rear Grip",
+       "name": "X-VECTOR 799 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "HVY-80 STOCKPAD",
        "unlock": ""
       },
       {
@@ -17122,24 +17118,24 @@
      "code": "",
      "attachments": [
       {
+       "slot": "Optic",
+       "name": "BOWEN X-25 IR",
+       "unlock": "Level 22"
+      },
+      {
        "slot": "Barrel",
-       "name": "17\" GREAVES SCOURGE BARREL",
-       "unlock": "Level 35"
+       "name": "15\" WRAITH BARREL",
+       "unlock": "Level 8"
       },
       {
        "slot": "Underbarrel",
-       "name": "EAM STEADY-90 GRIP",
-       "unlock": "Level 38"
+       "name": "SENTRY PRO HANDSTOP",
+       "unlock": "Level 9"
       },
       {
        "slot": "Rear Grip",
-       "name": "FISSURE GRIP",
-       "unlock": "Level 25"
-      },
-      {
-       "slot": "Stock",
-       "name": "GREAVES COVENANT STOCK",
-       "unlock": "Level 7"
+       "name": "BELL-H81 GRIP",
+       "unlock": "Level 4"
       },
       {
        "slot": "Fire Mods",
@@ -17285,6 +17281,183 @@
        "slot": "Stock",
        "name": "K&S IMPACT STOCK",
        "unlock": "Level 37"
+      }
+     ]
+    }
+   ]
+  },
+  "type-73-mw4": {
+   "name": "TYPE 73",
+   "max_level": 0,
+   "builds": [
+    {
+     "context": "Warzone Battle Royale",
+     "label": "Long Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "SZ HELIOS HOLO",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "GAUGE-12 MONO",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "HAEBANG ET-9D 772MM",
+       "unlock": ""
+      },
+      {
+       "slot": "Rear Grip",
+       "name": "ASSAULT-L5 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "FTAC RZRO STOCK",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Warzone Resurgence",
+     "label": "Long Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "SZ HELIOS HOLO",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "GAUGE-12 MONO",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "HAEBANG ET-9D 772MM",
+       "unlock": ""
+      },
+      {
+       "slot": "Rear Grip",
+       "name": "ASSAULT-L5 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "FTAC RZRO STOCK",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Modern Warfare 4 Multiplayer",
+     "label": "Apex",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "",
+       "name": "TYPE 73 ASSAULT",
+       "unlock": "Apex"
+      },
+      {
+       "slot": "Optic",
+       "name": "IOTA-D",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "GAUGE-12 MONO",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "HAEBANG ET-9D 772MM",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "FTAC RZRO STOCK",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "SCHLAGER VISIV-5",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Modern Warfare 4 Multiplayer",
+     "label": "Low Level",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "FJX 708 PRO",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "IVANOV QR600",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "RSS-40F 12\"",
+       "unlock": ""
+      },
+      {
+       "slot": "Rear Grip",
+       "name": "EXP ZBR-904",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "QFL-S4.5",
+       "unlock": ""
+      }
+     ]
+    }
+   ]
+  },
+  "mar-9-mw4": {
+   "name": "MAR-9",
+   "max_level": 0,
+   "builds": [
+    {
+     "context": "Modern Warfare 4 Multiplayer",
+     "label": "Versatile",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "FJX 708 PRO",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "BRUEN REAPER-X",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "FSS TAC90 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Rear Grip",
+       "name": "HANBIT WRAP 76",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "SA LAZ-500",
+       "unlock": ""
       }
      ]
     }

@@ -1,11 +1,25 @@
 {
- "generated_at": "2026-12-02T02:09:45+00:00",
+ "generated_at": "2026-12-03T07:03:29+00:00",
  "season": "Season 1, 2026",
  "base_game": "Modern Warfare 4",
  "source": "wzstats.gg",
- "previous_generated_at": "2026-11-30T19:01:48+00:00",
+ "previous_generated_at": "2026-12-02T02:09:45+00:00",
  "warnings": [],
  "changes": [
+  {
+   "mode": "resurgence",
+   "weapon": "AXION",
+   "kind": "sube",
+   "from": "A",
+   "to": "S"
+  },
+  {
+   "mode": "resurgence",
+   "weapon": "CSG-35",
+   "kind": "sube",
+   "from": "A",
+   "to": "S"
+  },
   {
    "mode": "resurgence",
    "weapon": "KASTOV 762",
@@ -15,14 +29,28 @@
   },
   {
    "mode": "resurgence",
-   "weapon": "VEL 46",
-   "kind": "sube",
-   "from": "B",
-   "to": "S"
+   "weapon": "CRONEN OSPREY",
+   "kind": "baja",
+   "from": "S",
+   "to": "A"
+  },
+  {
+   "mode": "resurgence",
+   "weapon": "ISO NIGHTSHADE",
+   "kind": "baja",
+   "from": "S",
+   "to": "A"
   },
   {
    "mode": "resurgence",
    "weapon": "M4",
+   "kind": "sube",
+   "from": "B",
+   "to": "A"
+  },
+  {
+   "mode": "resurgence",
+   "weapon": "VEL 46",
    "kind": "sube",
    "from": "B",
    "to": "A"
@@ -89,6 +117,34 @@
    "weapon": "KNIFE",
    "kind": "entra",
    "to": "D"
+  },
+  {
+   "mode": "battle_royale",
+   "weapon": "AXION",
+   "kind": "sube",
+   "from": "A",
+   "to": "S"
+  },
+  {
+   "mode": "battle_royale",
+   "weapon": "CSG-35",
+   "kind": "sube",
+   "from": "A",
+   "to": "S"
+  },
+  {
+   "mode": "battle_royale",
+   "weapon": "CRONEN OSPREY",
+   "kind": "baja",
+   "from": "S",
+   "to": "A"
+  },
+  {
+   "mode": "battle_royale",
+   "weapon": "ISO NIGHTSHADE",
+   "kind": "baja",
+   "from": "S",
+   "to": "A"
   },
   {
    "mode": "battle_royale",
@@ -182,31 +238,26 @@
    "context": "Warzone Resurgence",
    "weapons": [
     {
-     "name": "CRONEN OSPREY",
-     "slug": "cronen-osprey-mw4",
+     "name": "AXION",
+     "slug": "axion-mw4",
      "tier": "S",
      "positions": [
       {
        "range": "Long Range",
        "rank": 1,
        "role": "largo"
-      },
-      {
-       "range": "Sniper Support",
-       "rank": 1,
-       "role": "corto"
       }
      ],
      "weapon_type": "Assault Rifle",
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/cronen-osprey-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-07"
+     "image": "https://img.wzstats.gg/axion-mw4_version1/gunDisplayLoadouts",
+     "desde": "2026-12-03"
     },
     {
-     "name": "ISO NIGHTSHADE",
-     "slug": "iso-nightshade-mw4",
+     "name": "CSG-35",
+     "slug": "csg-35-mw4",
      "tier": "S",
      "positions": [
       {
@@ -219,12 +270,12 @@
      "tags": [
       "SMG"
      ],
-     "image": "https://img.wzstats.gg/iso-nightshade-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-11-06"
+     "image": "https://img.wzstats.gg/csg-35-mw4/gunDisplayLoadouts",
+     "desde": "2026-12-03"
     },
     {
-     "name": "KASTOV 762",
-     "slug": "kastov-762-mw4",
+     "name": "HAN 86",
+     "slug": "han-86-mw4",
      "tier": "S",
      "positions": [
       {
@@ -237,8 +288,8 @@
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-02"
+     "image": "https://img.wzstats.gg/han-86-mw4_version1/gunDisplayLoadouts",
+     "desde": "2026-11-06"
     },
     {
      "name": "WZ.55 STRIGA",
@@ -259,8 +310,8 @@
      "desde": "2026-11-16"
     },
     {
-     "name": "HAN 86",
-     "slug": "han-86-mw4",
+     "name": "KASTOV 762",
+     "slug": "kastov-762-mw4",
      "tier": "S",
      "positions": [
       {
@@ -273,26 +324,8 @@
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/han-86-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-11-06"
-    },
-    {
-     "name": "VEL 46",
-     "slug": "vel-46-mw4",
-     "tier": "S",
-     "positions": [
-      {
-       "range": "Close Range",
-       "rank": 3,
-       "role": "corto"
-      }
-     ],
-     "weapon_type": "SMG",
-     "tags": [
-      "SMG"
-     ],
-     "image": "https://img.wzstats.gg/vel-46-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-02"
+     "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunDisplayLoadouts",
+     "desde": "2026-12-03"
     },
     {
      "name": "MOSIN-NAGANT",
@@ -313,10 +346,15 @@
      "desde": "2026-11-07"
     },
     {
-     "name": "AXION",
-     "slug": "axion-mw4",
+     "name": "CRONEN OSPREY",
+     "slug": "cronen-osprey-mw4",
      "tier": "A",
      "positions": [
+      {
+       "range": "Sniper Support",
+       "rank": 1,
+       "role": "corto"
+      },
       {
        "range": "Long Range",
        "rank": 4,
@@ -327,17 +365,17 @@
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/axion-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-06"
+     "image": "https://img.wzstats.gg/cronen-osprey-mw4/gunDisplayLoadouts",
+     "desde": "2026-12-03"
     },
     {
-     "name": "CSG-35",
-     "slug": "csg-35-mw4",
+     "name": "ISO NIGHTSHADE",
+     "slug": "iso-nightshade-mw4",
      "tier": "A",
      "positions": [
       {
        "range": "Close Range",
-       "rank": 4,
+       "rank": 3,
        "role": "corto"
       }
      ],
@@ -345,8 +383,8 @@
      "tags": [
       "SMG"
      ],
-     "image": "https://img.wzstats.gg/csg-35-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-07"
+     "image": "https://img.wzstats.gg/iso-nightshade-mw4/gunDisplayLoadouts",
+     "desde": "2026-12-03"
     },
     {
      "name": "M4",
@@ -364,7 +402,61 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-02"
+     "desde": "2026-12-03"
+    },
+    {
+     "name": "VEL 46",
+     "slug": "vel-46-mw4",
+     "tier": "A",
+     "positions": [
+      {
+       "range": "Close Range",
+       "rank": 4,
+       "role": "corto"
+      }
+     ],
+     "weapon_type": "SMG",
+     "tags": [
+      "SMG"
+     ],
+     "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
+     "desde": "2026-12-03"
+    },
+    {
+     "name": "PATRIOT XMR",
+     "slug": "patriot-xmr-mw4",
+     "tier": "A",
+     "positions": [
+      {
+       "range": "Long Range",
+       "rank": 6,
+       "role": "largo"
+      }
+     ],
+     "weapon_type": "Assault Rifle",
+     "tags": [
+      "Assault Rifle"
+     ],
+     "image": "https://img.wzstats.gg/patriot-xmr-mw4_version1/gunFullDisplay",
+     "desde": "2026-11-06"
+    },
+    {
+     "name": "PPSH-41",
+     "slug": "ppsh-41-mw4",
+     "tier": "A",
+     "positions": [
+      {
+       "range": "Close Range",
+       "rank": 5,
+       "role": "corto"
+      }
+     ],
+     "weapon_type": "SMG",
+     "tags": [
+      "SMG"
+     ],
+     "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunFullDisplay",
+     "desde": "2026-12-03"
     },
     {
      "name": "X-58 NYX",
@@ -373,7 +465,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 5,
+       "rank": 6,
        "role": "corto"
       }
      ],
@@ -403,24 +495,6 @@
      "desde": "2026-11-07"
     },
     {
-     "name": "PPSH-41",
-     "slug": "ppsh-41-mw4",
-     "tier": "A",
-     "positions": [
-      {
-       "range": "Close Range",
-       "rank": 6,
-       "role": "corto"
-      }
-     ],
-     "weapon_type": "SMG",
-     "tags": [
-      "SMG"
-     ],
-     "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-02"
-    },
-    {
      "name": "ASTAROTH .57",
      "slug": "astaroth-57-mw4",
      "tier": "A",
@@ -445,24 +519,6 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 6,
-       "role": "largo"
-      }
-     ],
-     "weapon_type": "Assault Rifle",
-     "tags": [
-      "Assault Rifle"
-     ],
-     "image": "https://img.wzstats.gg/hyeon-burst-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-06"
-    },
-    {
-     "name": "PATRIOT XMR",
-     "slug": "patriot-xmr-mw4",
-     "tier": "A",
-     "positions": [
-      {
-       "range": "Long Range",
        "rank": 7,
        "role": "largo"
       }
@@ -471,7 +527,7 @@
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/patriot-xmr-mw4_version1/gunFullDisplay",
+     "image": "https://img.wzstats.gg/hyeon-burst-mw4_version1/gunFullDisplay",
      "desde": "2026-11-06"
     },
     {
@@ -490,7 +546,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-02"
+     "desde": "2026-12-03"
     },
     {
      "name": "APOC-338",
@@ -598,7 +654,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-02"
+     "desde": "2026-12-03"
     },
     {
      "name": "WARLORD",
@@ -5606,7 +5662,7 @@
      ],
      "weapon_type": "Assault Rifle",
      "tags": [],
-     "image": "https://img.wzstats.gg/kastov-762-mw4/gunDisplayLoadouts",
+     "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunFullDisplay",
      "desde": "2026-11-06"
     },
     {
@@ -7205,31 +7261,26 @@
    "context": "Warzone Battle Royale",
    "weapons": [
     {
-     "name": "CRONEN OSPREY",
-     "slug": "cronen-osprey-mw4",
+     "name": "AXION",
+     "slug": "axion-mw4",
      "tier": "S",
      "positions": [
       {
        "range": "Long Range",
        "rank": 1,
        "role": "largo"
-      },
-      {
-       "range": "Sniper Support",
-       "rank": 1,
-       "role": "corto"
       }
      ],
      "weapon_type": "Assault Rifle",
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/cronen-osprey-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-06"
+     "image": "https://img.wzstats.gg/axion-mw4_version1/gunDisplayLoadouts",
+     "desde": "2026-12-03"
     },
     {
-     "name": "ISO NIGHTSHADE",
-     "slug": "iso-nightshade-mw4",
+     "name": "CSG-35",
+     "slug": "csg-35-mw4",
      "tier": "S",
      "positions": [
       {
@@ -7242,8 +7293,8 @@
      "tags": [
       "SMG"
      ],
-     "image": "https://img.wzstats.gg/iso-nightshade-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-11-06"
+     "image": "https://img.wzstats.gg/csg-35-mw4/gunDisplayLoadouts",
+     "desde": "2026-12-03"
     },
     {
      "name": "HAN 86",
@@ -7318,10 +7369,15 @@
      "desde": "2026-11-25"
     },
     {
-     "name": "KASTOV 762",
-     "slug": "kastov-762-mw4",
+     "name": "CRONEN OSPREY",
+     "slug": "cronen-osprey-mw4",
      "tier": "A",
      "positions": [
+      {
+       "range": "Sniper Support",
+       "rank": 1,
+       "role": "corto"
+      },
       {
        "range": "Long Range",
        "rank": 3,
@@ -7332,8 +7388,44 @@
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/kastov-762-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-02"
+     "image": "https://img.wzstats.gg/cronen-osprey-mw4/gunDisplayLoadouts",
+     "desde": "2026-12-03"
+    },
+    {
+     "name": "ISO NIGHTSHADE",
+     "slug": "iso-nightshade-mw4",
+     "tier": "A",
+     "positions": [
+      {
+       "range": "Close Range",
+       "rank": 3,
+       "role": "corto"
+      }
+     ],
+     "weapon_type": "SMG",
+     "tags": [
+      "SMG"
+     ],
+     "image": "https://img.wzstats.gg/iso-nightshade-mw4/gunDisplayLoadouts",
+     "desde": "2026-12-03"
+    },
+    {
+     "name": "KASTOV 762",
+     "slug": "kastov-762-mw4",
+     "tier": "A",
+     "positions": [
+      {
+       "range": "Long Range",
+       "rank": 4,
+       "role": "largo"
+      }
+     ],
+     "weapon_type": "Assault Rifle",
+     "tags": [
+      "Assault Rifle"
+     ],
+     "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunFullDisplay",
+     "desde": "2026-12-03"
     },
     {
      "name": "VEL 46",
@@ -7342,7 +7434,7 @@
      "positions": [
       {
        "range": "Close Range",
-       "rank": 3,
+       "rank": 4,
        "role": "corto"
       }
      ],
@@ -7351,7 +7443,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-02"
+     "desde": "2026-12-03"
     },
     {
      "name": "M4",
@@ -7360,7 +7452,7 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 4,
+       "rank": 5,
        "role": "largo"
       }
      ],
@@ -7369,16 +7461,16 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-02"
+     "desde": "2026-12-03"
     },
     {
-     "name": "CSG-35",
-     "slug": "csg-35-mw4",
+     "name": "PPSH-41",
+     "slug": "ppsh-41-mw4",
      "tier": "A",
      "positions": [
       {
        "range": "Close Range",
-       "rank": 4,
+       "rank": 5,
        "role": "corto"
       }
      ],
@@ -7386,17 +7478,17 @@
      "tags": [
       "SMG"
      ],
-     "image": "https://img.wzstats.gg/csg-35-mw4/gunDisplayLoadouts",
-     "desde": "2026-11-07"
+     "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunFullDisplay",
+     "desde": "2026-12-03"
     },
     {
-     "name": "AXION",
-     "slug": "axion-mw4",
+     "name": "PATRIOT XMR",
+     "slug": "patriot-xmr-mw4",
      "tier": "A",
      "positions": [
       {
        "range": "Long Range",
-       "rank": 5,
+       "rank": 6,
        "role": "largo"
       }
      ],
@@ -7404,30 +7496,12 @@
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/axion-mw4/gunDisplayLoadouts",
+     "image": "https://img.wzstats.gg/patriot-xmr-mw4_version1/gunFullDisplay",
      "desde": "2026-11-06"
     },
     {
      "name": "X-58 NYX",
      "slug": "x-58-nyx-mw4",
-     "tier": "A",
-     "positions": [
-      {
-       "range": "Close Range",
-       "rank": 5,
-       "role": "corto"
-      }
-     ],
-     "weapon_type": "SMG",
-     "tags": [
-      "SMG"
-     ],
-     "image": "https://img.wzstats.gg/x-58-nyx-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-06"
-    },
-    {
-     "name": "PPSH-41",
-     "slug": "ppsh-41-mw4",
      "tier": "A",
      "positions": [
       {
@@ -7440,8 +7514,8 @@
      "tags": [
       "SMG"
      ],
-     "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-02"
+     "image": "https://img.wzstats.gg/x-58-nyx-mw4_version1/gunFullDisplay",
+     "desde": "2026-11-06"
     },
     {
      "name": "ASTAROTH .57",
@@ -7468,24 +7542,6 @@
      "positions": [
       {
        "range": "Long Range",
-       "rank": 6,
-       "role": "largo"
-      }
-     ],
-     "weapon_type": "Assault Rifle",
-     "tags": [
-      "Assault Rifle"
-     ],
-     "image": "https://img.wzstats.gg/hyeon-burst-mw4_version1/gunFullDisplay",
-     "desde": "2026-11-06"
-    },
-    {
-     "name": "PATRIOT XMR",
-     "slug": "patriot-xmr-mw4",
-     "tier": "A",
-     "positions": [
-      {
-       "range": "Long Range",
        "rank": 7,
        "role": "largo"
       }
@@ -7494,7 +7550,7 @@
      "tags": [
       "Assault Rifle"
      ],
-     "image": "https://img.wzstats.gg/patriot-xmr-mw4_version1/gunFullDisplay",
+     "image": "https://img.wzstats.gg/hyeon-burst-mw4_version1/gunFullDisplay",
      "desde": "2026-11-06"
     },
     {
@@ -7513,7 +7569,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-02"
+     "desde": "2026-12-03"
     },
     {
      "name": "FINN LMG",
@@ -7675,7 +7731,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-02"
+     "desde": "2026-12-03"
     },
     {
      "name": "WARLORD",
@@ -12919,6 +12975,312 @@
   }
  },
  "builds": {
+  "axion-mw4": {
+   "name": "AXION",
+   "max_level": 0,
+   "builds": [
+    {
+     "context": "Warzone Battle Royale",
+     "label": "Long Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "LOCUS PX3 CANTED",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "FSS IS300",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "CRONEN DC-FORGE 40",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "100 ROUND DRUM",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "TA HARROW STOCK",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Warzone Resurgence",
+     "label": "Long Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "LOCUS PX3 CANTED",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "FSS IS300",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "CRONEN DC-FORGE 40",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "100 ROUND DRUM",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "TA HARROW STOCK",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Modern Warfare 4 Multiplayer",
+     "label": "Versatile",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Barrel",
+       "name": "MATUZEK S5-BRACE",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "FSS TAC90 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Rear Grip",
+       "name": "MATUZEK LOCKGRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "TA HARROW STOCK",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "SCHLAGER VISIV-5",
+       "unlock": ""
+      }
+     ]
+    }
+   ]
+  },
+  "csg-35-mw4": {
+   "name": "CSG-35",
+   "max_level": 0,
+   "builds": [
+    {
+     "context": "Warzone Battle Royale",
+     "label": "Close Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "EXP FORAGE-HVY",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "40 ROUND MAG",
+       "unlock": ""
+      },
+      {
+       "slot": "Rear Grip",
+       "name": "MATUZEK FIRE-PRO",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "XRK SLIGHT STOCK",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "SA LAZ-500",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Warzone Resurgence",
+     "label": "Close Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "EXP FORAGE-HVY",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "40 ROUND MAG",
+       "unlock": ""
+      },
+      {
+       "slot": "Rear Grip",
+       "name": "MATUZEK FIRE-PRO",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "XRK SLIGHT STOCK",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "SA LAZ-500",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Modern Warfare 4 Multiplayer",
+     "label": "Versatile",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "EXP FORAGE-HVY",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "CQC STOP",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "40 ROUND MAG",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "XRK SLIGHT STOCK",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "SA LAZ-500",
+       "unlock": ""
+      }
+     ]
+    }
+   ]
+  },
+  "mosin-nagant-mw4": {
+   "name": "MOSIN-NAGANT",
+   "max_level": 0,
+   "builds": [
+    {
+     "context": "Warzone Battle Royale",
+     "label": "Sniper",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "SCHLAGER 7X",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "FTAC SILENT RECON",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "MOSIN K025 BARREL",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "XRK CLUTCH-LS",
+       "unlock": ""
+      },
+      {
+       "slot": "Ammunition",
+       "name": "7.62X54MMR HIGH VELOCITY",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Warzone Resurgence",
+     "label": "Sniper",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "SCHLAGER 7X",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "FTAC SILENT RECON",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "MOSIN K025 BARREL",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "XRK CLUTCH-LS",
+       "unlock": ""
+      },
+      {
+       "slot": "Ammunition",
+       "name": "7.62X54MMR HIGH VELOCITY",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Modern Warfare 4 Multiplayer",
+     "label": "Versatile",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Optic",
+       "name": "CRONEN R808",
+       "unlock": ""
+      },
+      {
+       "slot": "Muzzle",
+       "name": "DS RKT-90",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "762 DOZOR BARREL",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "LOCKWOOD EAGLE STOCK",
+       "unlock": ""
+      },
+      {
+       "slot": "Bolt",
+       "name": "TV-LIGHT 7- BOLT",
+       "unlock": ""
+      }
+     ]
+    }
+   ]
+  },
   "cronen-osprey-mw4": {
    "name": "CRONEN OSPREY",
    "max_level": 0,
@@ -13181,108 +13543,6 @@
       {
        "slot": "Laser",
        "name": "SCHLAGER VISIV-5",
-       "unlock": ""
-      }
-     ]
-    }
-   ]
-  },
-  "mosin-nagant-mw4": {
-   "name": "MOSIN-NAGANT",
-   "max_level": 0,
-   "builds": [
-    {
-     "context": "Warzone Battle Royale",
-     "label": "Sniper",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "SCHLAGER 7X",
-       "unlock": ""
-      },
-      {
-       "slot": "Muzzle",
-       "name": "FTAC SILENT RECON",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "MOSIN K025 BARREL",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "XRK CLUTCH-LS",
-       "unlock": ""
-      },
-      {
-       "slot": "Ammunition",
-       "name": "7.62X54MMR HIGH VELOCITY",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Warzone Resurgence",
-     "label": "Sniper",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "SCHLAGER 7X",
-       "unlock": ""
-      },
-      {
-       "slot": "Muzzle",
-       "name": "FTAC SILENT RECON",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "MOSIN K025 BARREL",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "XRK CLUTCH-LS",
-       "unlock": ""
-      },
-      {
-       "slot": "Ammunition",
-       "name": "7.62X54MMR HIGH VELOCITY",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Modern Warfare 4 Multiplayer",
-     "label": "Versatile",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "CRONEN R808",
-       "unlock": ""
-      },
-      {
-       "slot": "Muzzle",
-       "name": "DS RKT-90",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "762 DOZOR BARREL",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "LOCKWOOD EAGLE STOCK",
-       "unlock": ""
-      },
-      {
-       "slot": "Bolt",
-       "name": "TV-LIGHT 7- BOLT",
        "unlock": ""
       }
      ]
@@ -13756,8 +14016,8 @@
     }
    ]
   },
-  "kastov-762-mw4": {
-   "name": "KASTOV 762",
+  "han-86-mw4": {
+   "name": "HAN 86",
    "max_level": 0,
    "builds": [
     {
@@ -13772,22 +14032,22 @@
       },
       {
        "slot": "Muzzle",
-       "name": "GAUGE-12 MONO",
+       "name": "FSS IS300",
        "unlock": ""
       },
       {
        "slot": "Barrel",
-       "name": "HAEBANG MT-414MM",
+       "name": "HANBIT LIGHTNING-7 465MM",
        "unlock": ""
       },
       {
        "slot": "Magazine",
-       "name": "45 ROUND MAG 7.62",
+       "name": "60 ROUND DRUM",
        "unlock": ""
       },
       {
-       "slot": "Stock",
-       "name": "HANBIT BLITZ V.9",
+       "slot": "Ammunition",
+       "name": "5.56 NATO HIGH VELOCITY",
        "unlock": ""
       }
      ]
@@ -13804,22 +14064,22 @@
       },
       {
        "slot": "Muzzle",
-       "name": "GAUGE-12 MONO",
+       "name": "FSS IS300",
        "unlock": ""
       },
       {
        "slot": "Barrel",
-       "name": "HAEBANG MT-414MM",
+       "name": "HANBIT LIGHTNING-7 465MM",
        "unlock": ""
       },
       {
        "slot": "Magazine",
-       "name": "45 ROUND MAG 7.62",
+       "name": "60 ROUND DRUM",
        "unlock": ""
       },
       {
-       "slot": "Stock",
-       "name": "HANBIT BLITZ V.9",
+       "slot": "Ammunition",
+       "name": "5.56 NATO HIGH VELOCITY",
        "unlock": ""
       }
      ]
@@ -13831,12 +14091,12 @@
      "attachments": [
       {
        "slot": "Optic",
-       "name": "CRONEN ZERO-K",
+       "name": "SZ PRIMA-4 DOT",
        "unlock": ""
       },
       {
-       "slot": "Muzzle",
-       "name": "FT HYPERPORT 408",
+       "slot": "Barrel",
+       "name": "HAN 86 SILENCED 413MM",
        "unlock": ""
       },
       {
@@ -13846,7 +14106,7 @@
       },
       {
        "slot": "Stock",
-       "name": "KASTOV RIDGEWOOD 7",
+       "name": "MEIKO L9P-FOLD",
        "unlock": ""
       },
       {
@@ -13960,210 +14220,6 @@
     }
    ]
   },
-  "han-86-mw4": {
-   "name": "HAN 86",
-   "max_level": 0,
-   "builds": [
-    {
-     "context": "Warzone Battle Royale",
-     "label": "Long Range",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "LOCUS PX3 CANTED",
-       "unlock": ""
-      },
-      {
-       "slot": "Muzzle",
-       "name": "FSS IS300",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "HANBIT LIGHTNING-7 465MM",
-       "unlock": ""
-      },
-      {
-       "slot": "Magazine",
-       "name": "60 ROUND DRUM",
-       "unlock": ""
-      },
-      {
-       "slot": "Ammunition",
-       "name": "5.56 NATO HIGH VELOCITY",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Warzone Resurgence",
-     "label": "Long Range",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "LOCUS PX3 CANTED",
-       "unlock": ""
-      },
-      {
-       "slot": "Muzzle",
-       "name": "FSS IS300",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "HANBIT LIGHTNING-7 465MM",
-       "unlock": ""
-      },
-      {
-       "slot": "Magazine",
-       "name": "60 ROUND DRUM",
-       "unlock": ""
-      },
-      {
-       "slot": "Ammunition",
-       "name": "5.56 NATO HIGH VELOCITY",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Modern Warfare 4 Multiplayer",
-     "label": "Versatile",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "SZ PRIMA-4 DOT",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "HAN 86 SILENCED 413MM",
-       "unlock": ""
-      },
-      {
-       "slot": "Underbarrel",
-       "name": "FSS TAC90 GRIP",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "MEIKO L9P-FOLD",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "SCHLAGER VISIV-5",
-       "unlock": ""
-      }
-     ]
-    }
-   ]
-  },
-  "axion-mw4": {
-   "name": "AXION",
-   "max_level": 0,
-   "builds": [
-    {
-     "context": "Warzone Battle Royale",
-     "label": "Long Range",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "LOCUS PX3 CANTED",
-       "unlock": ""
-      },
-      {
-       "slot": "Muzzle",
-       "name": "FSS IS300",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "CRONEN DC-FORGE 40",
-       "unlock": ""
-      },
-      {
-       "slot": "Magazine",
-       "name": "40 ROUND MAG",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "TA HARROW STOCK",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Warzone Resurgence",
-     "label": "Long Range",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Optic",
-       "name": "LOCUS PX3 CANTED",
-       "unlock": ""
-      },
-      {
-       "slot": "Muzzle",
-       "name": "FSS IS300",
-       "unlock": ""
-      },
-      {
-       "slot": "Barrel",
-       "name": "CRONEN DC-FORGE 40",
-       "unlock": ""
-      },
-      {
-       "slot": "Magazine",
-       "name": "40 ROUND MAG",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "TA HARROW STOCK",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Modern Warfare 4 Multiplayer",
-     "label": "Versatile",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Barrel",
-       "name": "MATUZEK S5-BRACE",
-       "unlock": ""
-      },
-      {
-       "slot": "Underbarrel",
-       "name": "FSS TAC90 GRIP",
-       "unlock": ""
-      },
-      {
-       "slot": "Rear Grip",
-       "name": "MATUZEK LOCKGRIP",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "TA HARROW STOCK",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "SCHLAGER VISIV-5",
-       "unlock": ""
-      }
-     ]
-    }
-   ]
-  },
   "ds20-mirage": {
    "name": "DS20 MIRAGE",
    "max_level": 43,
@@ -14240,70 +14296,70 @@
     }
    ]
   },
-  "vel-46-mw4": {
-   "name": "VEL 46",
+  "kastov-762-mw4": {
+   "name": "KASTOV 762",
    "max_level": 0,
    "builds": [
     {
      "context": "Warzone Battle Royale",
-     "label": "Close Range",
+     "label": "Long Range",
      "code": "",
      "attachments": [
       {
-       "slot": "Muzzle",
-       "name": "TA LIGHTNING R3M",
+       "slot": "Optic",
+       "name": "LOCUS PX3 CANTED",
        "unlock": ""
       },
       {
-       "slot": "Underbarrel",
-       "name": "FSS TAC90 GRIP",
+       "slot": "Muzzle",
+       "name": "GAUGE-12 MONO",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "HAEBANG MT-414MM",
        "unlock": ""
       },
       {
        "slot": "Magazine",
-       "name": "60 ROUND DRUM",
+       "name": "45 ROUND MAG 7.62",
        "unlock": ""
       },
       {
        "slot": "Stock",
-       "name": "EXP U-TURN STOCK",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "XRK CLUTCH-LS",
+       "name": "HANBIT BLITZ V.9",
        "unlock": ""
       }
      ]
     },
     {
      "context": "Warzone Resurgence",
-     "label": "Close Range",
+     "label": "Long Range",
      "code": "",
      "attachments": [
       {
-       "slot": "Muzzle",
-       "name": "TA LIGHTNING R3M",
+       "slot": "Optic",
+       "name": "LOCUS PX3 CANTED",
        "unlock": ""
       },
       {
-       "slot": "Underbarrel",
-       "name": "FSS TAC90 GRIP",
+       "slot": "Muzzle",
+       "name": "GAUGE-12 MONO",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "HAEBANG MT-414MM",
        "unlock": ""
       },
       {
        "slot": "Magazine",
-       "name": "60 ROUND DRUM",
+       "name": "45 ROUND MAG 7.62",
        "unlock": ""
       },
       {
        "slot": "Stock",
-       "name": "EXP U-TURN STOCK",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "XRK CLUTCH-LS",
+       "name": "HANBIT BLITZ V.9",
        "unlock": ""
       }
      ]
@@ -14314,23 +14370,23 @@
      "code": "",
      "attachments": [
       {
-       "slot": "Muzzle",
-       "name": "XRK HERDER 40",
+       "slot": "Optic",
+       "name": "CRONEN ZERO-K",
        "unlock": ""
       },
       {
-       "slot": "Barrel",
-       "name": "VB-46 SERIES 11",
+       "slot": "Muzzle",
+       "name": "FT HYPERPORT 408",
        "unlock": ""
       },
       {
        "slot": "Underbarrel",
-       "name": "FSS FIRELINE GRIP",
+       "name": "FSS TAC90 GRIP",
        "unlock": ""
       },
       {
        "slot": "Stock",
-       "name": "VEL 46 EXTENDED",
+       "name": "KASTOV RIDGEWOOD 7",
        "unlock": ""
       },
       {
@@ -14816,6 +14872,108 @@
     }
    ]
   },
+  "vel-46-mw4": {
+   "name": "VEL 46",
+   "max_level": 0,
+   "builds": [
+    {
+     "context": "Warzone Battle Royale",
+     "label": "Close Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "TA LIGHTNING R3M",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "FSS TAC90 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "60 ROUND DRUM",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "EXP U-TURN STOCK",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "XRK CLUTCH-LS",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Warzone Resurgence",
+     "label": "Close Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "TA LIGHTNING R3M",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "FSS TAC90 GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "60 ROUND DRUM",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "EXP U-TURN STOCK",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "XRK CLUTCH-LS",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Modern Warfare 4 Multiplayer",
+     "label": "Versatile",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "XRK HERDER 40",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "VB-46 SERIES 11",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "FSS FIRELINE GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Stock",
+       "name": "VEL 46 EXTENDED",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "SCHLAGER VISIV-5",
+       "unlock": ""
+      }
+     ]
+    }
+   ]
+  },
   "astaroth-57-mw4": {
    "name": "ASTAROTH .57",
    "max_level": 0,
@@ -15051,108 +15209,6 @@
       {
        "slot": "Laser",
        "name": "SCHLAGER VISIV-5",
-       "unlock": ""
-      }
-     ]
-    }
-   ]
-  },
-  "csg-35-mw4": {
-   "name": "CSG-35",
-   "max_level": 0,
-   "builds": [
-    {
-     "context": "Warzone Battle Royale",
-     "label": "Close Range",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Muzzle",
-       "name": "EXP FORAGE-HVY",
-       "unlock": ""
-      },
-      {
-       "slot": "Magazine",
-       "name": "40 ROUND MAG",
-       "unlock": ""
-      },
-      {
-       "slot": "Rear Grip",
-       "name": "MATUZEK FIRE-PRO",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "XRK SLIGHT STOCK",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "SA LAZ-500",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Warzone Resurgence",
-     "label": "Close Range",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Muzzle",
-       "name": "EXP FORAGE-HVY",
-       "unlock": ""
-      },
-      {
-       "slot": "Magazine",
-       "name": "40 ROUND MAG",
-       "unlock": ""
-      },
-      {
-       "slot": "Rear Grip",
-       "name": "MATUZEK FIRE-PRO",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "XRK SLIGHT STOCK",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "SA LAZ-500",
-       "unlock": ""
-      }
-     ]
-    },
-    {
-     "context": "Modern Warfare 4 Multiplayer",
-     "label": "Versatile",
-     "code": "",
-     "attachments": [
-      {
-       "slot": "Muzzle",
-       "name": "EXP FORAGE-HVY",
-       "unlock": ""
-      },
-      {
-       "slot": "Underbarrel",
-       "name": "CQC STOP",
-       "unlock": ""
-      },
-      {
-       "slot": "Magazine",
-       "name": "40 ROUND MAG",
-       "unlock": ""
-      },
-      {
-       "slot": "Stock",
-       "name": "XRK SLIGHT STOCK",
-       "unlock": ""
-      },
-      {
-       "slot": "Laser",
-       "name": "SA LAZ-500",
        "unlock": ""
       }
      ]

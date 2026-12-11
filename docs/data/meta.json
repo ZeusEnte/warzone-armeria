@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-10T22:31:01+00:00",
+ "generated_at": "2026-12-11T23:21:02+00:00",
  "season": "Season 1 Reloaded, 2026",
  "base_game": "Modern Warfare 4",
  "source": "wzstats.gg",
- "previous_generated_at": "2026-12-09T20:46:10+00:00",
+ "previous_generated_at": "2026-12-10T22:31:01+00:00",
  "warnings": [],
  "changes": [
   {
@@ -256,7 +256,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "KASTOV 762",
@@ -274,7 +274,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "WZ.55 STRIGA",
@@ -382,7 +382,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "VEL 46",
@@ -400,7 +400,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "PATRIOT XMR",
@@ -508,7 +508,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "APOC-338",
@@ -616,7 +616,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "WARLORD",
@@ -7347,7 +7347,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "WZ.55 STRIGA",
@@ -7455,7 +7455,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "VEL 46",
@@ -7473,7 +7473,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "M4",
@@ -7491,7 +7491,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "JAK 12",
@@ -7599,7 +7599,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "FINN LMG",
@@ -7761,7 +7761,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-10"
+     "desde": "2026-12-11"
     },
     {
      "name": "WARLORD",
@@ -13295,6 +13295,70 @@
    "name": "JAK 12",
    "max_level": 0,
    "builds": [
+    {
+     "context": "Warzone Battle Royale",
+     "label": "Close Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "FTAC LTS-707",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "XRK REV-1200",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "MIRE-50 TAC GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "30 ROUND DRUM",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "QFL-S4.5",
+       "unlock": ""
+      }
+     ]
+    },
+    {
+     "context": "Warzone Resurgence",
+     "label": "Close Range",
+     "code": "",
+     "attachments": [
+      {
+       "slot": "Muzzle",
+       "name": "FTAC LTS-707",
+       "unlock": ""
+      },
+      {
+       "slot": "Barrel",
+       "name": "XRK REV-1200",
+       "unlock": ""
+      },
+      {
+       "slot": "Underbarrel",
+       "name": "MIRE-50 TAC GRIP",
+       "unlock": ""
+      },
+      {
+       "slot": "Magazine",
+       "name": "30 ROUND DRUM",
+       "unlock": ""
+      },
+      {
+       "slot": "Laser",
+       "name": "QFL-S4.5",
+       "unlock": ""
+      }
+     ]
+    },
     {
      "context": "Modern Warfare 4 Multiplayer",
      "label": "Close Range",

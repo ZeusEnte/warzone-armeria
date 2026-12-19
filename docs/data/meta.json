@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-18T12:35:01+00:00",
+ "generated_at": "2026-12-19T11:57:14+00:00",
  "season": "Season 1 Reloaded, 2026",
  "base_game": "Modern Warfare 4",
  "source": "wzstats.gg",
- "previous_generated_at": "2026-12-17T12:55:43+00:00",
+ "previous_generated_at": "2026-12-18T12:35:01+00:00",
  "warnings": [],
  "changes": [
   {
@@ -19,13 +19,6 @@
    "kind": "sube",
    "from": "B",
    "to": "S"
-  },
-  {
-   "mode": "resurgence",
-   "weapon": "WZ.55 STRIGA",
-   "kind": "baja",
-   "from": "S",
-   "to": "A"
   },
   {
    "mode": "resurgence",
@@ -103,13 +96,6 @@
    "kind": "sube",
    "from": "B",
    "to": "S"
-  },
-  {
-   "mode": "battle_royale",
-   "weapon": "WZ.55 STRIGA",
-   "kind": "baja",
-   "from": "S",
-   "to": "A"
   },
   {
    "mode": "battle_royale",
@@ -288,7 +274,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "PPSH-41",
@@ -306,7 +292,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "MOSIN-NAGANT",
@@ -378,7 +364,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "ISO NIGHTSHADE",
@@ -432,7 +418,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "X-58 NYX",
@@ -522,7 +508,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "APOC-338",
@@ -630,7 +616,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "WARLORD",
@@ -7361,7 +7347,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "MOSIN-NAGANT",
@@ -7451,7 +7437,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "ISO NIGHTSHADE",
@@ -7487,7 +7473,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "JAK 12",
@@ -7523,7 +7509,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "PATRIOT XMR",
@@ -7613,7 +7599,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "FINN LMG",
@@ -7775,7 +7761,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-18"
+     "desde": "2026-12-19"
     },
     {
      "name": "WARLORD",
@@ -13380,7 +13366,7 @@
      "attachments": [
       {
        "slot": "Muzzle",
-       "name": "FTAC LTS-707",
+       "name": "EXP FIRELITE 12",
        "unlock": ""
       },
       {
@@ -13395,7 +13381,7 @@
       },
       {
        "slot": "Magazine",
-       "name": "30 ROUND DRUM",
+       "name": "20 ROUND DRUM",
        "unlock": ""
       },
       {
@@ -15887,11 +15873,6 @@
      "code": "",
      "attachments": [
       {
-       "slot": "Optic",
-       "name": "BOWEN X-25 IR",
-       "unlock": "Mpc 25"
-      },
-      {
        "slot": "Barrel",
        "name": "12\" VIENNA BARREL",
        "unlock": "Level 23"
@@ -15902,9 +15883,14 @@
        "unlock": "Level 17"
       },
       {
-       "slot": "Magazine",
-       "name": "TORCH EXTENDED MAG",
-       "unlock": "Level 13"
+       "slot": "Rear Grip",
+       "name": "ERUPTION GRIP",
+       "unlock": "Level 37"
+      },
+      {
+       "slot": "Stock",
+       "name": "COLLAPSIBLE STOCK",
+       "unlock": "Level 41"
       },
       {
        "slot": "Fire Mods",

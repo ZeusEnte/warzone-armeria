@@ -8,6 +8,15 @@ bitácora: en qué punto está, qué se decidió y qué viene después.
 
 ---
 
+## 2026-12-22 — Filtro por nivel de jugador (interfaz `2026-12-22`)
+
+El usuario quiere las mejores armas según su nivel y lo que tiene desbloqueado, a ser
+posible leído del juego. Leerlo no se puede (ver `CLAUDE.md`). Hecho lo del nivel, con
+la tabla oficial de Activision. Probado en local. Los crons iban bien (último 21-12).
+**Pendiente:** publicarlo (push), que lo autoriza el usuario.
+
+---
+
 ## 2026-11-19 (madrugada) — «Ya es temporada nueva»: revisión autónoma
 
 El usuario pidió poner la web al día para la temporada nueva y se fue a dormir. Se trabajó con

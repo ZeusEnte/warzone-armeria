@@ -403,6 +403,20 @@ inventarla. **Que no se vuelva a proponer sin una fuente detrás.**
 
 Lo que cubre el hueco mientras tanto es el botón **«No la tengo»**, que ya existe.
 
+## Nivel de jugador (2026-12-22)
+
+`NIVEL_ARMA` en `index.html` guarda el nivel de jugador que pide cada arma de salida
+de MW4, copiado del blog oficial de callofduty.com («Ready for Launch: All Modern
+Warfare 4 Operators, Weapons...», 2026-10-19; a la lectura automática le corta la
+conexión, se lee con Chrome). Con `profile.playerLevel` puesto, las que no llegan
+cuentan como «falta»; `profile.have` es la excepción que marca el usuario. En cinco
+armas la página se contradice: se guardan los dos números y manda el mayor. Las
+armas de temporada no están. Es la fuente que faltaba para C4.
+
+**Leer los datos de la cuenta, mirado ese día:** la búsqueda no dio ninguna API
+pública; los ficheros locales del juego en este PC son de ajustes y de 2025; leer
+el juego en marcha es arriesgar la cuenta con Ricochet. No se hace.
+
 ## Posesión de armas
 
 wzstats da el requisito de cada **accesorio**, pero **qué armas posee un jugador

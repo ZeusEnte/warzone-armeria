@@ -229,6 +229,11 @@
       <label>Mando o teclado</label>
       <div class="chips" id="f-input"></div>
     </div>
+    <div class="field levelfield">
+      <label for="nivel-jugador">Tu nivel de jugador (1–55)</label>
+      <input type="number" id="nivel-jugador" min="1" max="55" placeholder="sin poner">
+    </div>
+    <p class="sub">Con tu nivel aparto las armas de salida de Modern Warfare 4 que aún no tienes desbloqueadas. Si ya has hecho prestigio o tienes una por otro lado, pulsa «Ya la tengo».</p>
     <div class="field">
       <label>Armas que no quieres ver</label>
       <div class="chips" id="f-avoid"></div>
@@ -325,12 +330,12 @@ const ROLE_LABEL = {largo:"Larga distancia", corto:"Corta distancia", sniper:"Fr
 // El gamertag por defecto es genérico a propósito: esto se publica en un repo y
 // en una web públicos. Cada usuario pone el suyo con «cambiar gamertag» y se
 // queda en el localStorage de su dispositivo, sin salir de ahí.
-const DEFAULTS = {mode:"resurgence", style:"agresivo", input:"mando", avoid:[], tag:"Jugador", missing:[], levels:{}};
+const DEFAULTS = {mode:"resurgence", style:"agresivo", input:"mando", avoid:[], tag:"Jugador", missing:[], levels:{}, have:[], playerLevel:0};
 // Fecha del último cambio de interfaz, visible en el pie: es lo que el usuario
 // mira desde el Windows Gamer para saber si ya tiene la versión publicada. Si
 // hay más de una publicación el mismo día se añade letra (b, c...), o desde
 // Gamer no habría forma de distinguirlas.
-const UI_VERSION = "2026-11-19";
+const UI_VERSION = "2026-12-22";
 let profile = load();
 let DATA = null;
 let openSlug = null;
@@ -346,10 +351,11 @@ function load(){
     const raw = localStorage.getItem("armeria-perfil");
     const p = raw ? Object.assign({}, DEFAULTS, JSON.parse(raw)) : Object.assign({}, DEFAULTS);
     if(!Array.isArray(p.missing)) p.missing = [];
+    if(!Array.isArray(p.have))    p.have = [];
     if(!Array.isArray(p.avoid))   p.avoid = [];
     if(!p.levels || typeof p.levels !== "object" || Array.isArray(p.levels)) p.levels = {};
     return p;
-  }catch(e){ return Object.assign({}, DEFAULTS, {missing:[], avoid:[], levels:{}}); }
+  }catch(e){ return Object.assign({}, DEFAULTS, {missing:[], avoid:[], levels:{}, have:[]}); }
 }
 function save(){
   try{ localStorage.setItem("armeria-perfil", JSON.stringify(profile)); }catch(e){}
@@ -357,12 +363,53 @@ function save(){
 
 // "No la tengo" no es un descarte definitivo: es un "todavía no". El arma sigue
 // puntuando y aparece en «A por la siguiente» como objetivo a desbloquear.
-const falta = w => profile.missing.indexOf(w.slug || w.name) !== -1;
+// Nivel de jugador que pide cada arma de salida de Modern Warfare 4, copiado el
+// 2026-12-22 del blog oficial (callofduty.com/blog/2026/10/...-launch-
+// multiplayer-operators-weapons-equipment-create-a-class). Con dos números, la
+// propia página se contradice (tabla y ficha): se usa el mayor y se dice. Las
+// armas de temporada no están aquí y se tratan como hasta ahora.
+const NIVEL_ARMA = {
+  "han-86-mw4":4, "m4-mw4":14, "hyeon-burst-mw4":21, "patriot-xmr-mw4":27,
+  "kastov-762-mw4":34, "oden-mw4":39, "axion-mw4":52, "cronen-squall-mw4":55,
+  "iso-nightshade-mw4":4, "vel-46-mw4":[5,13], "wz55-striga-mw4":[18,21],
+  "ppsh-41-mw4":[27,30], "x-58-nyx-mw4":[34,46],
+  "rezi-12-mw4":4, "warlord-mw4":32,
+  "finn-lmg-mw4":4, "type-73-mw4":9, "apoc-338-mw4":44,
+  "mar-9-mw4":4, "oris-86-mw4":11, "mosin-nagant-mw4":36,
+  "kg-7-vulcan-mw4":4, "astaroth-57-mw4":[10,25], "signal-50-mw4":[35,50],
+  "sang-9mm-mw4":4, "krait-p68-mw4":7, "50-gs-mw4":41, "mojave-357-mw4":48,
+  "fss-carbon-edge-1095-mw4":4, "pila-mw4":4, "rpg-8-mw4":23, "jokr-mw4":43,
+  "pm-40-anvil-mw4":54
+};
+const nivelesDe = slug => [].concat(NIVEL_ARMA[slug] || []);
+function bloqueadaPorNivel(w){
+  const n = nivelesDe(w.slug);
+  return !!(profile.playerLevel && n.length && profile.playerLevel < Math.max(...n));
+}
+
+// "No la tengo" no es un descarte definitivo: es un "todavía no". El arma sigue
+// puntuando y aparece en «A por la siguiente» como objetivo a desbloquear.
+// «have» es lo que el usuario dice tener aunque su nivel no llegue.
+const falta = w => {
+  const key = w.slug || w.name;
+  return profile.missing.indexOf(key) !== -1 ||
+         (bloqueadaPorNivel(w) && profile.have.indexOf(key) === -1);
+};
 function toggleFalta(w){
   const key = w.slug || w.name;
-  const i = profile.missing.indexOf(key);
-  if(i === -1) profile.missing.push(key); else profile.missing.splice(i, 1);
+  const teniaFalta = falta(w);
+  profile.missing = profile.missing.filter(x => x !== key);
+  profile.have = profile.have.filter(x => x !== key);
+  if(!teniaFalta) profile.missing.push(key);
+  else if(bloqueadaPorNivel(w)) profile.have.push(key);
   save(); renderAll();
+}
+
+function nivelArmaTexto(w){
+  const n = nivelesDe(w.slug);
+  if(!n.length) return "";
+  return "Se desbloquea en el nivel " + n.join(" o ") + " de jugador" +
+         (n.length > 1 ? " (Activision da los dos)" : "");
 }
 
 /* ---------- puntuación ---------- */
@@ -652,6 +699,8 @@ function slotCard(role, w, isGoal){
   // accesorios. Antes solo estaba dentro de la ficha desplegada del ranking y
   // no lo encontraba nadie. En «A por la siguiente» no: esas no las tienes.
   if(build && !isGoal) html += levelFieldHtml(w, DATA.builds[w.slug] || {});
+  if(falta(w) && bloqueadaPorNivel(w))
+    html += '<div class="meta-line"><span class="racha">' + esc(nivelArmaTexto(w)) + '</span></div>';
   html += '<div class="actions">' + haveBtn(w) + '</div>';
   el.innerHTML = html;
   return el;
@@ -713,6 +762,7 @@ function detailHtml(w){
   if(entry.max_level) ficha.push("Nivel máximo del arma: " + entry.max_level);
   const rachaDet = rachaTexto(w);
   if(rachaDet) ficha.push(rachaDet);
+  if(nivelArmaTexto(w)) ficha.push(nivelArmaTexto(w));
   if(ficha.length) h += '<div class="role" style="margin-bottom:10px">' + esc(ficha.join(" · ")) + '</div>';
   h += levelFieldHtml(w, entry);
   list.forEach(b => {
@@ -988,6 +1038,7 @@ function renderAll(){
   const pool = (mode.weapons || []).filter(allowed).map(w => Object.assign({_s:score(w)}, w))
                                    .sort((a,b) => b._s - a._s);
   renderFilters();
+  document.getElementById("nivel-jugador").value = profile.playerLevel || "";
   renderAvisos();
   renderLoadout(pool);
   renderPerks();
@@ -1072,6 +1123,13 @@ document.getElementById("ver-todas").addEventListener("click", () => {
 document.getElementById("cmp-limpiar").addEventListener("click", () => {
   comparaA = comparaB = "";
   renderAll();
+});
+
+document.getElementById("nivel-jugador").addEventListener("change", ev => {
+  const n = parseInt(ev.target.value, 10);
+  profile.playerLevel = n > 0 ? Math.min(n, 55) : 0;
+  save();
+  if(DATA) renderAll();
 });
 
 // "change" y no "input": que no repinte toda la página en cada dígito que se teclea.

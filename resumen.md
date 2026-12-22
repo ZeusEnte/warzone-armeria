@@ -1,6 +1,6 @@
 # Resumen de estado — Armería Warzone
 
-**Última actualización: 2026-11-19** (revisión de temporada, de madrugada y sin el usuario delante).
+**Última actualización: 2026-12-22** (filtro por nivel de jugador, publicado).
 
 El contexto técnico detallado vive en **[CLAUDE.md](CLAUDE.md)**: arquitectura,
 formato de los datos, trampas del scraping y cómo probarlo. Este fichero es la
@@ -13,7 +13,7 @@ bitácora: en qué punto está, qué se decidió y qué viene después.
 El usuario quiere las mejores armas según su nivel y lo que tiene desbloqueado, a ser
 posible leído del juego. Leerlo no se puede (ver `CLAUDE.md`). Hecho lo del nivel, con
 la tabla oficial de Activision. Probado en local. Los crons iban bien (último 21-12).
-**Pendiente:** publicarlo (push), que lo autoriza el usuario.
+Publicado el mismo día con el OK del usuario (commit `15ce271`; la web ya sirve `2026-12-22` y `armeria-v10`). **Abierto:** que el usuario ponga su nivel y mire el panel; no comprobado que Warzone pida los mismos niveles que la tabla. Las armas de temporada se marcan a mano.
 
 ---
 

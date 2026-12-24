@@ -1,10 +1,28 @@
 # Resumen de estado — Armería Warzone
 
-**Última actualización: 2026-12-22** (filtro por nivel de jugador, publicado).
+**Última actualización: 2026-12-24** (robustez del cron y permisos del workflow).
 
 El contexto técnico detallado vive en **[CLAUDE.md](CLAUDE.md)**: arquitectura,
 formato de los datos, trampas del scraping y cómo probarlo. Este fichero es la
 bitácora: en qué punto está, qué se decidió y qué viene después.
+
+---
+
+## 2026-12-24 — Robustez del cron (interfaz `2026-12-24`)
+
+- El workflow se parte: `raspar` solo lee; `build` es el único que escribe en `main`.
+- Dependencias con versión y huella fijas; `soupsieve` sube a 4.1.6 por un fallo conocido.
+- Un modo conservado ya no pierde los accesorios de sus armas. Lo conservado por partes
+  queda fechado en el JSON, sin correo.
+- `meta.json` se escribe de golpe y uno roto no se pisa. Un push a `main` durante el
+  raspado ya no deja el día sin publicar.
+- El validador rechaza puestos imposibles e imágenes de otro servidor.
+- El service worker solo borra sus cachés y no da la página en lugar de los datos.
+- El servidor de pruebas escucha solo en este PC. Nueva ficha `pc/pieza.json`.
+- Pruebas: de 84 a 114, con `main()` entero, el workflow y el service worker.
+
+Raspado real a un fichero aparte: 5 modos, sin avisos. **Por ver:** el primer cron con el
+workflow nuevo (25-12, 06:10 UTC); el push solo prueba la parte de publicar.
 
 ---
 

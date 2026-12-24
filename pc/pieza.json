@@ -1,0 +1,33 @@
+{
+  "formato": 1,
+  "nombre": "warezone",
+  "despues_de": [
+    "base"
+  ],
+  "pasos": [
+    {
+      "como": "usuario",
+      "orden": "py -3 -m pip install --user -r scripts\\requirements.txt"
+    }
+  ],
+  "datos": [],
+  "reclama": {
+    "programas": [
+      "Python.Python.3.13"
+    ],
+    "tareas": [],
+    "inicio": [],
+    "servicios": [],
+    "puertos": [],
+    "credenciales": [],
+    "carpetas": []
+  },
+  "no_subir": [],
+  "al_final": {
+    "tareas": [],
+    "orden": ""
+  },
+  "a_mano": [
+    "Entrar en GitHub la primera vez que se publique (git push), desde una terminal abierta por ti en Inicio"
+  ]
+}

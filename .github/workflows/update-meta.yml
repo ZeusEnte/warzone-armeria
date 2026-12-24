@@ -14,6 +14,7 @@ on:
       - "**.md"
       - "documentacion/**"
       - "_CUARENTENA/**"
+      - "pc/**"
   workflow_dispatch:
 
 # Minimo por defecto: cada job pide abajo solo lo que usa. Asi ni el
@@ -26,36 +27,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # Aqui corre lo que viene de fuera: las dependencias de pip y el HTML de
+  # wzstats. Por eso este job solo puede leer: no comitea ni publica.
+  raspar:
     runs-on: ubuntu-latest
-    # write porque el bot comitea meta.json; pages/id-token, para preparar y
-    # subir el artefacto de Pages.
     permissions:
-      contents: write
-      pages: write
-      id-token: write
+      contents: read
     # ~70 peticiones a 45 s de espera cada una: 20 minutos es de sobra.
     # Sin esto, un wzstats que responde a medias ocupa el runner 6 horas y
     # bloquea el grupo de concurrencia, asi que manana tampoco se publica.
     timeout-minutes: 20
-    outputs:
-      avisos: ${{ steps.revisar.outputs.avisos }}
     steps:
       # "ref: main" y no el commit del run: al pulsar "Re-run" GitHub vuelve al
-      # commit original, el bot ya ha avanzado main y su push se rechaza. El
-      # 2026-11-06 dos relanzamientos acabaron en rojo en "Guardar cambios".
+      # commit original y se rasparia comparando contra datos viejos.
       - uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: scripts/requirements.txt
 
       - name: Instalar dependencias
-        run: pip install -r scripts/requirements.txt
+        run: pip install --require-hashes -r scripts/requirements.txt
 
       # Rapidas y sin red: si el parser esta roto, mejor enterarse antes de
       # lanzar 70 peticiones contra wzstats.
@@ -70,23 +65,72 @@ jobs:
         if: github.event_name != 'push'
         run: python scripts/scrape.py
 
-      # Un JSON sintacticamente valido pero con basura dentro se publicaria sin
-      # que nadie se entere. Esto lo para antes del commit.
-      - name: Validar el JSON generado
-        run: python scripts/validar_meta.py
+      - name: Pasar los datos al job que publica
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: meta-nueva
+          path: docs/data/meta.json
+          if-no-files-found: error
+          retention-days: 1
 
+  # El unico que puede escribir en main. No instala nada y del job anterior solo
+  # acepta un JSON, que valida con el codigo de main.
+  build:
+    needs: raspar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      avisos: ${{ steps.revisar.outputs.avisos }}
+    steps:
+      # Siempre lo ultimo de main, no el commit que disparo el run: es lo que se
+      # quiere publicado, y con un "Re-run" el commit original ya es viejo.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Recoger los datos de hoy
+        if: github.event_name != 'push'
+        uses: actions/download-artifact@v4
+        with:
+          name: meta-nueva
+          path: ${{ runner.temp }}/nueva
+
+      # Si alguien empuja a main mientras tanto, el push del bot se rechaza. Se
+      # vuelve a poner el dato de hoy encima del main nuevo y se reintenta.
+      # Se valida antes de cada commit: lo que no pase, ni se guarda ni se publica.
       - name: Guardar cambios
         if: github.event_name != 'push'
+        env:
+          NUEVA: ${{ runner.temp }}/nueva/meta.json
         run: |
           git config user.name "meta-bot"
           git config user.email "actions@github.com"
-          if git diff --quiet -- docs/data/meta.json; then
-            echo "La meta no ha cambiado hoy."
-          else
+          for intento in 1 2 3; do
+            git fetch --quiet --depth=1 origin main
+            git checkout --quiet --force --detach FETCH_HEAD
+            cp "$NUEVA" docs/data/meta.json
+            python3 scripts/validar_meta.py
+            if git diff --quiet -- docs/data/meta.json; then
+              echo "La meta no ha cambiado hoy."
+              exit 0
+            fi
             git add docs/data/meta.json
-            git commit -m "meta: actualizacion $(date -u +%Y-%m-%d)"
-            git push
-          fi
+            git commit --quiet -m "meta: actualizacion $(date -u +%Y-%m-%d)"
+            if git push --quiet origin HEAD:main; then
+              echo "Guardado en main."
+              exit 0
+            fi
+            echo "main ha avanzado mientras tanto (intento $intento)."
+          done
+          echo "::error::No se pudo guardar el dato de hoy en main."
+          exit 1
+
+      # Tambien en un push, que no pasa por el paso anterior.
+      - name: Validar lo que se va a publicar
+        run: python3 scripts/validar_meta.py
 
       - name: Revisar avisos del scraper
         id: revisar
@@ -95,7 +139,7 @@ jobs:
         # formato clave=valor y el paso revienta -> "deploy" no corre y la web
         # NO se republica, justo el dia que hubo un fallo de raspado.
         run: |
-          python - <<'PY'
+          python3 - <<'PY'
           import json, os, pathlib
           d = json.loads(pathlib.Path("docs/data/meta.json").read_text(encoding="utf-8"))
           avisos = d.get("warnings") or []
@@ -109,7 +153,6 @@ jobs:
               print("avisos=" + json.dumps(avisos, ensure_ascii=False), file=f)
           PY
 
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
@@ -132,7 +175,7 @@ jobs:
   # igual con el dato conservado, pero la ejecucion queda en rojo y GitHub manda
   # el correo. Si esto fuera un paso de "build", el fallo impediria publicar.
   avisar:
-    needs: [build, deploy]
+    needs: [raspar, build, deploy]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # OJO, esto es lo que hace que el aviso llegue de verdad. Sin "always()"
@@ -151,9 +194,14 @@ jobs:
       # el raspado fuera perfecto, porque nadie lo esta viendo.
       - name: Fallar si el despliegue no salio bien
         env:
+          ESTADO_RASPAR: ${{ needs.raspar.result }}
           ESTADO_BUILD: ${{ needs.build.result }}
           ESTADO_DEPLOY: ${{ needs.deploy.result }}
         run: |
+          if [ "$ESTADO_RASPAR" != "success" ]; then
+            echo "::error::El job 'raspar' termino en '$ESTADO_RASPAR': la web sigue con el ultimo dato bueno."
+            exit 1
+          fi
           if [ "$ESTADO_BUILD" != "success" ]; then
             echo "::error::El job 'build' termino en '$ESTADO_BUILD': esta ejecucion no ha publicado nada."
             exit 1

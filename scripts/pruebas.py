@@ -10,12 +10,20 @@ esperar a que wzstats se caiga.
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 import importlib.util
+import io
+import json
 import pathlib
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 AQUI = pathlib.Path(__file__).resolve().parent
+RAIZ = AQUI.parent
 
 
 def cargar(nombre: str):
@@ -533,6 +541,214 @@ malo["modes"]["m0"]["stale_since"] = "2026-08-19T06:10:00+00:00"
 errores, notas = va.validar(malo)
 comprobar("un modo conservado avisa pero no bloquea",
           errores == [] and any("conservado" in n for n in notas))
+
+for puesto in (-1, 0, True):
+    malo = copy.deepcopy(BUENO)
+    malo["modes"]["m0"]["weapons"][0]["positions"][0]["rank"] = puesto
+    comprobar(f"caza un puesto {puesto!r}", any("puesto" in e for e in va.validar(malo)[0]))
+
+malo = copy.deepcopy(BUENO)
+malo["modes"]["m0"]["weapons"][0]["image"] = "https://otro.example/a.png"
+comprobar("caza una imagen de otro servidor", any("imagen" in e for e in va.validar(malo)[0]))
+comprobar("y el scraper ni la recoge",
+          sc.parse_meta_page(META_HTML.replace("img.wzstats.gg", "otro.example"))[0]["image"] == "")
+
+viejo = copy.deepcopy(BUENO)
+viejo["season_stale_since"] = "2026-08-01T06:10:00+00:00"
+viejo["builds"]["arma0"]["stale_since"] = "2026-08-02T06:10:00+00:00"
+errores, notas = va.validar(viejo)
+comprobar("lo conservado por partes queda escrito y no bloquea",
+          errores == [] and any("temporada conservada del 2026-08-01" in n for n in notas)
+          and any("1 armas con accesorios conservados, el mas viejo del 2026-08-02" in n for n in notas))
+comprobar("dice que hay accesorios de armas que no estan en ningun modo",
+          any("ningun modo" in n and "arma0" in n for n in notas))
+
+# --------------------------------------------------------------------------
+# main() entero, con wzstats de mentira. Cada modo tiene un arma propia ademas
+# de las comunes: la propia es la que perdia los accesorios al caerse su modo.
+# --------------------------------------------------------------------------
+
+print("\nmain() con un modo caido")
+
+
+def pagina_meta(mode_id: str) -> str:
+    return META_HTML.replace("M15 MOD 0", f"SOLO {mode_id}").replace("m15-mod-0", f"solo-{mode_id}")
+
+
+def raspar(salida: pathlib.Path, caidas=()) -> tuple[int, dict]:
+    """Lanza main() sin red. "caidas" son trozos de URL que hoy no contestan."""
+    def get_falso(url, session, tries=3):
+        if any(c in url for c in caidas):
+            raise sc.ErrorDeDescarga(f"{url}: caida de mentira")
+        if "wzranked" in url:
+            return "Season 5 Reloaded, 2026"
+        for m in sc.MODES:
+            if url == m["url"]:
+                return pagina_meta(m["id"])
+            if url == m["perks_url"]:
+                return PERKS_HTML
+        return FICHA_NUEVA
+
+    bueno = sc.get
+    sc.get = get_falso
+    try:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            codigo = sc.main(["--salida", str(salida), "--pausa", "0"])
+    finally:
+        sc.get = bueno
+    try:
+        return codigo, json.loads(salida.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return codigo, {}
+
+
+def fechar(salida: pathlib.Path, cuando: str) -> None:
+    d = json.loads(salida.read_text(encoding="utf-8"))
+    d["generated_at"] = cuando
+    salida.write_text(json.dumps(d), encoding="utf-8")
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    salida = pathlib.Path(tmp) / "meta.json"
+    codigo, dia1 = raspar(salida)
+    comprobar("un dia bueno sale con 0 y sin avisos", codigo == 0 and dia1["warnings"] == [])
+    comprobar("y no marca nada como conservado", "stale_since" not in json.dumps(dia1))
+    AYER = "2026-08-19T06:10:00+00:00"
+    fechar(salida, AYER)
+
+    codigo, dia2 = raspar(salida, caidas=["/meta/ranked/resurgence", "wzranked",
+                                         "best-loadouts/solo-multiplayer_ranked"])
+    comprobar("el modo caido se conserva y se avisa",
+              codigo == 0 and dia2["modes"]["resurgence_ranked"].get("stale") is True
+              and len(dia2["warnings"]) == 1, str(dia2.get("warnings")))
+    comprobar("el modo caido conserva los accesorios de sus armas propias",
+              "solo-resurgence_ranked" in dia2["builds"])
+    comprobar("y dice de que dia son",
+              dia2["builds"].get("solo-resurgence_ranked", {}).get("stale_since") == AYER)
+    comprobar("una ficha suelta que falla tambien queda fechada",
+              dia2["builds"]["solo-multiplayer_ranked"].get("stale_since") == AYER)
+    comprobar("una ficha releida hoy no lleva fecha vieja", "stale_since" not in dia2["builds"]["fg42"])
+    comprobar("la temporada conservada queda fechada",
+              dia2["season"] == dia1["season"] and dia2.get("season_stale_since") == AYER)
+    fechar(salida, "2026-08-20T06:10:00+00:00")
+    _, dia3 = raspar(salida, caidas=["/meta/ranked/resurgence", "wzranked"])
+    comprobar("al segundo dia siguen los accesorios y la fecha es la primera",
+              dia3["builds"].get("solo-resurgence_ranked", {}).get("stale_since") == AYER
+              and dia3.get("season_stale_since") == AYER)
+    _, dia4 = raspar(salida)
+    comprobar("cuando todo vuelve, se quitan las marcas", "stale_since" not in json.dumps(dia4))
+
+    antes = salida.read_bytes()
+    codigo, _ = raspar(salida, caidas=[m["url"] for m in sc.MODES])
+    comprobar("si no se lee ningun modo, sale con 1 y no toca el fichero",
+              codigo == 1 and salida.read_bytes() == antes)
+
+    salida.write_text('{"modes": {"resur', encoding="utf-8")
+    codigo, _ = raspar(salida)
+    comprobar("un JSON anterior roto no se pisa",
+              codigo == 1 and salida.read_text(encoding="utf-8") == '{"modes": {"resur')
+
+    salida.write_bytes(antes)
+    volcar = json.dump
+
+    def disco_lleno(*a, **k):
+        raise OSError("disco lleno de mentira")
+
+    # Se corta en mitad de la escritura, sea cual sea la forma de escribir.
+    escribir = pathlib.Path.write_text
+
+    def escribir_a_medias(self, texto, *a, **k):
+        escribir(self, texto[:50], *a, **k)
+        disco_lleno()
+
+    json.dump = disco_lleno
+    pathlib.Path.write_text = escribir_a_medias
+    try:
+        raspar(salida)
+    except OSError:
+        pass
+    finally:
+        json.dump = volcar
+        pathlib.Path.write_text = escribir
+    comprobar("un corte al escribir deja entero el JSON de antes", salida.read_bytes() == antes)
+    comprobar("y no deja restos", [f.name for f in pathlib.Path(tmp).iterdir()] == ["meta.json"])
+
+# --------------------------------------------------------------------------
+# Workflow, dependencias y servidor de pruebas: se leen como texto.
+# --------------------------------------------------------------------------
+
+print("\nworkflow y dependencias")
+flujo = (RAIZ / ".github/workflows/update-meta.yml").read_text(encoding="utf-8")
+trozos = re.split(r"^  (\w+):$", flujo[flujo.index("\njobs:"):], flags=re.M)
+trabajos = dict(zip(trozos[1::2], trozos[2::2]))
+sin_notas = {n: re.sub(r"^\s*#.*$", "", c, flags=re.M) for n, c in trabajos.items()}
+ajenos = [n for n, c in sin_notas.items() if "pip install" in c or "scrape.py" in c]
+comprobar("hay un job que instala y raspa", ajenos != [])
+comprobar("el job que instala y raspa no puede escribir en nada",
+          all(": write" not in sin_notas[n] for n in ajenos), str(ajenos))
+comprobar("ni se queda con la credencial de git",
+          all("persist-credentials: false" in sin_notas[n] for n in ajenos))
+comprobar("el aviso corre siempre y mira todos los jobs",
+          "if: always()" in sin_notas["avisar"]
+          and all(f"needs.{n}.result" in sin_notas["avisar"] for n in trabajos if n != "avisar"))
+pedidos = [l for l in (AQUI / "requirements.txt").read_text(encoding="utf-8").splitlines()
+           if l and not l.startswith("#")]
+comprobar("todas las dependencias llevan version y huella",
+          all(re.fullmatch(r"[\w-]+==[\w.]+ --hash=sha256:[0-9a-f]{64}", l) for l in pedidos))
+comprobar("el servidor de pruebas solo escucha en este PC",
+          re.search(r"^& \$python -m http\.server .*--bind 127\.0\.0\.1",
+                    (AQUI / "servidor-pruebas.ps1").read_text(encoding="utf-8-sig"), re.M))
+
+# --------------------------------------------------------------------------
+# Service worker, ejecutado de verdad con un navegador de mentira.
+# --------------------------------------------------------------------------
+
+print("\nservice worker")
+SW_JS = r"""
+const fs = require("fs");
+const almacenes = {"armeria-v1": {}, "otro-proyecto-v3": {}};
+const clave = r => new URL(typeof r === "string" ? r : r.url, "https://x.test/app/").href;
+const abrir = n => {
+  const a = almacenes[n] = almacenes[n] || {};
+  return {match: async r => a[clave(r)], put: async (r, v) => { a[clave(r)] = v; },
+          add: async u => { a[clave(u)] = {de: clave(u)}; }};
+};
+global.caches = {
+  open: async n => abrir(n), keys: async () => Object.keys(almacenes),
+  delete: async n => delete almacenes[n],
+  match: async r => { for (const n in almacenes) { const v = await abrir(n).match(r); if (v) return v; } },
+};
+const oyentes = {};
+global.self = {addEventListener: (t, f) => { oyentes[t] = f; }, skipWaiting() {},
+               clients: {claim() {}}, location: {origin: "https://x.test"}};
+global.Response = {error: () => ({de: "error"})};
+global.fetch = async () => { throw new Error("sin red"); };
+(0, eval)(fs.readFileSync(process.argv[process.argv.length - 1], "utf8"));
+const lanzar = async (t, ev) => { let p; ev.waitUntil = ev.respondWith = x => { p = x; }; oyentes[t](ev); return p; };
+const pedir = async (ruta, mode) => {
+  const r = await lanzar("fetch", {request: {method: "GET", url: "https://x.test/app/" + ruta, mode}});
+  return r ? r.de : "nada";
+};
+(async () => {
+  await lanzar("install", {});
+  await lanzar("activate", {});
+  console.log(JSON.stringify({
+    caches: Object.keys(almacenes), datos: await pedir("data/meta.json", "cors"),
+    pagina: await pedir("?x=1", "navigate"),
+  }));
+})();
+"""
+if shutil.which("node"):
+    r = subprocess.run(["node", "-e", SW_JS, "--", str(RAIZ / "docs/sw.js")],
+                       capture_output=True, text=True, encoding="utf-8")
+    sw = json.loads(r.stdout) if r.returncode == 0 else {"caches": [], "datos": r.stderr, "pagina": ""}
+    comprobar("borra su cache vieja y deja la de otros proyectos",
+              "armeria-v1" not in sw["caches"] and "otro-proyecto-v3" in sw["caches"], str(sw))
+    comprobar("sin red y sin datos guardados, meta.json falla en vez de devolver la pagina",
+              sw["datos"] == "error", str(sw["datos"]))
+    comprobar("sin red, la pagina si se abre con la guardada", sw["pagina"].endswith("index.html"))
+else:
+    print("  omitido  no hay Node en esta maquina")
 
 print()
 if fallos:

@@ -29,8 +29,8 @@ documentacion/                     informes y documentación técnica (auditorí
 _CUARENTENA/                       basura apartada para que el usuario la borre; en .gitignore
 scripts/scrape.py                  el scraper (única lógica de servidor). Tiene CLI, ver --help
 scripts/validar_meta.py            invariantes del JSON generado; corre en el workflow
-scripts/pruebas.py                 pruebas del parser y del validador. Sin red, un segundo
-scripts/requirements.txt           requests + beautifulsoup4
+scripts/pruebas.py                 pruebas: parser, validador, main() con caidas, workflow y sw.js. Sin red
+scripts/requirements.txt           requests + beautifulsoup4 y lo que arrastran, con version y huella fijas
 scripts/comprobar.ps1              comprobacion declarada. Solo lee. 0 si va bien
 scripts/servidor-pruebas.ps1       sirve docs\ en local para ver un cambio sin publicarlo
 docs/index.html                    la app entera: HTML + CSS + JS, sin build ni dependencias
@@ -38,6 +38,7 @@ docs/sw.js                         service worker (funciona sin cobertura). Subi
 docs/data/meta.json          680K  datos generados. NO EDITAR A MANO, NO LEER ENTERO
 docs/manifest.webmanifest          para "añadir a pantalla de inicio" en el móvil
 docs/icons/                        iconos generados con PIL (ver historial de git)
+pc/pieza.json                      lo que necesita en este PC (formato en PC-Despacho\PIEZA.md)
 .github/workflows/update-meta.yml  cron 06:10 UTC + push (solo despliega) + manual
 ```
 
@@ -78,9 +79,10 @@ sin cambiar a la vez `path: docs` en el workflow.
       "items": [{"name":"Sprinter","slot":"Perk 2","tier":"META","kind":"perk"}]
     }
   },
-  "builds": {                                    // solo las ~66 armas de tier S y A
+  "builds": {                                    // solo las ~60 armas de tier S y A
     "fg42": {
       "name": "FG42", "max_level": 41,
+      "stale_since": "...",                      // solo si hoy no se pudo releer su ficha
       "builds": [{
         "context": "Warzone Resurgence",         // = modes[x].context
         "label": "Recommended",                  // o LOW RECOIL, PRESTIGE, CONVERSION KIT...
@@ -121,7 +123,7 @@ python scripts/pruebas.py         # pruebas del parser y del validador. Sin red,
 python scripts/scrape.py          # ~4 min, ~70 peticiones. Regenera meta.json
 python scripts/validar_meta.py    # invariantes del JSON
 
-cd docs && python -m http.server 8765   # http://127.0.0.1:8765
+cd docs && python -m http.server 8765 --bind 127.0.0.1   # http://127.0.0.1:8765
 ```
 
 **Para tocar el parser, no lances los cinco modos.** El scraper tiene CLI:
@@ -250,7 +252,29 @@ publica. Para publicar sin raspar basta un push que toque `docs/` o el código.
 **Y «Re-run» desde el correo acababa en rojo hasta el 2026-11-06.** GitHub vuelve al
 commit original del run; como el bot ya había avanzado `main`, el `git push` de
 «Guardar cambios» fallaba (deducido: los registros piden sesión y no se leyeron). Por
-eso el checkout de `build` lleva `ref: main`.
+eso los checkout llevan `ref: main`.
+
+### Quién puede escribir en el workflow (2026-12-24)
+
+Cuatro jobs: `raspar` → `build` → `deploy` → `avisar`. **`raspar` instala las
+dependencias y lee wzstats, y solo tiene permiso de lectura**; pasa el `meta.json`
+como artefacto. `build` es el único con `contents: write`: no instala nada, valida ese
+JSON con el código de `main`, commitea y prepara la web. Si el push se rechaza porque
+`main` ha avanzado, pone el dato de hoy encima de lo nuevo y reintenta (tres veces).
+**No juntarlos otra vez ni meter un `pip install` en `build`**: lo vigila `pruebas.py`.
+
+Las dependencias van con versión y huella exactas (`pip` rechaza lo demás), así que
+**no se actualizan solas**: se cambian versión y huella a mano en `requirements.txt`.
+
+### Lo que se conserva por partes queda fechado, pero no avisa (2026-12-24)
+
+`builds[slug].stale_since` y `season_stale_since` dicen desde cuándo se arrastra un dato
+que no se ha podido releer; `validar_meta.py` lo escribe como nota en el registro. No
+genera `warnings`, así que ni correo ni rojo. Las armas de un modo conservado mantienen
+sus accesorios; las que bajan de A a B los pierden, y es a propósito.
+
+`meta.json` se escribe en un `.tmp` y se cambia de golpe. Si el anterior está roto, el
+scraper sale con 1 sin tocarlo (`PrevioIlegible`): se recupera con git.
 
 **Ojo con la antigüedad como red de seguridad:** `comprobar.ps1` tolera 3 días, así
 que un fallo de publicado no se ve hasta el tercero. Es a propósito, pero significa

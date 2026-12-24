@@ -17,10 +17,10 @@ un cron de GitHub Actions raspa, hace commit del JSON y republica la página.
 ## Cómo funciona
 
 ```
-.github/workflows/update-meta.yml   cron diario 06:10 UTC → scraper → commit → deploy a Pages
+.github/workflows/update-meta.yml   cron diario 06:10 UTC → raspar → build (commit) → deploy a Pages
 scripts/scrape.py                   raspa wzstats.gg y escribe docs/data/meta.json
 scripts/validar_meta.py             comprueba que el JSON generado tiene sentido
-scripts/pruebas.py                  pruebas del parser y del validador, sin red
+scripts/pruebas.py                  pruebas del scraper, el validador, el workflow y sw.js, sin red
 docs/index.html                     la app (HTML+JS plano, sin build ni dependencias)
 docs/sw.js                          service worker: la app funciona sin cobertura
 docs/data/meta.json                 los datos: 5 modos, tiers, puestos y accesorios
@@ -31,7 +31,7 @@ documentacion/                      informes y documentación técnica del proye
 
 - las armas con su **tier** (S/A/B/C/D) y su **puesto oficial** por categoría
   (`#1 Long Range`, `#2 Close Range`, `#1 Sniper`…),
-- los **accesorios** de las ~66 armas de tier S y A, separados por modo (la build
+- los **accesorios** de las armas de tier S y A (unas 60; las de B para abajo no llevan), separados por modo (la build
   de Resurgence no es la de Battle Royale) y por variante (Recommended, LOW
   RECOIL, PRESTIGE…),
 - el **requisito de desbloqueo de cada accesorio**: `Level 37`, `Armory`,
@@ -78,7 +78,7 @@ python scripts/pruebas.py         # pruebas del parser, sin red, en un segundo
 python scripts/scrape.py          # ~4 min, ~70 peticiones. Regenera docs/data/meta.json
 python scripts/validar_meta.py    # revisa que el JSON generado no sea basura
 
-cd docs && python -m http.server  # http://localhost:8000
+cd docs && python -m http.server --bind 127.0.0.1  # http://127.0.0.1:8000
 ```
 
 Abrir `docs/index.html` con doble clic **no** funciona: el navegador bloquea el
@@ -112,7 +112,12 @@ de cada arma. Se guarda en el navegador de cada dispositivo, no sale de ahí.
 - Si el cron lleva más de 48 h sin actualizar, la web lo dice en cabecera.
 - Si **wzranked.com** (de donde sale el nombre de la temporada) no contesta, se
   conserva el nombre anterior en vez de degradarlo a un texto genérico.
-- Si una **ficha de arma** falla, se conservan sus accesorios del día anterior.
+- Si una **ficha de arma** falla, se conservan sus accesorios del día anterior. Lo
+  mismo con las armas de un modo que no se haya podido leer. Tanto esto como la
+  temporada conservada quedan fechados en el JSON (`stale_since`,
+  `season_stale_since`) y en el registro del workflow, **pero no mandan correo**.
+- Si el `meta.json` anterior está **roto**, el scraper se para sin pisarlo.
+- Si alguien empuja a `main` mientras se raspa, el bot reintenta encima de lo nuevo.
 
 ## Qué hacer tú cuando llegue un aviso (sin nadie detrás)
 
@@ -129,7 +134,7 @@ qué job está en rojo:
   conservado del día anterior en ese modo. **No hay que hacer nada** ese día. Si el
   mismo aviso se repite tres o cuatro días, wzstats ha cambiado su HTML y el parser
   necesita a alguien que lo toque; mientras tanto la web sigue en pie con lo último bueno.
-- `build` en rojo: nada se ha publicado hoy y la web sigue con lo de ayer. Mira el
+- `raspar` o `build` en rojo: nada se ha publicado hoy y la web sigue con lo de ayer. Mira el
   paso que falló; si es «Raspar la meta» con ningún modo leído, wzstats está caída o
   cambiada. Un día suelto no importa; varios seguidos, lo mismo que el punto anterior.
 
@@ -145,7 +150,7 @@ actividad en el repo; con el bot commiteando a diario no debería pasar), pulsa
 cuenta que GitHub retrasa los cron horas en días cargados: entre el 11 y el 14 de
 septiembre de 2026 corrió entre las 10:40 y las 12:37 UTC en vez de a las 06:10.
 
-**4. Quieres comprobarlo a mano desde cualquiera de los dos PC:**
+**4. Quieres comprobarlo a mano desde el PC:**
 
 ```powershell
 F:\COMPARTIDO\Claude\Warezone\scripts\comprobar.ps1

@@ -95,7 +95,7 @@
 
   .tier{font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;color:#0b0e13}
   .tier.S{background:var(--s)} .tier.A{background:var(--a)} .tier.B{background:var(--b)}
-  .tier.C{background:var(--c);color:#e8edf5} .tier.D{background:var(--d);color:#e8edf5}
+  .tier.C{background:var(--c);color:#e8edf5} .tier.D,.tier.E,.tier.F{background:var(--d);color:#e8edf5}
   /* Las tier lists de ventajas empiezan en META, no en S. */
   .tier.META{background:var(--s)}
 
@@ -335,7 +335,7 @@ const DEFAULTS = {mode:"resurgence", style:"agresivo", input:"mando", avoid:[], 
 // mira desde el Windows Gamer para saber si ya tiene la versión publicada. Si
 // hay más de una publicación el mismo día se añade letra (b, c...), o desde
 // Gamer no habría forma de distinguirlas.
-const UI_VERSION = "2026-12-22";
+const UI_VERSION = "2026-12-24";
 let profile = load();
 let DATA = null;
 let openSlug = null;
@@ -1238,7 +1238,7 @@ fetch("data/meta.json", {cache:"no-cache"})
     renderTag();
     mostrarError("No se pudo cargar data/meta.json (" + e.message +
       "). Si has abierto el archivo con doble clic, el navegador bloquea la lectura: " +
-      "sírvelo con «python -m http.server» desde la carpeta docs/.");
+      "sírvelo con «python -m http.server --bind 127.0.0.1» desde la carpeta docs/.");
   });
 
 // Sin service worker, la app instalada en el móvil solo enseñaba el error de red

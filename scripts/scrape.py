@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import re
 import sys
@@ -152,6 +153,11 @@ def slug_from(card) -> str:
     return link["href"].rsplit("/", 1)[-1]
 
 
+def imagen_buena(url: str) -> str:
+    """Solo imagenes del servidor de wzstats: la web las carga en el movil tal cual."""
+    return url if url.startswith("https://img.wzstats.gg/") else ""
+
+
 def parse_meta_page(html: str) -> list:
     """Devuelve las armas de una pagina de meta, con su tier y su ranking."""
     soup = BeautifulSoup(html, "html.parser")
@@ -224,7 +230,7 @@ def parse_meta_page(html: str) -> list:
                 "positions": positions,
                 "weapon_type": weapon_type,
                 "tags": tags,
-                "image": img["src"] if img is not None and img.has_attr("src") else "",
+                "image": imagen_buena(img["src"] if img is not None and img.has_attr("src") else ""),
             }
         )
 
@@ -400,10 +406,10 @@ def parse_max_level(html: str) -> int:
     return 0
 
 
-def detect_season(session: requests.Session, previa: str = "") -> str:
+def detect_season(session: requests.Session) -> str:
     """La temporada sale de wzranked.com, que es un servidor ajeno mas.
 
-    Si hoy no contesta, se conserva la que ya teniamos: el literal generico
+    Si hoy no contesta devuelve "" y main() conserva la que ya teniamos: el literal generico
     empeoraria la cabecera de la web ("Temporada actual" donde ponia "Season 5
     Reloaded, 2026") y ese dato bueno se perderia para siempre. Misma politica
     que con los modos y los accesorios.
@@ -417,7 +423,7 @@ def detect_season(session: requests.Session, previa: str = "") -> str:
         aviso("aviso: wzranked no traia el numero de temporada")
     except Exception as exc:
         aviso(f"aviso: no se pudo leer la temporada ({exc})")
-    return previa or "Temporada actual"
+    return ""
 
 
 def pick_for_builds(modes: dict, budget: int = BUILD_BUDGET) -> list:
@@ -617,14 +623,46 @@ def fusionar_cambios(previos: list, nuevos: list) -> list:
     return salida
 
 
+class PrevioIlegible(RuntimeError):
+    """El meta.json anterior existe pero no se entiende."""
+
+
 def cargar_previo(ruta: pathlib.Path) -> dict:
+    """Lee el JSON de la pasada anterior. Que no exista es normal; que este roto, no.
+
+    Tratar un fichero roto como "no habia nada" lo pisaria, y con el se irian las
+    fechas de entrada en el tier y los datos que se conservan cuando falla un modo.
+    """
     if not ruta.exists():
         return {}
     try:
-        return json.loads(ruta.read_text(encoding="utf-8"))
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
     except Exception as exc:
-        aviso(f"aviso: no se pudo leer el meta.json anterior ({exc})")
-        return {}
+        raise PrevioIlegible(f"{ruta} existe pero no se puede leer: {exc}") from exc
+    if not isinstance(datos, dict):
+        raise PrevioIlegible(f"{ruta} existe pero no es un objeto JSON")
+    return datos
+
+
+def escribir_json(ruta: pathlib.Path, datos: dict) -> None:
+    """Escribe al lado y cambia de golpe: un corte a medias no rompe el bueno."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    temporal = ruta.with_name(ruta.name + ".tmp")
+    try:
+        with open(temporal, "w", encoding="utf-8") as f:
+            json.dump(datos, f, ensure_ascii=False, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporal, ruta)
+    finally:
+        temporal.unlink(missing_ok=True)
+
+
+def heredar_build(entrada: dict, previo: dict) -> dict:
+    """Copia los accesorios de ayer y anota desde cuando no se han podido releer."""
+    copia = dict(entrada)
+    copia["stale_since"] = entrada.get("stale_since") or previo.get("generated_at", "")
+    return copia
 
 
 def parsear_argumentos(argv=None) -> argparse.Namespace:
@@ -666,7 +704,11 @@ def main(argv=None) -> int:
     modos_pedidos = [m for m in MODES if not args.modo or m["id"] in args.modo]
 
     session = requests.Session()
-    previo = cargar_previo(args.salida)
+    try:
+        previo = cargar_previo(args.salida)
+    except PrevioIlegible as exc:
+        print(f"ERROR: {exc}. No se toca: recuperalo con git antes de raspar.", file=sys.stderr)
+        return 1
     modes: dict = {}
     avisos: list = []
     # slug -> URL de imagen, con lo que vaya apareciendo en cualquier pagina.
@@ -734,7 +776,15 @@ def main(argv=None) -> int:
         anteriores = previo.get("builds") or {}
         for slug, _ in targets:
             if slug in anteriores:
-                builds[slug] = anteriores[slug]
+                builds[slug] = heredar_build(anteriores[slug], previo)
+        # Un modo conservado sigue ensenando sus armas, pero no entra en la lista
+        # de hoy: sin esto se quedaba sin accesorios justo el dia que fallaba.
+        for modo in modes.values():
+            if not modo.get("stale"):
+                continue
+            for w in modo["weapons"]:
+                if w["slug"] in anteriores and w["slug"] not in builds:
+                    builds[w["slug"]] = heredar_build(anteriores[w["slug"]], previo)
 
         print(f"-> accesorios de {len(targets)} armas")
         fallos = 0
@@ -761,8 +811,7 @@ def main(argv=None) -> int:
                 aviso(f"{slug}: la ficha no traia ninguna build")
             time.sleep(args.pausa)
 
-        heredados = sum(1 for slug, _ in targets
-                        if slug in anteriores and builds.get(slug) is anteriores[slug])
+        heredados = sum(1 for b in builds.values() if b.get("stale_since"))
         if heredados:
             print(f"   {heredados} armas conservan los accesorios de la actualizacion anterior")
         # Un fallo suelto es ruido de red; que falle un tercio significa que
@@ -829,9 +878,10 @@ def main(argv=None) -> int:
         cambios = fusionar_cambios(previo.get("changes") or [], cambios)
         anterior_ts = previo.get("previous_generated_at", "")
 
+    temporada = detect_season(session)
     payload = {
         "generated_at": ahora.isoformat(timespec="seconds"),
-        "season": detect_season(session, previo.get("season", "")),
+        "season": temporada or previo.get("season", "") or "Temporada actual",
         "base_game": BASE_GAME,
         "source": "wzstats.gg",
         "previous_generated_at": anterior_ts,
@@ -842,14 +892,18 @@ def main(argv=None) -> int:
         "builds": builds,
     }
 
+    # Que la temporada sea la guardada no se nota a simple vista: se anota desde cuando.
+    if not temporada:
+        payload["season_stale_since"] = (
+            previo.get("season_stale_since") or previo.get("generated_at", ""))
+
     if args.simular:
         print(f"[simulacion] no se escribe nada. {len(modes)} modos, {len(builds)} armas con build, "
               f"{sum(len(p.get('items') or []) for p in perks.values())} ventajas, "
               f"{len(cambios)} cambios, {len(avisos)} avisos")
         return 0
 
-    args.salida.parent.mkdir(parents=True, exist_ok=True)
-    args.salida.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    escribir_json(args.salida, payload)
     print(f"escrito {args.salida} ({args.salida.stat().st_size // 1024} KB)")
     for a in avisos:
         print(f"AVISO: {a}", file=sys.stderr)

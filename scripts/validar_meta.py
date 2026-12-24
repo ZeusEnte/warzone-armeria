@@ -30,6 +30,7 @@ MODOS_MINIMOS = 3
 ARMAS_MINIMAS_POR_MODO = 3
 BUILDS_MINIMAS = 20
 TIERS_VALIDOS = {"S", "A", "B", "C", "D", "E", "F"}
+IMAGENES = "https://img.wzstats.gg/"
 ROLES_VALIDOS = {"largo", "corto", "sniper", "otro"}
 CLAVES_RAIZ = {"generated_at", "season", "base_game", "source", "changes", "modes", "perks", "builds"}
 
@@ -101,8 +102,13 @@ def validar(datos: dict) -> tuple[list, list]:
             for p in w.get("positions") or []:
                 if p.get("role") not in ROLES_VALIDOS:
                     errores.append(f"{quien}: papel invalido {p.get('role')!r}")
-                if not isinstance(p.get("rank"), int):
-                    errores.append(f"{quien}: puesto no numerico {p.get('rank')!r}")
+                puesto = p.get("rank")
+                if not isinstance(puesto, int) or isinstance(puesto, bool):
+                    errores.append(f"{quien}: puesto no numerico {puesto!r}")
+                elif puesto < 1:
+                    errores.append(f"{quien}: puesto imposible {puesto}")
+            if w.get("image") and not str(w["image"]).startswith(IMAGENES):
+                errores.append(f"{quien}: imagen de otro servidor {w['image']!r}")
 
         # Si ningun arma del modo tiene papel util, la web no puede recomendar
         # nada: se quedarian las tres tarjetas de equipamiento vacias.
@@ -139,6 +145,18 @@ def validar(datos: dict) -> tuple[list, list]:
     builds = datos.get("builds") or {}
     if len(builds) < BUILDS_MINIMAS:
         errores.append(f"solo {len(builds)} armas con accesorios, se esperaban {BUILDS_MINIMAS}+")
+
+    conocidas = {w.get("slug") for m in modos.values() for w in m.get("weapons") or []}
+    sueltas = sorted(set(builds) - conocidas)
+    if sueltas:
+        notas.append(f"accesorios de armas que no estan en ningun modo: {', '.join(sueltas)}")
+
+    # Lo que se arrastra de otro dia no da error ni aviso: aqui queda escrito.
+    if datos.get("season_stale_since"):
+        notas.append(f"temporada conservada del {str(datos['season_stale_since'])[:10]}")
+    viejas = sorted(str(b["stale_since"])[:10] for b in builds.values() if b.get("stale_since"))
+    if viejas:
+        notas.append(f"{len(viejas)} armas con accesorios conservados, el mas viejo del {viejas[0]}")
 
     huerfanos = set()
     for slug, entrada in builds.items():

@@ -11,7 +11,7 @@
  * Al cambiar cualquier archivo de la web hay que subir VERSION: es lo que borra
  * la caché vieja y evita que un usuario se quede con la interfaz de antes.
  */
-const VERSION = "armeria-v10";
+const VERSION = "armeria-v11";
 
 // Lo mínimo para que la app arranque sin red. meta.json NO va aquí: se cachea
 // solo cuando el usuario ya lo ha descargado una vez, y pesa 680 KB.
@@ -38,9 +38,10 @@ self.addEventListener("install", ev => {
 });
 
 self.addEventListener("activate", ev => {
+  // caches.keys() trae las de todo zeusente.github.io, no solo las nuestras.
   ev.waitUntil(
     caches.keys()
-      .then(claves => Promise.all(claves.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(claves => Promise.all(claves.filter(k => k.startsWith("armeria-") && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -53,18 +54,24 @@ self.addEventListener("fetch", ev => {
 
   if(ES_ESTATICO.test(new URL(req.url).pathname)){
     ev.respondWith(
-      caches.match(req).then(hit => hit || fetch(req).then(res => guardar(req, res)))
+      buscar(req).then(hit => hit || fetch(req).then(res => guardar(req, res)))
     );
     return;
   }
 
-  // Red primero: si hay conexión, siempre gana el dato fresco.
+  // Red primero: si hay conexión, siempre gana el dato fresco. index.html solo
+  // vale de respaldo para una página: dado como meta.json parecería un dato roto.
   ev.respondWith(
     fetch(req)
       .then(res => guardar(req, res))
-      .catch(() => caches.match(req).then(hit => hit || caches.match("./index.html")))
+      .catch(() => buscar(req).then(hit =>
+        hit || (req.mode === "navigate" ? buscar("./index.html") : null) || Response.error()))
   );
 });
+
+function buscar(req){
+  return caches.open(VERSION).then(c => c.match(req));
+}
 
 function guardar(req, res){
   if(res && res.ok && res.type === "basic"){

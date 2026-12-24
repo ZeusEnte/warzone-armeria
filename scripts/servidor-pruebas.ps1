@@ -65,12 +65,12 @@ if (-not $python) {
 Set-Location $docs
 
 if (-not $NoAbrir) {
-    Start-Job { Start-Sleep -Seconds 2; Start-Process "http://localhost:$using:Puerto/" } | Out-Null
+    Start-Job { Start-Sleep -Seconds 2; Start-Process "http://127.0.0.1:$using:Puerto/" } | Out-Null
 }
 
 Write-Host ''
 Write-Host "  Warezone - SERVIDOR DE PRUEBAS" -ForegroundColor Cyan
-Write-Host "  http://localhost:$Puerto/" -ForegroundColor Cyan
+Write-Host "  http://127.0.0.1:$Puerto/" -ForegroundColor Cyan
 Write-Host ''
 Write-Host "  Sirve docs\ de tu copia local, con los cambios que tengas sin publicar."
 Write-Host "  El panel de verdad es https://zeusente.github.io/warzone-armeria/" -ForegroundColor DarkGray
@@ -80,4 +80,5 @@ Write-Host ''
 Write-Host "  Python: $python" -ForegroundColor DarkGray
 Write-Host ''
 
-& $python -m http.server $Puerto
+# Sin --bind escucha en todas las redes y cualquiera de la casa ve la carpeta.
+& $python -m http.server $Puerto --bind 127.0.0.1

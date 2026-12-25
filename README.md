@@ -115,7 +115,8 @@ de cada arma. Se guarda en el navegador de cada dispositivo, no sale de ahí.
 - Si una **ficha de arma** falla, se conservan sus accesorios del día anterior. Lo
   mismo con las armas de un modo que no se haya podido leer. Tanto esto como la
   temporada conservada quedan fechados en el JSON (`stale_since`,
-  `season_stale_since`) y en el registro del workflow, **pero no mandan correo**.
+  `season_stale_since`) y en el registro del workflow. Un fallo suelto no manda
+  correo; **a los 7 días sin poder releerse, sí**, y la web lo dice en cabecera.
 - Si el `meta.json` anterior está **roto**, el scraper se para sin pisarlo.
 - Si alguien empuja a `main` mientras se raspa, el bot reintenta encima de lo nuevo.
 
@@ -134,6 +135,8 @@ qué job está en rojo:
   conservado del día anterior en ese modo. **No hay que hacer nada** ese día. Si el
   mismo aviso se repite tres o cuatro días, wzstats ha cambiado su HTML y el parser
   necesita a alguien que lo toque; mientras tanto la web sigue en pie con lo último bueno.
+  Si el aviso habla de **accesorios** o de la **temporada**, ya lleva 7 días o más sin
+  poder releerse, y llegará un correo al día hasta que se arregle.
 - `raspar` o `build` en rojo: nada se ha publicado hoy y la web sigue con lo de ayer. Mira el
   paso que falló; si es «Raspar la meta» con ningún modo leído, wzstats está caída o
   cambiada. Un día suelto no importa; varios seguidos, lo mismo que el punto anterior.

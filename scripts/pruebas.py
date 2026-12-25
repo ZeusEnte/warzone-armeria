@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
 
 AQUI = pathlib.Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -613,7 +614,8 @@ with tempfile.TemporaryDirectory() as tmp:
     codigo, dia1 = raspar(salida)
     comprobar("un dia bueno sale con 0 y sin avisos", codigo == 0 and dia1["warnings"] == [])
     comprobar("y no marca nada como conservado", "stale_since" not in json.dumps(dia1))
-    AYER = "2026-08-19T06:10:00+00:00"
+    HOY = datetime.now(timezone.utc)
+    AYER = (HOY - timedelta(days=1)).isoformat(timespec="seconds")
     fechar(salida, AYER)
 
     codigo, dia2 = raspar(salida, caidas=["/meta/ranked/resurgence", "wzranked",
@@ -637,6 +639,36 @@ with tempfile.TemporaryDirectory() as tmp:
               and dia3.get("season_stale_since") == AYER)
     _, dia4 = raspar(salida)
     comprobar("cuando todo vuelve, se quitan las marcas", "stale_since" not in json.dumps(dia4))
+
+    # A los 7 dias sin poder releer algo, correo. Por dias de calendario: el cron
+    # no corre siempre a la misma hora.
+    a_medias = ["wzranked", "best-loadouts/solo-multiplayer_ranked"]
+    fechar(salida, f"{(HOY - timedelta(days=6)).date()}T00:00:00+00:00")
+    _, seis = raspar(salida, caidas=a_medias)
+    comprobar("con 6 dias sin releer una ficha y la temporada, aun no se avisa",
+              seis["warnings"] == [] and "season_stale_since" in seis, str(seis["warnings"]))
+    raspar(salida)
+    hace7 = str((HOY - timedelta(days=7)).date())
+    fechar(salida, f"{hace7}T23:59:00+00:00")
+    codigo, siete = raspar(salida, caidas=a_medias)
+    texto = " | ".join(siete["warnings"])
+    comprobar("con 7 dias avisa de la ficha, con su nombre y su fecha",
+              f"SOLO multiplayer_ranked (dato del {hace7})" in texto, texto)
+    comprobar("y de la temporada", f"temporada no se puede releer desde el {hace7}" in texto, texto)
+    comprobar("un aviso por cada cosa, sin impedir que se guarde",
+              codigo == 0 and len(siete["warnings"]) == 2, texto)
+    _, sana = raspar(salida)
+    comprobar("al releerse, el aviso desaparece", sana["warnings"] == [], str(sana["warnings"]))
+
+    # Un modo que falta del todo: no hay nada que conservar, asi que tiene que
+    # avisar cada dia, porque el validador deja publicar con 3 modos o mas.
+    vacio = pathlib.Path(tmp) / "sin-previo.json"
+    for dia in ("el primer dia", "y tambien el segundo"):
+        _, falta = raspar(vacio, caidas=["/meta/ranked/resurgence"])
+        comprobar(f"un modo que falta avisa {dia}",
+                  "resurgence_ranked" not in falta["modes"]
+                  and any("Resurgence Ranked" in a for a in falta["warnings"]), str(falta["warnings"]))
+    vacio.unlink()
 
     antes = salida.read_bytes()
     codigo, _ = raspar(salida, caidas=[m["url"] for m in sc.MODES])

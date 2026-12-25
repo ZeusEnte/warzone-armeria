@@ -223,6 +223,6 @@ jobs:
           else
             echo "El raspado dejo avisos:"
             echo "$AVISOS"
-            echo "La web se publico con el dato conservado del dia anterior en esos modos."
+            echo "La web se publico igual, con el dato conservado de lo que no se pudo leer."
             exit 1
           fi

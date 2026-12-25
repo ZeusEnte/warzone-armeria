@@ -23,7 +23,7 @@
 
     DOS LIMITES, los dos escritos a proposito y ninguno cuenta como fallo:
 
-      - Sin internet, el paso 3 no se puede hacer. Un aviso diario cada vez
+      - Sin internet, el paso 3 no se puede hacer. Una falsa alarma cada vez
         que el PC esta sin red gastaria la confianza en el repaso entero. A
         cambio, el job "avisar" del workflow sigue mandando correo.
 

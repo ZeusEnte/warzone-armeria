@@ -18,7 +18,7 @@ import pathlib
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from urllib.parse import unquote
 
 import requests
@@ -67,6 +67,9 @@ MODES = [
 # que tener su build lista.
 BUILD_BUDGET = 80
 REQUEST_PAUSE = 1.5
+
+# Un fallo suelto de una ficha o de la temporada no avisa; a los 7 dias, si.
+DIAS_SIN_RELEER = 7
 
 TIER_ORDER = ["S", "A", "B", "C", "D", "E", "F"]
 
@@ -665,6 +668,33 @@ def heredar_build(entrada: dict, previo: dict) -> dict:
     return copia
 
 
+def avisos_por_viejo(builds: dict, temporada_desde: str, hoy: date) -> list:
+    """Avisos de lo que lleva DIAS_SIN_RELEER dias o mas sin poder releerse.
+
+    Cuenta dias de calendario y no horas: el cron corre cada dia a una hora
+    distinta y por horas el aviso podria irse al octavo dia.
+    """
+    def vencido(marca: str) -> bool:
+        try:
+            return (hoy - date.fromisoformat(marca[:10])).days >= DIAS_SIN_RELEER
+        except ValueError:
+            return False
+
+    avisos = []
+    viejas = sorted((b["stale_since"][:10], b.get("name") or slug)
+                    for slug, b in builds.items() if vencido(b.get("stale_since") or ""))
+    if viejas:
+        # Sale en la cabecera de la web: con un modo entero caido serian decenas.
+        texto = ", ".join(f"{nombre} (dato del {dia})" for dia, nombre in viejas[:5])
+        if len(viejas) > 5:
+            texto += f" y {len(viejas) - 5} mas"
+        avisos.append(f"Accesorios que llevan {DIAS_SIN_RELEER} dias o mas sin poder releerse: {texto}")
+    if vencido(temporada_desde):
+        avisos.append(f"El nombre de la temporada no se puede releer desde el {temporada_desde[:10]}: "
+                      "puede no ser la actual")
+    return avisos
+
+
 def parsear_argumentos(argv=None) -> argparse.Namespace:
     ids = [m["id"] for m in MODES]
     p = argparse.ArgumentParser(
@@ -896,6 +926,9 @@ def main(argv=None) -> int:
     if not temporada:
         payload["season_stale_since"] = (
             previo.get("season_stale_since") or previo.get("generated_at", ""))
+    # "avisos" es la misma lista que payload["warnings"]: de ahi salen el aviso
+    # de la web y el correo del workflow.
+    avisos.extend(avisos_por_viejo(builds, payload.get("season_stale_since", ""), ahora.date()))
 
     if args.simular:
         print(f"[simulacion] no se escribe nada. {len(modes)} modos, {len(builds)} armas con build, "

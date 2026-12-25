@@ -266,19 +266,27 @@ JSON con el código de `main`, commitea y prepara la web. Si el push se rechaza 
 Las dependencias van con versión y huella exactas (`pip` rechaza lo demás), así que
 **no se actualizan solas**: se cambian versión y huella a mano en `requirements.txt`.
 
-### Lo que se conserva por partes queda fechado, pero no avisa (2026-12-24)
+### Lo que se conserva por partes queda fechado, y avisa a los 7 días
 
 `builds[slug].stale_since` y `season_stale_since` dicen desde cuándo se arrastra un dato
-que no se ha podido releer; `validar_meta.py` lo escribe como nota en el registro. No
-genera `warnings`, así que ni correo ni rojo. Las armas de un modo conservado mantienen
+que no se ha podido releer; `validar_meta.py` lo escribe como nota en el registro. **Desde el 2026-12-25, a los 7 días sí
+genera `warnings`** (`avisos_por_viejo`, `DIAS_SIN_RELEER`): correo diario y cabecera de
+la web hasta que se relea. Antes de eso, ni correo ni rojo. Cuenta días de calendario,
+porque el cron corre cada día a una hora distinta. Un arma que nunca se ha podido leer no
+tiene fecha y no entra aquí. Las armas de un modo conservado mantienen
 sus accesorios; las que bajan de A a B los pierden, y es a propósito.
 
 `meta.json` se escribe en un `.tmp` y se cambia de golpe. Si el anterior está roto, el
 scraper sale con 1 sin tocarlo (`PrevioIlegible`): se recupera con git.
 
-**Ojo con la antigüedad como red de seguridad:** `comprobar.ps1` tolera 3 días, así
-que un fallo de publicado no se ve hasta el tercero. Es a propósito, pero significa
-que **el correo es la única alerta rápida**.
+**Ojo: `comprobar.ps1` no es una red de seguridad.** Desde el 2026-12-23 nadie lo lanza
+a diario: corre cuando alguien lo lanza, solo o con `revisar-todo.ps1`. Lo que avisa solo
+es el correo del job `avisar`. **Si el cron deja de correr del todo no hay correo**,
+porque no hay ejecución que falle: solo lo dice la cabecera de la web, pasadas 48 h.
+
+**Que falte un modo** lo avisa el propio scraper cada día que falte (`warnings` →
+correo); el validador deja publicar con 3 o más, para no quedarse sin los otros. Lo cubre
+`pruebas.py`.
 
 ## Ventajas (perks), añadidas en la fase B el 2026-09-08
 
@@ -330,7 +338,7 @@ Si lo ve y `BASE_GAME` todavía no es `"Modern Warfare 4"`, añade un aviso a
 `payload["warnings"]`: sale en la cabecera de la web (`renderAvisos()` en
 `index.html` ahora sí lee `DATA.warnings`, además de las dos comprobaciones de
 frescura que ya hacía), hace fallar el job `avisar` del workflow (manda
-correo) y el repaso de las 09:00. **Saltó el 2026-11-06, el día que salió la temporada 1 de MW4, y ya está apagado.
+correo) y pone en rojo `comprobar.ps1`. **Saltó el 2026-11-06, el día que salió la temporada 1 de MW4, y ya está apagado.
 Ver «Warzone sobre Modern Warfare 4» abajo.** Era el recordatorio de la fase C del plan
 `documentacion/plan-2026-09-08-fases.md`; se apaga haciendo esa fase (cambiar
 `BASE_GAME` a `"Modern Warfare 4"`).
@@ -523,10 +531,8 @@ desde el 2026-09-10**, la misma versión que usa el CI, instalada con
 Que se pueda es porque **este proyecto es estanco**: no depende de ningún otro,
 nadie depende de él y su cron vive en los servidores de GitHub, no en un PC.
 Python no se comparte por el disco `F:` —es una instalación local de cada
-Windows—, así que tenerlo en los dos no le quita nada a ninguno. **Lo que sigue
-siendo solo de Worker son las tareas programadas de la casa** (el repaso de las
-09:00 y el respaldo de las 03:00), que sirven a todos los proyectos; en Gamer no
-hay ninguna.
+Windows—, así que tenerlo en los dos no le quita nada a ninguno. (El repaso
+diario de las 09:00 de la casa ya no existe desde el 2026-12-23.)
 
 > **La trampa del `python.exe` de 0 bytes, que reaparece cada vez.** Aunque no
 > haya Python, el PATH trae igualmente

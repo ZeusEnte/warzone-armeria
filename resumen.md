@@ -1,10 +1,22 @@
 # Resumen de estado — Armería Warzone
 
-**Última actualización: 2026-12-24** (robustez del cron y permisos del workflow).
+**Última actualización: 2026-12-25** (correo a los 7 días sin poder releer algo).
 
 El contexto técnico detallado vive en **[CLAUDE.md](CLAUDE.md)**: arquitectura,
 formato de los datos, trampas del scraping y cómo probarlo. Este fichero es la
 bitácora: en qué punto está, qué se decidió y qué viene después.
+
+---
+
+## 2026-12-25 — Correo a los 7 días
+
+- Con el sí del usuario: si la ficha de un arma o el nombre de la temporada llevan 7 días
+  o más sin poder releerse, llega un correo al día y la web lo dice en cabecera.
+- Pruebas: de 114 a 121. Las 3 del aviso fallan con el código anterior.
+- Corregido lo que contaba con el repaso diario de la casa, que no existe desde el 23-12.
+- **Por ver:** el primer cron con el workflow nuevo. Está puesto a las 06:10 UTC, pero la
+  última semana ha corrido entre las 11:54 y las 14:58 UTC. Mirar que `raspar` pase por «Raspar la meta» y
+  «Pasar los datos», y `build` por «Guardar cambios». Si algo falla, llega correo.
 
 ---
 
@@ -631,7 +643,7 @@ está en `.gitignore`: no se sube ni se publica.
 Abrir Claude Code en `F:\COMPARTIDO\Claude\Warezone`.
 
 **Las fases A y B están hechas. La C es de noviembre de 2026** y la avisa sola el
-detector (correo del workflow, cabecera de la web y repaso de las 09:00). Cuando
+detector (correo del workflow y cabecera de la web). Cuando
 salte, o si el 15-11-2026 no ha saltado:
 
 ```

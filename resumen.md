@@ -11,12 +11,14 @@ bitácora: en qué punto está, qué se decidió y qué viene después.
 ## 2026-12-26 — Tercera auditoría de Muse
 
 - **COD-19, confirmado:** una lista que llega a medias, pero no vacía, se publica sin avisar.
-  El arreglo está en la rama local `cod-19-espera-el-si`, **sin publicar**: es un correo nuevo
-  y **espera el sí del usuario**. Con el sí: `git merge cod-19-espera-el-si`, pruebas y push.
+  Ahora, si trae menos de la mitad que la vez anterior, llega un correo y lo dice la web.
+  **Publicado el mismo día con el sí del usuario** (`716bf8e`; se deshace con
+  `git revert -m 1 716bf8e`). Pruebas: de 121 a 126.
 - **SEN-11, sin poder comprobar:** GitHub no dice si los commits del bot cuentan para los
   60 días. La fecha segura se cuenta desde el último commit que no sea del bot. La guía de
   caducidades es del supervisor; se le ha pasado el texto.
-- **SEN-16:** quitar o no el acceso del servidor de pruebas lo decide el usuario. El script se queda.
+- **SEN-16:** el usuario ha dicho que sí a quitar el acceso del servidor de pruebas; lo quita el
+  supervisor. El script se queda.
 - **Cerrado:** el cron con el workflow nuevo ha guardado datos el 25 y el 26-12, en verde.
 
 ---

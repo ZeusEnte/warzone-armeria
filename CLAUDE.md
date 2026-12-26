@@ -216,6 +216,11 @@ Ahora:
 8. Las **imagenes** conocidas se arrastran del JSON anterior, asi que el
    catalogo crece dia a dia aunque hoy no toque abrir la ficha de esa arma.
 
+9. Una lista de armas o ventajas que trae **menos de la mitad** que la vez anterior se
+   publica igual, pero anota un warning (`aviso_por_corta`, 2026-12-26, con el sí del
+   usuario). Avisa una vez: al día siguiente se compara ya con la corta. Si el modo cambia
+   de página, no se compara.
+
 Si dos ejecuciones caen el **mismo día UTC**, los `changes` se acumulan en vez de
 reemplazarse (`fusionar_cambios`). Sin eso, tocar `index.html` dejaba el panel
 «Movimientos del meta» vacío hasta el día siguiente.
@@ -553,6 +558,8 @@ solo con permiso del usuario):
 | **Warezone - PANEL - la Armeria publicada (web)** | abre la web publicada. Es el uso diario y no necesita nada instalado |
 | **Warezone - EJECUTAR - servidor de pruebas (ver la web antes de publicar)** | lanza `scripts\servidor-pruebas.ps1`: sirve tu `docs\` local para ver un cambio **antes** de publicarlo |
 
+**El segundo se quita (2026-12-26, con el sí del usuario; lo hace el supervisor).** El script se queda.
+
 La lógica del segundo vive en `scripts\servidor-pruebas.ps1` y no dentro del
 `.lnk` a propósito: así está versionada y se puede arreglar. Si no encuentra
 Python, lo dice a la cara en vez de morir con el mensaje críptico de la Store.
@@ -598,9 +605,6 @@ a `ef55288`) y se decidió no reescribir la historia por ello.
 
 ## Pendiente
 
-- **Espera el sí del usuario (2026-12-26):** la rama local `cod-19-espera-el-si` avisa por
-  correo y en cabecera si una lista de armas o ventajas trae menos de la mitad que la vez
-  anterior. Hoy se publica callada. Probada, sin publicar. Detalle en `resumen.md`.
 - **Plan por fases aprobado el 2026-09-08:** `documentacion/plan-2026-09-08-fases.md`.
   **Fases A y B: hechas el 2026-09-08 y cerradas el 2026-09-10**, verificadas
   por el usuario desde el Windows Gamer (pie `interfaz 2026-09-08c`, nivel del

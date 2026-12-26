@@ -660,6 +660,39 @@ with tempfile.TemporaryDirectory() as tmp:
     _, sana = raspar(salida)
     comprobar("al releerse, el aviso desaparece", sana["warnings"] == [], str(sana["warnings"]))
 
+    # Una lista a medias no esta vacia. Se engorda la de ayer en vez de recortar la
+    # de hoy: lo de hoy contra el doble justo, y contra una mas.
+    def engordar(modo: str, clave: str, cuantas: int, url: str = "") -> None:
+        d = json.loads(salida.read_text(encoding="utf-8"))
+        bloque = d["modes" if clave == "weapons" else "perks"][modo]
+        base = bloque[clave][0]
+        bloque[clave] = [dict(base, name=f"X{i}", slug=f"x{i}") for i in range(cuantas)]
+        bloque["url"] = url or bloque["url"]
+        salida.write_text(json.dumps(d), encoding="utf-8")
+
+    armas = len(sana["modes"]["resurgence"]["weapons"])
+    ventajas = len(sana["perks"]["resurgence"]["items"])
+    engordar("resurgence", "weapons", armas * 2 + 1)
+    engordar("resurgence", "items", ventajas * 2 + 1)
+    codigo, corta = raspar(salida)
+    texto = " | ".join(corta["warnings"])
+    comprobar("una lista de armas con menos de la mitad que ayer avisa",
+              f"Resurgence: la lista ha pasado de {armas * 2 + 1} a {armas} " in texto, texto)
+    comprobar("y una de ventajas tambien",
+              f"Ventajas de Resurgence: la lista ha pasado de {ventajas * 2 + 1} a {ventajas} " in texto, texto)
+    comprobar("se publica igual y solo avisa de esas dos",
+              codigo == 0 and len(corta["warnings"]) == 2
+              and len(corta["modes"]["resurgence"]["weapons"]) == armas, texto)
+    engordar("resurgence", "weapons", armas * 2)
+    engordar("resurgence", "items", ventajas * 2)
+    _, mitad = raspar(salida)
+    comprobar("con la mitad justa no avisa", mitad["warnings"] == [], str(mitad["warnings"]))
+    engordar("multiplayer", "weapons", armas * 9, url="https://wzstats.gg/otro-juego")
+    engordar("multiplayer", "items", ventajas * 9, url="https://wzstats.gg/otro-juego")
+    _, otro = raspar(salida)
+    comprobar("si el modo cambia de pagina, el tamano no se compara",
+              otro["warnings"] == [], str(otro["warnings"]))
+
     # Un modo que falta del todo: no hay nada que conservar, asi que tiene que
     # avisar cada dia, porque el validador deja publicar con 3 modos o mas.
     vacio = pathlib.Path(tmp) / "sin-previo.json"

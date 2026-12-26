@@ -668,6 +668,20 @@ def heredar_build(entrada: dict, previo: dict) -> dict:
     return copia
 
 
+def aviso_por_corta(que: str, clave: str, nuevo: dict, anterior: dict) -> list:
+    """Aviso si una lista trae menos de la mitad que la vez anterior.
+
+    Una lista a medias no esta vacia, asi que pasaba por buena y se publicaba
+    callada. Se publica igual: si el recorte es de verdad, conservar la vieja
+    dejaria la web parada hasta que alguien tocase el codigo. Si la pagina es
+    otra (cambio de juego), el tamano no se compara, como en diff_modes().
+    """
+    antes, ahora = len((anterior or {}).get(clave) or []), len(nuevo[clave])
+    if ahora * 2 >= antes or anterior.get("url") != nuevo["url"]:
+        return []
+    return [f"{que}: la lista ha pasado de {antes} a {ahora} de golpe, puede haber llegado a medias"]
+
+
 def avisos_por_viejo(builds: dict, temporada_desde: str, hoy: date) -> list:
     """Avisos de lo que lleva DIAS_SIN_RELEER dias o mas sin poder releerse.
 
@@ -773,6 +787,8 @@ def main(argv=None) -> int:
             "context": mode["context"],
             "weapons": weapons,
         }
+        avisos += aviso_por_corta(mode["label"], "weapons", modes[mode["id"]],
+                                  (previo.get("modes") or {}).get(mode["id"]))
         time.sleep(args.pausa)
 
     # Si solo se pidieron algunos modos, los demas se traen del JSON anterior
@@ -867,6 +883,8 @@ def main(argv=None) -> int:
 
         if items:
             perks[mid] = {"label": mode["label"], "url": mode["perks_url"], "items": items}
+            avisos += aviso_por_corta(f"Ventajas de {mode['label']}", "items", perks[mid],
+                                      (previo.get("perks") or {}).get(mid))
             print(f"-> ventajas de {mode['label']}: {len(items)}")
             continue
 

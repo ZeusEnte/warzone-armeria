@@ -598,6 +598,9 @@ a `ef55288`) y se decidió no reescribir la historia por ello.
 
 ## Pendiente
 
+- **Espera el sí del usuario (2026-12-26):** la rama local `cod-19-espera-el-si` avisa por
+  correo y en cabecera si una lista de armas o ventajas trae menos de la mitad que la vez
+  anterior. Hoy se publica callada. Probada, sin publicar. Detalle en `resumen.md`.
 - **Plan por fases aprobado el 2026-09-08:** `documentacion/plan-2026-09-08-fases.md`.
   **Fases A y B: hechas el 2026-09-08 y cerradas el 2026-09-10**, verificadas
   por el usuario desde el Windows Gamer (pie `interfaz 2026-09-08c`, nivel del

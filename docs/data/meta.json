@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-27T13:05:24+00:00",
+ "generated_at": "2026-12-28T16:27:06+00:00",
  "season": "Season 1 Reloaded, 2026",
  "base_game": "Modern Warfare 4",
  "source": "wzstats.gg",
- "previous_generated_at": "2026-12-26T12:55:17+00:00",
+ "previous_generated_at": "2026-12-27T13:05:24+00:00",
  "warnings": [],
  "changes": [
   {
@@ -274,7 +274,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "PPSH-41",
@@ -292,7 +292,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "MOSIN-NAGANT",
@@ -364,7 +364,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "ISO NIGHTSHADE",
@@ -418,7 +418,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "X-58 NYX",
@@ -508,7 +508,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "APOC-338",
@@ -616,7 +616,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "WARLORD",
@@ -5494,7 +5494,8 @@
      "image": "",
      "desde": "2026-12-04"
     }
-   ]
+   ],
+   "referencia": 289
   },
   "multiplayer": {
    "label": "Multijugador (MW4)",
@@ -6093,7 +6094,8 @@
      "image": "",
      "desde": "2026-12-04"
     }
-   ]
+   ],
+   "referencia": 37
   },
   "resurgence_ranked": {
    "label": "Resurgence Ranked",
@@ -7162,7 +7164,8 @@
      "image": "",
      "desde": "2026-09-16"
     }
-   ]
+   ],
+   "referencia": 59
   },
   "multiplayer_ranked": {
    "label": "MP Ranked (BO7)",
@@ -7265,7 +7268,8 @@
      "image": "https://img.wzstats.gg/jäger-45_version5/gunDisplayLoadouts",
      "desde": "2026-08-20"
     }
-   ]
+   ],
+   "referencia": 6
   },
   "battle_royale": {
    "label": "Battle Royale",
@@ -7347,7 +7351,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/ppsh-41-mw4_version1/gunDisplayLoadouts",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "MOSIN-NAGANT",
@@ -7437,7 +7441,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/kastov-762-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "ISO NIGHTSHADE",
@@ -7473,7 +7477,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/m4-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "JAK 12",
@@ -7509,7 +7513,7 @@
       "SMG"
      ],
      "image": "https://img.wzstats.gg/vel-46-mw4/gunDisplayLoadouts",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "PATRIOT XMR",
@@ -7599,7 +7603,7 @@
       "Assault Rifle"
      ],
      "image": "https://img.wzstats.gg/cronen-squall-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "FINN LMG",
@@ -7761,7 +7765,7 @@
       "Sniper"
      ],
      "image": "https://img.wzstats.gg/signal-50-mw4_version1/gunFullDisplay",
-     "desde": "2026-12-27"
+     "desde": "2026-12-28"
     },
     {
      "name": "WARLORD",
@@ -12585,7 +12589,8 @@
      "image": "",
      "desde": "2026-12-04"
     }
-   ]
+   ],
+   "referencia": 289
   }
  },
  "perks": {
@@ -12683,7 +12688,8 @@
      "tier": "A",
      "kind": "perk"
     }
-   ]
+   ],
+   "referencia": 15
   },
   "multiplayer": {
    "label": "Multijugador (MW4)",
@@ -12797,7 +12803,8 @@
      "tier": "B",
      "kind": "perk"
     }
-   ]
+   ],
+   "referencia": 18
   },
   "resurgence_ranked": {
    "label": "Resurgence Ranked",
@@ -12881,7 +12888,8 @@
      "tier": "B",
      "kind": "perk"
     }
-   ]
+   ],
+   "referencia": 13
   },
   "multiplayer_ranked": {
    "label": "MP Ranked (BO7)",
@@ -12923,7 +12931,8 @@
      "tier": "A",
      "kind": "perk"
     }
-   ]
+   ],
+   "referencia": 6
   },
   "battle_royale": {
    "label": "Battle Royale",
@@ -13019,7 +13028,8 @@
      "tier": "A",
      "kind": "perk"
     }
-   ]
+   ],
+   "referencia": 15
   }
  },
  "builds": {

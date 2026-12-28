@@ -221,9 +221,14 @@ Ahora:
    usuario). Desde el 2026-12-28 se compara con `referencia` (el tamaño mayor visto, dentro
    de cada modo del JSON) y no con ayer: encogiendo poco a poco no avisaba nunca. Avisa una
    vez, porque al avisar la referencia baja. Si el modo cambia de página, no se compara.
-10. Una ficha **a medias** (menos de la mitad de accesorios, sin modo o solo con modos que
-    no seguimos) cuenta como no leída: se conserva la buena y se fecha (`ficha_a_medias`).
-    Los umbrales están probados contra los 134 días guardados en git: ninguna falsa alarma.
+10. Una ficha **a medias** (menos de la mitad de accesorios, también en una configuración
+    nueva, o sin modo) cuenta como no leída: se conserva la buena y se fecha (`ficha_a_medias`).
+    **Que falten modos lo mira `modos_perdidos()` comparando todas las fichas** (2026-12-28):
+    si otras armas conservan ese modo, la ficha está cortada y se guarda la de ayer, sin correo y
+    7 días como mucho; si desaparecen dos modos o más de todas a la vez, correo ese día; si
+    wzstats retira uno en bloque, se publica con una nota en el registro. Las reglas están
+    probadas repitiendo los 141 datos guardados en git, día a día: ningún correo falso. La versión de esa
+    misma mañana sí los habría dado (VS RECON y JÄGER 45, a diario desde el 15-11).
 11. Una **cabecera de tier desconocida** («B+ Tier») deja ese modo con el dato de ayer y
     avisa. Antes, o se colaba en el tier de al lado o el validador paraba los cinco modos.
     La primera cabecera real no pone «S Tier», sino «Warzone Meta»: acaba en «Meta».
@@ -286,7 +291,8 @@ genera `warnings`** (`avisos_por_viejo`, `DIAS_SIN_RELEER`): correo diario y cab
 la web hasta que se relea. Antes de eso, ni correo ni rojo. Cuenta días de calendario,
 porque el cron corre cada día a una hora distinta. Un arma que **nunca** se ha podido leer
 va en `sin_accesorios` (raíz del JSON) y avisa **una sola vez** a los 7 días: X52 RESONATOR
-estuvo 78 días sin accesorios porque no lleva, y un correo diario habría sido mentira. Las armas de un modo conservado mantienen
+estuvo 78 días sin accesorios porque no lleva, y un correo diario habría sido mentira. Ahí va
+también, por su nombre, un arma S o A que llegue sin enlace a su ficha (`slug` vacío). Las armas de un modo conservado mantienen
 sus accesorios; las que bajan de A a B los pierden, y es a propósito.
 
 `meta.json` se escribe en un `.tmp` y se cambia de golpe. Si el anterior está roto, el
@@ -364,6 +370,9 @@ Lo que sirve wzstats ese día, mirado en la fuente:
   `buildTitle()` lo avisa («build de Modern Warfare 4 Multiplayer»). No hay build de
   Warzone para esas armas, no es un fallo del parser.
 - **`multiplayer` apunta a `/mw4/meta`** (35 armas) con ventajas propias.
+- **Resurgence Ranked no tiene accesorios propios desde el 2026-11-09**: wzstats los quitó de
+  las 31 fichas (tres miradas en vivo el 2026-12-28; no es el parser). La web enseña los de otro modo
+  y lo dice, y el validador lo deja en el registro.
 - **Los dos Ranked siguen en Black Ops 7.** `/mw4/ranked/meta` responde 302 sin destino:
   no existe aún. Cuando exista, `multiplayer_ranked` se cambia en `MODES`.
 - **Las fichas de MW4 no traen código de canje ni casi requisitos:** 53 de 53 builds

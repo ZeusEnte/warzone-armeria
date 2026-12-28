@@ -42,6 +42,7 @@ sc = cargar("scrape")
 va = cargar("validar_meta")
 
 fallos: list = []
+sin_mirar: list = []
 
 
 def comprobar(titulo: str, condicion, detalle: str = "") -> None:
@@ -612,7 +613,10 @@ def romper(ruta: list, valor=None) -> str:
         del nodo[ruta[-1]]
     else:
         nodo[ruta[-1]] = valor
-    return " | ".join(va.validar(d)[0])
+    try:
+        return " | ".join(va.validar(d)[0])
+    except Exception as exc:
+        return f"el validador revienta: {exc!r}"
 
 
 ARMA0 = ["modes", "m0", "weapons", 0]
@@ -625,9 +629,23 @@ for ruta, valor, espera in (
         (["season"], " ", "'season'"), (BUILD0, "x", "build arma0: no es un objeto"),
         (BUILD0 + ["context"], "", "no dice de que modo es"),
         (BUILD0 + ["attachments"], None, "'attachments'"),
-        (["perks", "m0", "items"], None, "'items'")):
+        (["perks", "m0", "items"], None, "'items'"),
+        (["perks", "m0", "items", 0, "tier"], ["META"], "'tier'"),
+        (["perks", "m0", "items", 0, "name"], 5, "'name'"),
+        (["builds", "arma0", "max_level"], "41", "'max_level'"),
+        (ARMA0 + ["tags"], [5], "una etiqueta no es texto")):
     sale = romper(ruta, valor)
     comprobar(f"caza {'.'.join(map(str, ruta))} = {valor!r}", espera in sale, sale)
+sin_slug = copy.deepcopy(BUENO)
+sin_slug["modes"]["m0"]["weapons"][0]["slug"] = ""
+errores, notas = va.validar(sin_slug)
+comprobar("un arma sin enlace a su ficha queda escrita y no bloquea",
+          errores == [] and any("sin enlace a su ficha" in n and "'A'" in n for n in notas), str(notas))
+ajena = copy.deepcopy(BUENO)
+ajena["builds"]["a"] = ajena["builds"].pop("arma0")
+comprobar("un modo cuyas armas solo traen accesorios de otro modo queda escrito",
+          not any("modo m0: ninguna" in n for n in va.validar(ajena)[1])
+          and any("modo m1: ninguna" in n for n in va.validar(ajena)[1]), str(va.validar(ajena)[1]))
 comprobar("un fichero que no es un objeto da error y no revienta", va.validar([1])[0] != [])
 MANANA = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
 comprobar("caza un 'desde' de manana", "futuro" in romper(ARMA0 + ["desde"], MANANA))
@@ -861,7 +879,99 @@ with tempfile.TemporaryDirectory() as tmp:
     _, d = raspar(medias, paginas={UNA: ficha(3), **enteras})
     comprobar("un cambio normal de accesorios se publica", len(d["builds"]["fg42"]["builds"][0]["attachments"]) == 3)
 
+    # Modos enteros que desaparecen de las fichas. wzstats los retira de verdad al cambiar
+    # de temporada (06-11 y 09-11-2026): eso no puede avisar. Una ficha cortada, si.
+    BR, RES, MP = "Warzone Battle Royale", "Warzone Resurgence", "Modern Warfare 4 Multiplayer"
+
+    def modos(*contextos) -> str:
+        return "".join(ficha(5, c) for c in contextos)
+
+    def contextos(d: dict, slug: str) -> list:
+        return [b["context"] for b in d["builds"][slug]["builds"]]
+
+    tres = {"best-loadouts/": modos(BR, RES, MP)}
+    raspar(medias, paginas=tres)
+    fechar(medias, AYER)
+    _, d = raspar(medias, paginas={UNA: modos(BR), **tres})
+    comprobar("una ficha que pierde modos que las demas conservan no pisa la buena, y no avisa",
+              contextos(d, "fg42") == [BR, RES, MP] and d["builds"]["fg42"].get("stale_since") == AYER
+              and d["warnings"] == [], str((contextos(d, "fg42"), d["warnings"])))
+    comprobar("las demas fichas se publican", "stale_since" not in d["builds"]["solo-resurgence"])
+    d["builds"]["fg42"]["stale_since"] = f"{hace7}T00:00:00+00:00"
+    medias.write_text(json.dumps(d), encoding="utf-8")
+    _, d = raspar(medias, paginas={UNA: modos(BR), **tres})
+    comprobar("a los 7 dias se da por cierto que wzstats lo ha quitado, sin correo",
+              contextos(d, "fg42") == [BR] and d["warnings"] == [], str((contextos(d, "fg42"), d["warnings"])))
+    medias.unlink()
+
+    raspar(medias, paginas=tres)
+    fechar(medias, AYER)
+    _, d = raspar(medias, paginas={"best-loadouts/": modos(BR)})
+    comprobar("si varios modos desaparecen de todas las fichas a la vez, se conservan y avisa ese dia",
+              contextos(d, "fg42") == [BR, RES, MP]
+              and any("no se pudieron leer los accesorios" in a for a in d["warnings"]),
+              str((contextos(d, "fg42"), d["warnings"])))
+    medias.unlink()
+
+    raspar(medias, paginas=tres)
+    fechar(medias, AYER)
+    _, d = raspar(medias, paginas={"best-loadouts/": modos(BR, MP)})
+    comprobar("si wzstats retira un modo de todas (09-11-2026), se publica y no avisa",
+              contextos(d, "fg42") == [BR, MP] and d["warnings"] == [], str(d["warnings"]))
+    medias.unlink()
+
+    _, d = raspar(medias, paginas=tres)
+    del d["builds"]["solo-battle_royale"]  # hoy es un arma recien salida
+    medias.write_text(json.dumps(d), encoding="utf-8")
+    fechar(medias, AYER)
+    _, d = raspar(medias, paginas={"solo-battle_royale": modos(BR, RES), "best-loadouts/": modos(MP)})
+    comprobar("si solo las armas nuevas traen ya unos modos (06-11-2026), se publica y no avisa",
+              contextos(d, "fg42") == [MP] and d["warnings"] == [], str((contextos(d, "fg42"), d["warnings"])))
+    medias.unlink()
+
+    solo_zombies = modos("Black Ops 7 Zombies Zombies")
+    raspar(medias, paginas={UNA: modos(RES), **tres})
+    fechar(medias, AYER)
+    sin_resurgence = {"best-loadouts/": modos(BR, MP)}
+    for dia in range(9):
+        _, d = raspar(medias, paginas={UNA: solo_zombies, **sin_resurgence})
+        if d["warnings"]:
+            break
+        fechar(medias, (HOY - timedelta(days=1)).isoformat(timespec="seconds"))
+        if d["builds"]["fg42"].get("stale_since"):
+            d["builds"]["fg42"]["stale_since"] = f"{hace7}T00:00:00+00:00"
+            medias.write_text(json.dumps(d), encoding="utf-8")
+    comprobar("un arma que se queda sin modos nuestros porque los retiran (VS RECON) no manda correos",
+              d["warnings"] == [] and contextos(d, "fg42") == ["Black Ops 7 Zombies Zombies"], str(d["warnings"]))
+    medias.unlink()
+
+    raspar(medias, paginas=enteras)
+    fechar(medias, AYER)
+    nueva_mala = ficha(5) + lista("SUELTA").replace("<ul", '<div class="playstyle-card"><div class="playstyle-text">NUEVA</div><ul') + "</div>"
+    _, d = raspar(medias, paginas={UNA: nueva_mala, **enteras})
+    comprobar("una configuracion nueva que llega con 1 accesorio de 5 no se publica",
+              [b["label"] for b in d["builds"]["fg42"]["builds"]] == ["Recommended"]
+              and d["builds"]["fg42"].get("stale_since") == AYER, str(d["builds"]["fg42"]))
+    medias.unlink()
+
+    # Sin enlace a su ficha no hay slug: ni accesorios, ni apunte, ni aviso nunca.
+    raspar(medias, paginas=enteras)
+    sin_enlace = {"/warzone/meta/resurgence": pagina_meta("resurgence").replace(
+        '<a href="/best-loadouts/solo-resurgence">ver</a>', ""), **enteras}
+    _, d = raspar(medias, paginas=sin_enlace)
+    apunte = d.get("sin_accesorios", {}).get("solo resurgence")
+    comprobar("un arma buena sin enlace a su ficha queda apuntada", bool(apunte) and d["warnings"] == [],
+              str(d.get("sin_accesorios")))
+    d["sin_accesorios"] = {"solo resurgence": {"desde": hace7}}
+    medias.write_text(json.dumps(d), encoding="utf-8")
+    _, d = raspar(medias, paginas=sin_enlace)
+    comprobar("y a los 7 dias avisa", any("SOLO resurgence" in a for a in d["warnings"]), str(d["warnings"]))
+    _, d = raspar(medias, paginas=sin_enlace)
+    comprobar("una sola vez", d["warnings"] == [], str(d["warnings"]))
+    medias.unlink()
+
     # Un tier nuevo solo se lleva por delante su modo, no los cinco.
+    raspar(medias, paginas=enteras)
     codigo, d = raspar(medias, paginas={"/meta/ranked/resurgence": META_HTML.replace("A Tier", "B+ Tier")})
     comprobar("un tier que no conocemos deja ese modo con lo de ayer, avisa y publica los demas",
               codigo == 0 and d["modes"]["resurgence_ranked"].get("stale") is True
@@ -927,6 +1037,34 @@ with tempfile.TemporaryDirectory() as tmp:
         except Exception as exc:
             codigo = repr(exc)
         comprobar(f"un JSON anterior con '{clave}' de otra forma se para sin pisarlo",
+                  codigo == 1 and salida.read_text(encoding="utf-8") == roto, str(codigo))
+
+    # Y con la forma buena pero un tipo cambiado mas adentro.
+    for donde, valor in ((["modes", "resurgence", "referencia"], "x"),
+                         (["perks", "resurgence", "referencia"], "x"),
+                         (["modes", "resurgence", "weapons", 0, "name"], ["FG42"]),
+                         (["modes", "resurgence", "weapons", 0, "slug"], 5),
+                         (["modes", "resurgence", "weapons", 0, "tier"], ["S"]),
+                         (["modes", "resurgence", "weapons", 0, "image"], 5),
+                         (["modes", "resurgence", "weapons", 0, "desde"], 20260820),
+                         (["builds", "fg42", "builds", 0, "attachments"], 5),
+                         (["builds", "fg42", "builds", 0, "label"], ["x"]),
+                         (["builds", "fg42", "builds", 0, "context"], ["x"]),
+                         (["sin_accesorios"], {"fg42": {"desde": 20260820}}),
+                         (["changes"], [{"mode": ["x"]}])):
+        d = json.loads(antes)
+        nodo_ = d
+        for paso in donde[:-1]:
+            nodo_ = nodo_[paso]
+        nodo_[donde[-1]] = valor
+        d["generated_at"] = HOY.isoformat(timespec="seconds")
+        roto = json.dumps(d)
+        salida.write_text(roto, encoding="utf-8")
+        try:
+            codigo, _ = raspar(salida, caidas=[UNA] if donde[0] == "sin_accesorios" else ())
+        except Exception as exc:
+            codigo = repr(exc)
+        comprobar(f"un JSON anterior con {'.'.join(map(str, donde))} = {valor!r} se para sin pisarlo",
                   codigo == 1 and salida.read_text(encoding="utf-8") == roto, str(codigo))
 
     salida.write_bytes(antes)
@@ -1219,6 +1357,7 @@ if shutil.which("node"):
         comprobar("mas de 40 movimientos: dice cuantos faltan, y lo de fuera va escapado",
                   "5 más" in p["cambios"]["cambios"] and "<i>" not in p["cambios"]["cambios"])
 else:
+    sin_mirar.append("la pagina y el service worker (no hay Node)")
     print("  SIN MIRAR  el service worker y la pagina: no hay Node en esta maquina")
 
 # --------------------------------------------------------------------------
@@ -1283,6 +1422,7 @@ if PWSH:
     comprobar("si no ha podido mirar nada, sale 1 y no dice que va bien",
               sale == 1 and "NO LO SE" in texto and "va bien" not in texto, texto)
 else:
+    sin_mirar.append("comprobar.ps1 (solo en Windows con PowerShell 7)")
     print("  SIN MIRAR  solo se prueba en Windows con PowerShell 7")
 
 print()
@@ -1291,4 +1431,5 @@ if fallos:
     for f in fallos:
         print(f"  - {f}")
     sys.exit(1)
-print("Todas las pruebas pasan.")
+print("Todas las pruebas pasan." if not sin_mirar
+      else "Pasan las que se han hecho. SIN MIRAR: " + " ni ".join(sin_mirar))

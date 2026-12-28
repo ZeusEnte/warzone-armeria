@@ -456,16 +456,13 @@ def ficha_a_medias(hoy: list, ayer: list) -> str:
     """Por que las builds de hoy no son de fiar, o "" si lo son.
 
     Una ficha leida a medias no viene vacia, asi que se publicaba callada y pisaba la
-    buena. Con estas reglas no habria saltado ninguna en los 134 dias guardados
-    en git (20-08 a 27-12-2026).
+    buena. Con estas reglas no habria saltado ninguna en los 141 datos guardados
+    en git (20-08 a 27-12-2026). Los modos que faltan los mira modos_perdidos().
     """
     if any(not b["context"] for b in hoy):
         return "no se entiende de que modo es cada build"
     if not ayer:
         return ""
-    if (any(b["context"] in TRACKED_CONTEXTS for b in ayer)
-            and not any(b["context"] in TRACKED_CONTEXTS for b in hoy)):
-        return "ya no trae ninguna build de los modos que seguimos"
 
     def tamanos(builds: list) -> dict:
         t: dict = {}
@@ -475,10 +472,52 @@ def ficha_a_medias(hoy: list, ayer: list) -> str:
         return t
 
     antes, ahora = tamanos(ayer), tamanos(hoy)
-    if (any(n * 2 < antes.get(clave, 0) for clave, n in ahora.items())
+    # Una configuracion que ayer no estaba se mide con la mas corta de ayer.
+    minimo = min(antes.values())
+    if (any(n * 2 < antes.get(clave, minimo) for clave, n in ahora.items())
             or max(ahora.values()) * 2 < max(antes.values())):
         return "trae menos de la mitad de los accesorios que tenia"
     return ""
+
+
+def modos_perdidos(leidas: dict, anteriores: dict, hoy: date) -> tuple[set, bool, list]:
+    """Fichas de hoy que han perdido modos que seguimos y no son de fiar.
+
+    Mirando una ficha sola no se sabe si llego cortada o si wzstats quito ese modo; mirando
+    todas, si. wzstats los quita en bloque al cambiar de temporada (06-11 y 09-11-2026)
+    y eso ni se conserva ni avisa: no hay nada que hacer. En cambio:
+
+    - Si otras armas que tenian ese modo lo siguen trayendo, la ficha esta cortada: se
+      conserva la buena. A los DIAS_SIN_RELEER se da por cierto que lo han quitado.
+    - Si varios modos desaparecen a la vez de TODAS las fichas (o todos los que habia),
+      ha cambiado la web: se conservan y main() los cuenta como fallos, que es lo que avisa.
+
+    Devuelve (slugs que conservar, si ha cambiado la web, notas para el registro).
+    """
+    def seguidos(builds) -> set:
+        return {b["context"] for b in builds or []} & TRACKED_CONTEXTS
+
+    perdidos: dict = {}
+    siguen, hay_hoy = set(), set()
+    for slug, builds in leidas.items():
+        ayer, ahora = seguidos((anteriores.get(slug) or {}).get("builds")), seguidos(builds)
+        hay_hoy |= ahora
+        siguen |= ayer & ahora
+        for modo in ayer - ahora:
+            perdidos.setdefault(modo, set()).add(slug)
+
+    idos = {m for m in perdidos if m not in hay_hoy}
+    cambio = len(idos) >= 2 or bool(idos and not hay_hoy)
+    conservar, notas = set(), []
+    for modo, slugs in sorted(perdidos.items()):
+        if cambio and modo in idos:
+            conservar |= slugs
+        elif modo in siguen:
+            conservar |= {s for s in slugs
+                          if not vencido(anteriores[s].get("stale_since") or "", hoy)}
+        else:
+            notas.append(f"wzstats ya no trae accesorios de {modo} para {len(slugs)} armas que los tenian")
+    return conservar, cambio, notas
 
 
 def pick_for_builds(modes: dict, budget: int = BUILD_BUDGET) -> list:
@@ -703,12 +742,15 @@ def forma_buena(datos) -> bool:
     def dicts(cosas) -> bool:
         return isinstance(cosas, list) and all(isinstance(c, dict) for c in cosas)
 
+    def textos(cosa: dict, *campos) -> bool:
+        return all(isinstance(cosa.get(c, ""), str) for c in campos)
+
     if not isinstance(datos, dict):
         return False
-    if not all(isinstance(datos.get(k, ""), str)
-               for k in ("generated_at", "previous_generated_at", "season", "season_stale_since")):
+    if not textos(datos, "generated_at", "previous_generated_at", "season", "season_stale_since"):
         return False
-    if not dicts(datos.get("changes") or []):
+    cambios = datos.get("changes") or []
+    if not dicts(cambios) or not all(textos(c, *c) for c in cambios):
         return False
     for clave, lista, campos in (("modes", "weapons", ("name", "slug", "tier")),
                                  ("perks", "items", ("name",)),
@@ -718,10 +760,14 @@ def forma_buena(datos) -> bool:
         if not isinstance(bloque, dict) or not dicts(list(bloque.values())):
             return False
         for entrada in bloque.values():
-            if not isinstance(entrada.get("stale_since", ""), str):
+            if not (textos(entrada, "stale_since", "desde", "name")
+                    and isinstance(entrada.get("referencia") or 0, int)):
                 return False
             if lista and not (dicts(entrada.get(lista))
-                              and all(c in x for x in entrada[lista] for c in campos)):
+                              and all(c in x for x in entrada[lista] for c in campos)
+                              and all(textos(x, "name", "slug", "tier", "image", "desde", "context", "label")
+                                      and isinstance(x.get("attachments", []), list)
+                                      for x in entrada[lista])):
                 return False
     return True
 
@@ -952,6 +998,7 @@ def main(argv=None) -> int:
 
         print(f"-> accesorios de {len(targets)} armas")
         fallos = 0
+        leidas: dict = {}
         for slug, name in targets:
             try:
                 page = get(f"{BASE}/best-loadouts/{slug}", session)
@@ -973,13 +1020,28 @@ def main(argv=None) -> int:
                     "max_level": parse_max_level(page),
                     "builds": found,
                 }
+                leidas[slug] = found
                 print(f"   {name}: {len(found)} builds")
             else:
                 fallos += 1
                 aviso(f"{slug}: la ficha no traia ninguna build")
             time.sleep(args.pausa)
 
+        cortadas, cambio, notas = modos_perdidos(leidas, anteriores, datetime.now(timezone.utc).date())
+        for slug in cortadas:
+            builds[slug] = heredar_build(anteriores[slug], previo)
+            aviso(f"{slug}: han desaparecido modos que tenia, no se usa la ficha de hoy")
+        if cambio:
+            fallos += len(cortadas)
+        for nota in notas:
+            aviso(nota)
+
         pendientes = {slug: name for slug, name in targets if slug not in builds}
+        # Sin enlace a la ficha no hay slug: no entra en targets y nadie lo decia.
+        for modo in frescos.values():
+            for w in modo["weapons"]:
+                if not w["slug"] and w["tier"] in ("S", "A"):
+                    pendientes[w["name"].lower()] = w["name"]
         heredados = sum(1 for b in builds.values() if b.get("stale_since"))
         if heredados:
             print(f"   {heredados} armas conservan los accesorios de la actualizacion anterior")

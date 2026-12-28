@@ -1,10 +1,38 @@
 # Resumen de estado — Armería Warzone
 
-**Última actualización: 2026-12-28** (cuarta auditoría de Muse, publicada).
+**Última actualización: 2026-12-28** (repaso final de Muse).
 
 El contexto técnico detallado vive en **[CLAUDE.md](CLAUDE.md)**: arquitectura,
 formato de los datos, trampas del scraping y cómo probarlo. Este fichero es la
 bitácora: en qué punto está, qué se decidió y qué viene después.
+
+---
+
+## 2026-12-28 — Repaso final de Muse
+
+La web no cambia de aspecto: solo cambian el raspador, el validador y las pruebas. Pruebas: de 222 a
+251; con el código anterior fallan 24, por el motivo que toca. Además se han repetido, día a
+día y arrastrando lo conservado, los 141 datos guardados en git (20-08 a 27-12-2026).
+
+| Punto | Qué se ha hecho |
+|---|---|
+| 1. Media, modos enteros que faltan | Arreglado. Se comparan todas las fichas: una cortada no pisa la buena (sin correo, 7 días como mucho); si desaparecen varios modos de todas, correo ese día; si wzstats retira uno en bloque, se publica y queda en el registro. Repetidos los 141 datos: ningún correo falso, tampoco en el estreno del 06-11 ni el 09-11 |
+| 1b. Configuración nueva a medias | Arreglado: se mide con la más corta que tenía el arma |
+| 1c. Arma nueva que solo trae Zombies | Aceptado: no hay nada anterior que conservar, y la web pone al lado de qué modo es |
+| 1d. 20 de 69 a medias no avisan ese día | Aceptado: se conserva lo bueno y avisa a los 7 días; el correo del mismo día es a partir de un tercio |
+| Fallo nuestro, no visto por Muse | Arreglado: la regla «ya no trae ninguna build de los modos que seguimos», publicada esta mañana, habría mandado un correo falso al día desde el 15-11 por dos armas (VS RECON y JÄGER 45). Lo de «ninguna falsa alarma en 134 días» era falso: no se había arrastrado lo conservado de un día a otro |
+| 2. Media-baja, dato anterior con tipos rotos | Arreglado: 12 casos paran sin pisar nada. Antes, nueve reventaban y tres pasaban |
+| 3. Media-baja, arma sin enlace a su ficha | Arreglado: el validador lo escribe y avisa una vez a los 7 días |
+| 4. Media-baja, README y los 60 días | Arreglado: dice que puede pasar y da el 26-02-2027 |
+| 5. Validador y tipos | Arreglado: `max_level`, ventajas y etiquetas |
+| 5. «Todas pasan» sin Node o PowerShell | Arreglado: el final dice qué se ha quedado sin mirar |
+| 5. Detector de juego solo `-mwN`/`-boN` | Aceptado: no se puede adivinar otro nombre; son las dos marcas que ha usado wzstats |
+| 5. Perfil ilegible se pone a cero | Aceptado: el navegador lo guarda entero o no lo guarda; solo pasa tocándolo a mano |
+| 5. `comprobar.ps1` no se prueba en GitHub | Aceptado: solo se usa en este PC, y aquí sí se prueba |
+| 5. `type:"default"` y menores | Aceptado: sin fallo visto. Lo primero pide un móvil real |
+
+**Visto de paso:** wzstats quitó el 09-11-2026 los accesorios propios de Resurgence Ranked. No es
+un fallo del raspador; la web enseña los de otro modo y lo dice.
 
 ---
 

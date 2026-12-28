@@ -146,11 +146,13 @@ sus armas. No corre prisa y la web sigue funcionando, pero esto sí hay que toca
 código (qué juego es y qué páginas se leen), y el correo llegará cada día hasta entonces.
 
 **3. Sin correo, pero la web dice que los datos tienen más de 48 h.** Abre *Actions*.
-Si el workflow aparece como **disabled** (GitHub apaga los cron tras 60 días sin
-actividad en el repo; con el bot commiteando a diario no debería pasar), pulsa
-**Enable workflow** y luego **Run workflow**. Si simplemente no ha corrido, ten en
-cuenta que GitHub retrasa los cron horas en días cargados: entre el 11 y el 14 de
-septiembre de 2026 corrió entre las 10:40 y las 12:37 UTC en vez de a las 06:10.
+Si el workflow aparece como **disabled**, pulsa **Enable workflow** y luego **Run
+workflow**. **Esto puede pasar:** GitHub apaga los cron tras 60 días sin actividad en el
+repo y no aclara si cuentan los cambios diarios del bot. Contando solo los hechos a mano
+(el último, el 28-12-2026), la fecha más temprana es el **26-02-2027**; cada cambio hecho a
+mano la retrasa a 60 días después de él. Si simplemente no ha corrido, ten en cuenta que
+GitHub retrasa los cron horas en días cargados: entre el 11 y el 14 de septiembre de 2026
+corrió entre las 10:40 y las 12:37 UTC en vez de a las 06:10.
 
 **4. Quieres comprobarlo a mano desde el PC:**
 

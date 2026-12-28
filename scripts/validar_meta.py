@@ -76,12 +76,14 @@ def fallos_de_forma(datos) -> list:
                                     "positions": list, "tags": list}):
                     for p in w["positions"]:
                         mirar(f"{quien}, un puesto", p, {"range": str})
+                    if not all(isinstance(t, str) for t in w["tags"]):
+                        malos.append(f"{quien}: una etiqueta no es texto")
     for mid, lista in datos["perks"].items():
         if mirar(f"ventajas de {mid}", lista, {"items": list}):
             for it in lista["items"]:
-                mirar(f"ventajas de {mid}, una", it, {})
+                mirar(f"ventajas de {mid}, una", it, {"name": str, "slot": str, "tier": str, "kind": str})
     for slug, entrada in datos["builds"].items():
-        if mirar(f"build {slug}", entrada, {"builds": list}):
+        if mirar(f"build {slug}", entrada, {"builds": list, "max_level": int}):
             for b in entrada["builds"]:
                 if mirar(f"build {slug}", b, {"context": str, "label": str, "attachments": list}):
                     for a in b["attachments"]:
@@ -139,6 +141,8 @@ def validar(datos: dict) -> tuple[list, list]:
             quien = f"modo {mid}, arma {w.get('name', '?')!r}"
             if not w.get("name"):
                 errores.append(f"{quien}: sin nombre")
+            if not w.get("slug"):
+                notas.append(f"{quien}: sin enlace a su ficha, saldra sin accesorios")
             if w.get("tier") not in TIERS_VALIDOS:
                 errores.append(f"{quien}: tier invalido {w.get('tier')!r}")
             # "desde" es opcional (no se inventa cuando no hay historia), pero si
@@ -210,6 +214,14 @@ def validar(datos: dict) -> tuple[list, list]:
     viejas = sorted(str(b["stale_since"])[:10] for b in builds.values() if b.get("stale_since"))
     if viejas:
         notas.append(f"{len(viejas)} armas con accesorios conservados, el mas viejo del {viejas[0]}")
+
+    # La web ensena los de otro modo y dice de cual son. No avisa: wzstats retira modos
+    # al cambiar de temporada (Resurgence Ranked, desde el 09-11-2026).
+    for mid, modo in modos.items():
+        trae = [{b.get("context") for b in builds[w["slug"]].get("builds") or []}
+                for w in modo["weapons"] if w.get("slug") in builds]
+        if trae and not any(modo["context"] in t for t in trae):
+            notas.append(f"modo {mid}: ninguna de sus {len(trae)} armas con accesorios los trae de ese modo")
 
     huerfanos = set()
     for slug, entrada in builds.items():

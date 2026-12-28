@@ -21,7 +21,9 @@
     por eso la ANTIGUEDAD solo se juzga sobre el JSON publicado, nunca sobre
     el de disco.
 
-    DOS LIMITES, los dos escritos a proposito y ninguno cuenta como fallo:
+    DOS LIMITES, los dos escritos a proposito y ninguno cuenta como fallo, pero
+    lo que no se ha mirado sale como «sin mirar» y el titular no dice «bien». Si
+    no se ha podido mirar NADA, sale 1: no saberlo no es estar bien.
 
       - Sin internet, el paso 3 no se puede hacer. Una falsa alarma cada vez
         que el PC esta sin red gastaria la confianza en el repaso entero. A
@@ -39,9 +41,19 @@
 
 .PARAMETER Detalle
     Enseña tambien la salida de los pasos que van bien.
+
+.PARAMETER SoloPublicado
+    Mira solo la web. Lo usa pruebas.py, que es uno de los pasos locales.
+
+.PARAMETER Url
+    De donde leer el JSON publicado. Solo para probar esto con datos falsos.
 #>
 [CmdletBinding()]
-param([switch]$Detalle)
+param(
+    [switch]$Detalle,
+    [switch]$SoloPublicado,
+    [string]$Url = 'https://zeusente.github.io/warzone-armeria/data/meta.json'
+)
 
 $ErrorActionPreference = 'Continue'
 $raiz = Split-Path -Parent $PSScriptRoot
@@ -80,13 +92,15 @@ function Paso {
 Write-Host 'Warezone - comprobacion'
 
 # --- 1 y 2: esta copia local, sin red -------------------------------------
-if (Hay-Python) {
+if ($SoloPublicado) {
+    $omitidos += 'los dos pasos locales (no pedidos)'
+} elseif (Hay-Python) {
     if (-not (Paso 'pruebas del parser y del validador' "$raiz\scripts\pruebas.py"))      { $fallos += 'pruebas.py' }
     if (-not (Paso 'invariantes del meta.json local'    "$raiz\scripts\validar_meta.py")) { $fallos += 'validar_meta.py' }
 } else {
-    Write-Host '  omitido  pruebas del parser y del validador' -ForegroundColor DarkYellow
-    Write-Host '  omitido  invariantes del meta.json local'    -ForegroundColor DarkYellow
-    Write-Host '           no hay Python en esta maquina; se comprueban desde Worker' -ForegroundColor DarkGray
+    Write-Host '  sin mirar  pruebas del parser y del validador' -ForegroundColor DarkYellow
+    Write-Host '  sin mirar  invariantes del meta.json local'    -ForegroundColor DarkYellow
+    Write-Host '             no hay Python en esta maquina' -ForegroundColor DarkGray
     $omitidos += 'los dos pasos locales (sin Python aqui)'
 }
 
@@ -96,18 +110,32 @@ if (Hay-Python) {
 # tiene Python. Antes era una sonda de Python en un heredoc + un fichero
 # temporal; esto hace lo mismo con una pieza menos.
 
-$URL      = 'https://zeusente.github.io/warzone-armeria/data/meta.json'
 $DIAS_MAX = 3     # el cron es diario; 3 dias tolera un par de fallos sueltos
 
 $problemas = @()
 $datos = $null
+$respuesta = $null
+$miradaWeb = $true
 try {
-    $datos = Invoke-RestMethod -Uri $URL -TimeoutSec 30
+    $respuesta = Invoke-WebRequest -Uri $Url -TimeoutSec 30 -UseBasicParsing
 } catch {
-    # Sin red, DNS, TLS: no concluyente, y NO cuenta como fallo (ver .DESCRIPTION)
-    Write-Host '  omitido  el meta.json publicado en GitHub Pages' -ForegroundColor DarkYellow
-    Write-Host "           no se pudo consultar: $($_.Exception.Message)" -ForegroundColor DarkGray
-    $omitidos += 'la web publicada (sin conexion)'
+    if ($_.Exception.Response) {
+        # Ha contestado, y mal: hay conexion y la web no sirve los datos.
+        $problemas += "la web contesta con un error: $($_.Exception.Message)"
+    } else {
+        # Sin red, DNS, TLS: no concluyente, y NO cuenta como fallo (ver .DESCRIPTION)
+        $miradaWeb = $false
+        Write-Host '  sin mirar  el meta.json publicado en GitHub Pages' -ForegroundColor DarkYellow
+        Write-Host "             no se pudo consultar: $($_.Exception.Message)" -ForegroundColor DarkGray
+        $omitidos += 'la web publicada (sin conexion)'
+    }
+}
+if ($respuesta) {
+    try { $datos = $respuesta.Content | ConvertFrom-Json } catch { $datos = $null }
+    if (-not ($datos -and $datos.modes -and $datos.generated_at)) {
+        $datos = $null
+        $problemas += 'lo publicado no son los datos de la web (no se entiende o viene vacio)'
+    }
 }
 
 if ($datos) {
@@ -134,6 +162,8 @@ if ($datos) {
         $edad = ([datetimeoffset]::UtcNow - $fecha).TotalDays
         if ($edad -gt $DIAS_MAX) {
             $problemas += "el cron lleva {0:N1} dias sin actualizar (limite $DIAS_MAX)" -f $edad
+        } elseif ($edad -lt -0.05) {
+            $problemas += "la fecha de los datos esta en el futuro ($marca): no se sabe de cuando son"
         }
     } catch {
         $problemas += "generated_at ilegible: '$marca'"
@@ -147,20 +177,26 @@ if ($datos) {
     # elemento en vez de contarlos. Hay que envolverlo en @(...).
     $modos = @($datos.modes.PSObject.Properties)
     if ($modos.Count -lt 5) { $problemas += "solo $($modos.Count) modos publicados, deberian ser 5" }
+    $armas = 0
     foreach ($m in $modos) {
+        $suyas = @($m.Value.weapons | Where-Object { $_ }).Count
+        $armas += $suyas
+        if ($suyas -lt 3) { $problemas += "modo '$($m.Name)' con solo $suyas armas" }
         if ($m.Value.stale) { $problemas += "modo '$($m.Name)' sirviendo dato guardado desde $($m.Value.stale_since)" }
     }
 
+    $conAccesorios = @($datos.builds.PSObject.Properties).Count
+    if ($conAccesorios -lt 20) { $problemas += "solo $conAccesorios armas con accesorios" }
+}
+
+if ($miradaWeb) {
     if ($problemas.Count -gt 0) {
         Write-Host '  FALLA  el meta.json publicado en GitHub Pages' -ForegroundColor Red
         $problemas | ForEach-Object { Write-Host "     $_" }
         $fallos += 'web publicada'
     } else {
         Write-Host '  bien   el meta.json publicado en GitHub Pages' -ForegroundColor Green
-        if ($Detalle) {
-            Write-Host ("     publicado hace {0:N1} dias ({1})" -f $edad, $marca) -ForegroundColor DarkGray
-            Write-Host "     $($modos.Count) modos, ninguno sirviendo dato guardado" -ForegroundColor DarkGray
-        }
+        Write-Host ("         de hace {0:N1} dias: $($modos.Count) modos leidos ese dia, $armas armas, $conAccesorios con accesorios" -f $edad) -ForegroundColor DarkGray
     }
 }
 
@@ -168,8 +204,12 @@ if ($fallos.Count -gt 0) {
     Write-Host "Warezone: falla $($fallos -join ', ')" -ForegroundColor Red
     exit 1
 }
+if ($omitidos.Count -ge 2) {
+    Write-Host "Warezone: NO LO SE, no he podido mirar nada: $($omitidos -join ' ni ')" -ForegroundColor Red
+    exit 1
+}
 if ($omitidos.Count -gt 0) {
-    Write-Host "Warezone: bien, pero sin comprobar $($omitidos -join ' ni ')" -ForegroundColor Yellow
+    Write-Host "Warezone: lo que he mirado va bien, pero sin mirar $($omitidos -join ' ni ')" -ForegroundColor Yellow
     exit 0
 }
 Write-Host 'Warezone: bien' -ForegroundColor Green

@@ -55,6 +55,7 @@
   .who p{margin:2px 0 0;font-size:12.5px;color:var(--dim)}
   .stamp{text-align:right;font-size:12.5px;color:var(--dim);line-height:1.7}
   .stamp b{color:var(--acc);font-weight:600}
+  .stamp .dot.ojo{background:var(--acc);box-shadow:none}
   .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:5px;
        box-shadow:0 0 0 3px rgba(74,222,128,.15)}
 
@@ -335,8 +336,10 @@ const DEFAULTS = {mode:"resurgence", style:"agresivo", input:"mando", avoid:[], 
 // mira desde el Windows Gamer para saber si ya tiene la versión publicada. Si
 // hay más de una publicación el mismo día se añade letra (b, c...), o desde
 // Gamer no habría forma de distinguirlas.
-const UI_VERSION = "2026-12-24";
+const UI_VERSION = "2026-12-28";
 let profile = load();
+// Si el navegador no deja guardar (modo privado, sin espacio), se dice en cabecera.
+let noGuarda = false;
 let DATA = null;
 let openSlug = null;
 let busqueda = "";
@@ -354,11 +357,14 @@ function load(){
     if(!Array.isArray(p.have))    p.have = [];
     if(!Array.isArray(p.avoid))   p.avoid = [];
     if(!p.levels || typeof p.levels !== "object" || Array.isArray(p.levels)) p.levels = {};
+    ["mode","style","input","tag"].forEach(k => { if(typeof p[k] !== "string") p[k] = DEFAULTS[k]; });
+    if(typeof p.playerLevel !== "number") p.playerLevel = 0;
     return p;
   }catch(e){ return Object.assign({}, DEFAULTS, {missing:[], avoid:[], levels:{}, have:[]}); }
 }
 function save(){
-  try{ localStorage.setItem("armeria-perfil", JSON.stringify(profile)); }catch(e){}
+  try{ localStorage.setItem("armeria-perfil", JSON.stringify(profile)); noGuarda = false; }
+  catch(e){ noGuarda = true; }
 }
 
 // "No la tengo" no es un descarte definitivo: es un "todavía no". El arma sigue
@@ -407,7 +413,10 @@ function toggleFalta(w){
 
 function nivelArmaTexto(w){
   const n = nivelesDe(w.slug);
-  if(!n.length) return "";
+  // Las armas de temporada no están en la tabla: con el nivel puesto hay que
+  // decirlo, o parecería que se ha mirado y que la tienes.
+  if(!n.length) return profile.playerLevel && /-mw4$/.test(w.slug || "")
+    ? "No sé a qué nivel de jugador se desbloquea: si no la tienes, márcala" : "";
   return "Se desbloquea en el nivel " + n.join(" o ") + " de jugador" +
          (n.length > 1 ? " (Activision da los dos)" : "");
 }
@@ -684,7 +693,7 @@ function slotCard(role, w, isGoal){
   // Sin imagen no se pinta la caja: reservar sus 72 px dejaba un hueco vacío en
   // la tarjeta, y hay muchas armas sin foto (wzstats solo la sirve para el top).
   if(w.image) html += '<div class="artbox"><img src="' + esc(w.image) + '" alt="" loading="lazy"></div>';
-  html += '<div class="gun"><strong>' + esc(w.name) + '</strong><span class="tier ' + w.tier + '">' + w.tier + '</span></div>';
+  html += '<div class="gun"><strong>' + esc(w.name) + '</strong><span class="tier ' + esc(w.tier) + '">' + esc(w.tier) + '</span></div>';
   const racha = rachaTexto(w);
   html += '<div class="meta-line">' + esc(w.weapon_type || "—") + (pos ? " · " + esc(pos) : "") +
           (racha ? ' · <span class="racha">' + esc(racha) + '</span>' : "") + '</div>';
@@ -699,7 +708,7 @@ function slotCard(role, w, isGoal){
   // accesorios. Antes solo estaba dentro de la ficha desplegada del ranking y
   // no lo encontraba nadie. En «A por la siguiente» no: esas no las tienes.
   if(build && !isGoal) html += levelFieldHtml(w, DATA.builds[w.slug] || {});
-  if(falta(w) && bloqueadaPorNivel(w))
+  if(nivelArmaTexto(w) && (falta(w) ? bloqueadaPorNivel(w) : !nivelesDe(w.slug).length))
     html += '<div class="meta-line"><span class="racha">' + esc(nivelArmaTexto(w)) + '</span></div>';
   html += '<div class="actions">' + haveBtn(w) + '</div>';
   el.innerHTML = html;
@@ -817,7 +826,8 @@ function renderRank(pool){
 
   if(!top.length){
     const tr = document.createElement("tr");
-    tr.innerHTML = '<td colspan="6"><div class="nores">Ninguna arma de este modo coincide con la búsqueda.</div></td>';
+    tr.innerHTML = '<td colspan="6"><div class="nores">Ninguna arma de este modo coincide con la búsqueda.' +
+      (profile.avoid.length ? " Las de «Armas que no quieres ver» no se buscan." : "") + '</div></td>';
     body.appendChild(tr);
     return;
   }
@@ -838,7 +848,7 @@ function renderRank(pool){
       '<td class="name">' + esc(w.name) + '</td>' +
       '<td class="type">' + esc(w.weapon_type || "—") + '</td>' +
       '<td class="pos">' + esc(pos) + '</td>' +
-      '<td><span class="tier ' + w.tier + '">' + w.tier + '</span></td>' +
+      '<td><span class="tier ' + esc(w.tier) + '">' + esc(w.tier) + '</span></td>' +
       '<td><div class="bar"><i style="width:' + Math.round(w._s/max*100) + '%"></i></div></td>';
     body.appendChild(tr);
 
@@ -881,7 +891,7 @@ function tarjetaComparada(w){
   const entry = DATA.builds[w.slug] || {};
   let h = '<div class="role">Encaje contigo: ' + w._s + '</div>';
   if(w.image) h += '<div class="artbox"><img src="' + esc(w.image) + '" alt="" loading="lazy"></div>';
-  h += '<div class="gun"><strong>' + esc(w.name) + '</strong><span class="tier ' + w.tier + '">' + w.tier + '</span></div>';
+  h += '<div class="gun"><strong>' + esc(w.name) + '</strong><span class="tier ' + esc(w.tier) + '">' + esc(w.tier) + '</span></div>';
   h += '<div class="meta-line">' + esc(w.weapon_type || "—") + ' · ' + esc(pos) +
        (racha ? ' · <span class="racha">' + esc(racha) + '</span>' : "") +
        (entry.max_level ? " · nivel máx. " + entry.max_level : "") +
@@ -966,8 +976,14 @@ function renderPerks(){
   const items = (lista && lista.items) || [];
   // Solo META y A: esto es "qué llevar", no el catálogo entero.
   const buenas = items.filter(p => p.tier === "META" || p.tier === "A");
-  if(!buenas.length){ panel.hidden = true; return; }
   panel.hidden = false;
+  if(!buenas.length){
+    document.getElementById("perks").innerHTML = "";
+    document.getElementById("perks-sub").textContent = items.length
+      ? "wzstats no pone hoy ninguna ventaja en META ni en A para este modo."
+      : "No tengo las ventajas de este modo: no se han podido leer.";
+    return;
+  }
 
   const porRanura = new Map();
   buenas.forEach(p => {
@@ -1011,9 +1027,14 @@ function renderChanges(){
     const li = document.createElement("li");
     const detail = c.kind === "sube" || c.kind === "baja" ? c.from + " → " + c.to
                  : c.kind === "entra" ? "entra en " + c.to : "fuera de la lista";
-    li.innerHTML = '<span class="k ' + c.kind + '">' + c.kind + '</span><b>' + esc(c.weapon) + '</b> · ' + detail;
+    li.innerHTML = '<span class="k ' + esc(c.kind) + '">' + esc(c.kind) + '</span><b>' + esc(c.weapon) + '</b> · ' + esc(detail);
     ul.appendChild(li);
   });
+  if(list.length > 40){
+    const li = document.createElement("li");
+    li.textContent = "… y " + (list.length - 40) + " más.";
+    ul.appendChild(li);
+  }
 }
 
 function renderStamp(){
@@ -1024,7 +1045,7 @@ function renderStamp(){
   // en noviembre se leería igual que "Season 1" de Black Ops 7 en diciembre de 2025.
   const cabecera = DATA.base_game ? "Warzone · " + DATA.base_game + " · " + DATA.season : DATA.season;
   document.getElementById("stamp").innerHTML =
-    '<span class="dot"></span><b>' + esc(cabecera) + '</b><br>meta actualizada ' + when +
+    '<span class="dot"></span><b>' + esc(cabecera) + '</b><br>meta actualizada ' + esc(when) +
     '<br>interfaz ' + esc(UI_VERSION);
 }
 
@@ -1055,8 +1076,11 @@ function renderAvisos(){
   const lista = [];
 
   const gen = new Date(DATA.generated_at);
-  const horas = isNaN(gen) ? 0 : (Date.now() - gen.getTime()) / 36e5;
-  if(horas > 48){
+  const horas = (Date.now() - gen.getTime()) / 36e5;
+  if(isNaN(gen) || horas < -1){
+    lista.push("No sé de cuándo son estos datos: la fecha que traen no es buena" +
+               (isNaN(gen) ? "." : " (o la hora de este aparato está mal)."));
+  }else if(horas > 48){
     lista.push("Estos datos tienen " + Math.floor(horas / 24) + " días. La actualización " +
                "diaria no se está ejecutando; lo que ves puede no ser la meta de hoy.");
   }
@@ -1073,8 +1097,13 @@ function renderAvisos(){
     if(mode.stale && w.indexOf(mode.label) !== -1) return;
     lista.push(w);
   });
+  if(noGuarda) lista.push("Este navegador no me deja guardar tu perfil: lo que marques se " +
+                          "perderá al cerrar. Suele pasar en ventanas privadas o sin espacio libre.");
   host.innerHTML = lista.map(t => '<div class="warn">' + esc(t) + '</div>').join("");
   host.hidden = !lista.length;
+  // El punto de la cabecera, verde solo si no hay nada que decir.
+  const punto = document.querySelector("#stamp .dot");
+  if(punto) punto.classList.toggle("ojo", !!lista.length);
 }
 
 function mostrarError(msg){
@@ -1226,19 +1255,27 @@ function abrirFila(fila){
 // servidor en cada carga. Si meta.json no ha cambiado, GitHub Pages contesta un
 // 304 vacío en vez de reenviar 680 KB. Antes, el "?v=" + Date.now() forzaba la
 // descarga completa cada vez, también con datos móviles.
-fetch("data/meta.json", {cache:"no-cache"})
+// Sin límite, una red colgada dejaba «cargando meta…» para siempre.
+fetch("data/meta.json", {cache:"no-cache",
+                         signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(60000) : undefined})
   .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(d => {
     DATA = d;
+    // Aparte del fallo de descarga: aquí los datos sí han llegado.
+    try{
+      renderTag();
+      renderStamp();
+      renderAll();
+    }catch(e){
+      console.error(e);
+      mostrarError("Los datos han llegado, pero no los sé enseñar (" + e.message + "). No es cosa de tu " +
+        "conexión. Recarga dentro de un rato; si sigue igual, es un fallo de la web o de los datos de hoy.");
+    }
+  }, e => {
     renderTag();
-    renderStamp();
-    renderAll();
-  })
-  .catch(e => {
-    renderTag();
-    mostrarError("No se pudo cargar data/meta.json (" + e.message +
-      "). Si has abierto el archivo con doble clic, el navegador bloquea la lectura: " +
-      "sírvelo con «python -m http.server --bind 127.0.0.1» desde la carpeta docs/.");
+    mostrarError(location.protocol === "file:"
+      ? "Con doble clic el navegador no deja leer los datos. Usa la web publicada."
+      : "No se pudieron descargar los datos (" + e.message + "). Mira la conexión y recarga la página.");
   });
 
 // Sin service worker, la app instalada en el móvil solo enseñaba el error de red

@@ -214,7 +214,10 @@ jobs:
           fi
           echo "Despliegue correcto: la web sirve los datos de hoy."
 
+      # En un push no se raspa: los avisos del JSON son de otro dia y ya mandaron
+      # su correo. Repetirlo ensenaria a no mirar el unico aviso que hay.
       - name: Fallar si el raspado dejo avisos
+        if: github.event_name != 'push'
         env:
           AVISOS: ${{ needs.build.outputs.avisos }}
         run: |

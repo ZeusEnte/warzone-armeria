@@ -37,12 +37,8 @@ function Buscar-Python {
     $c = (Get-Command python -ErrorAction SilentlyContinue).Source
     if ($c -and (Get-Item $c -ErrorAction SilentlyContinue).Length -gt 0) { return $c }
     # Puede estar instalado y no haberse recargado el PATH de esta sesion.
-    foreach ($p in @(
-        "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe",
-        "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe",
-        "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe"
-    )) { if (Test-Path $p) { return $p } }
-    return $null
+    return (Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python3*\python.exe" -ErrorAction SilentlyContinue |
+        Select-Object -Last 1).FullName
 }
 
 $python = Buscar-Python
@@ -59,6 +55,15 @@ if (-not $python) {
     Write-Host '  y despues abre una ventana NUEVA (el PATH no se recarga sola).'
     Write-Host ''
     Read-Host 'Pulsa Intro para cerrar'
+    exit 1
+}
+
+# Si el puerto ya lo usa otro programa, el navegador ensenaria ese otro como si
+# fuera la web.
+$sonda = [System.Net.Sockets.TcpListener]::new([ipaddress]::Loopback, $Puerto)
+try { $sonda.Start(); $sonda.Stop() } catch {
+    Write-Host "  El puerto $Puerto ya lo usa otro programa. Prueba con: -Puerto $($Puerto + 1)" -ForegroundColor Red
+    if (-not $NoAbrir) { Read-Host 'Pulsa Intro para cerrar' }
     exit 1
 }
 

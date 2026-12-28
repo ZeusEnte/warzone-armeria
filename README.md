@@ -29,7 +29,7 @@ documentacion/                      informes y documentación técnica del proye
 
 `meta.json` guarda, por cada modo:
 
-- las armas con su **tier** (S/A/B/C/D) y su **puesto oficial** por categoría
+- las armas con su **tier** (S/A/B/C/D, y E/F si wzstats los usa) y su **puesto oficial** por categoría
   (`#1 Long Range`, `#2 Close Range`, `#1 Sniper`…),
 - los **accesorios** de las armas de tier S y A (unas 60; las de B para abajo no llevan), separados por modo (la build
   de Resurgence no es la de Battle Royale) y por variante (Recommended, LOW
@@ -74,7 +74,7 @@ A partir de ahí se actualiza solo cada mañana.
 ```bash
 pip install -r scripts/requirements.txt
 
-python scripts/pruebas.py         # pruebas del parser, sin red, en un segundo
+python scripts/pruebas.py         # todas las pruebas, sin red, en unos segundos
 python scripts/scrape.py          # ~4 min, ~70 peticiones. Regenera docs/data/meta.json
 python scripts/validar_meta.py    # revisa que el JSON generado no sea basura
 
@@ -123,7 +123,7 @@ de cada arma. Se guarda en el navegador de cada dispositivo, no sale de ahí.
 ## Qué hacer tú cuando llegue un aviso (sin nadie detrás)
 
 Todo lo de arriba lo hace la web sola. Lo único que puede necesitar una mano son
-estos cuatro casos, y ninguno requiere programar nada:
+estos casos, y ninguno requiere programar nada:
 
 **1. Correo de GitHub «Run failed» del workflow.** Abre *Actions* en el repo y mira
 qué job está en rojo:
@@ -141,10 +141,9 @@ qué job está en rojo:
   paso que falló; si es «Raspar la meta» con ningún modo leído, wzstats está caída o
   cambiada. Un día suelto no importa; varios seguidos, lo mismo que el punto anterior.
 
-**2. El aviso de que ya hay armas de Modern Warfare 4 ya no debe salir.** Saltó el
-6 de noviembre de 2026, cuando salió su temporada 1, y se apagó ese mismo día
-poniendo `BASE_GAME = "Modern Warfare 4"` en `scripts/scrape.py`. Si vuelve a salir,
-alguien ha devuelto ese valor a otro juego.
+**2. Aviso de «armas de un juego nuevo».** Ha salido un Call of Duty nuevo y Warzone ya usa
+sus armas. No corre prisa y la web sigue funcionando, pero esto sí hay que tocarlo en el
+código (qué juego es y qué páginas se leen), y el correo llegará cada día hasta entonces.
 
 **3. Sin correo, pero la web dice que los datos tienen más de 48 h.** Abre *Actions*.
 Si el workflow aparece como **disabled** (GitHub apaga los cron tras 60 días sin
@@ -159,9 +158,23 @@ septiembre de 2026 corrió entre las 10:40 y las 12:37 UTC en vez de a las 06:10
 F:\COMPARTIDO\Claude\Warezone\scripts\comprobar.ps1
 ```
 
-Sale «Warezone: bien» y código 0 si el JSON publicado tiene menos de 3 días, sin
-avisos, con los 5 modos y ninguno conservado del día anterior. No necesita Python
-para el paso que mira la web publicada.
+Sale «Warezone: bien» si los datos publicados tienen menos de 3 días, sin avisos, con los
+5 modos llenos y ninguno conservado de otro día, y dice cuántas armas ha visto. Lo que no
+haya podido mirar lo dice como «sin mirar».
+
+**5. El `meta.json` guardado está roto.** Se ve en *Actions*: `raspar` en rojo y, dentro de
+«Raspar la meta», «existe pero no se puede leer» o «no tiene la forma de siempre». Solo pasa
+si alguien lo ha tocado a mano. En GitHub abre `docs/data/meta.json`, menú **···** →
+**Delete file** → **Commit changes**, y luego *Actions* → **Run workflow**: se rehace solo.
+Llegará un correo de fallo por el borrado; no hagas caso. Se pierde desde cuándo lleva cada
+arma en su tier, que vuelve a contar desde ese día.
+
+**6. Quieres pararlo.** *Actions* → «Actualizar meta y publicar» → menú **···** → **Disable
+workflow**. La web sigue abierta con los últimos datos. Para volver, **Enable workflow** y
+**Run workflow**.
+
+**7. Has cambiado de móvil o has borrado los datos del navegador.** Tu nombre, tu nivel y las
+armas marcadas se guardan solo en ese aparato y no hay copia: hay que volver a marcarlos.
 
 ## Límites que conviene tener claros
 

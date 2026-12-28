@@ -31,6 +31,11 @@ día y arrastrando lo conservado, los 141 datos guardados en git (20-08 a 27-12-
 | 5. `comprobar.ps1` no se prueba en GitHub | Aceptado: solo se usa en este PC, y aquí sí se prueba |
 | 5. `type:"default"` y menores | Aceptado: sin fallo visto. Lo primero pide un móvil real |
 
+**Publicado el 28-12-2026** (`41732ef`; se deshace con `git revert 41732ef`), ejecución #151 en verde y
+la web servida, idéntica a `main`. Raspado real a un fichero aparte: 59 de 59 armas con los mismos
+accesorios, sin avisos. **Sin comprobar:** el primer raspado diario en GitHub con este código (un push no
+raspa), la app en un móvil real y un WiFi de hotel.
+
 **Visto de paso:** wzstats quitó el 09-11-2026 los accesorios propios de Resurgence Ranked. No es
 un fallo del raspador; la web enseña los de otro modo y lo dice.
 

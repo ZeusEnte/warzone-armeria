@@ -29,7 +29,7 @@ documentacion/                     informes y documentación técnica (auditorí
 _CUARENTENA/                       basura apartada para que el usuario la borre; en .gitignore
 scripts/scrape.py                  el scraper (única lógica de servidor). Tiene CLI, ver --help
 scripts/validar_meta.py            invariantes del JSON generado; corre en el workflow
-scripts/pruebas.py                 pruebas: parser, validador, main() con caidas, workflow y sw.js. Sin red
+scripts/pruebas.py                 pruebas: parser, validador, main() con caidas, workflow, sw.js, la pagina y comprobar.ps1. Sin red
 scripts/requirements.txt           requests + beautifulsoup4 y lo que arrastran, con version y huella fijas
 scripts/comprobar.ps1              comprobacion declarada. Solo lee. 0 si va bien
 scripts/servidor-pruebas.ps1       sirve docs\ en local para ver un cambio sin publicarlo
@@ -119,7 +119,7 @@ que no parezca que esos accesorios son los del modo activo.
 ```bash
 pip install -r scripts/requirements.txt
 
-python scripts/pruebas.py         # pruebas del parser y del validador. Sin red, 1 s
+python scripts/pruebas.py         # todas las pruebas. Sin red, 5 s
 python scripts/scrape.py          # ~4 min, ~70 peticiones. Regenera meta.json
 python scripts/validar_meta.py    # invariantes del JSON
 
@@ -216,10 +216,17 @@ Ahora:
 8. Las **imagenes** conocidas se arrastran del JSON anterior, asi que el
    catalogo crece dia a dia aunque hoy no toque abrir la ficha de esa arma.
 
-9. Una lista de armas o ventajas que trae **menos de la mitad** que la vez anterior se
+9. Una lista de armas o ventajas que trae **menos de la mitad** que en su mejor día se
    publica igual, pero anota un warning (`aviso_por_corta`, 2026-12-26, con el sí del
-   usuario). Avisa una vez: al día siguiente se compara ya con la corta. Si el modo cambia
-   de página, no se compara.
+   usuario). Desde el 2026-12-28 se compara con `referencia` (el tamaño mayor visto, dentro
+   de cada modo del JSON) y no con ayer: encogiendo poco a poco no avisaba nunca. Avisa una
+   vez, porque al avisar la referencia baja. Si el modo cambia de página, no se compara.
+10. Una ficha **a medias** (menos de la mitad de accesorios, sin modo o solo con modos que
+    no seguimos) cuenta como no leída: se conserva la buena y se fecha (`ficha_a_medias`).
+    Los umbrales están probados contra los 134 días guardados en git: ninguna falsa alarma.
+11. Una **cabecera de tier desconocida** («B+ Tier») deja ese modo con el dato de ayer y
+    avisa. Antes, o se colaba en el tier de al lado o el validador paraba los cinco modos.
+    La primera cabecera real no pone «S Tier», sino «Warzone Meta»: acaba en «Meta».
 
 Si dos ejecuciones caen el **mismo día UTC**, los `changes` se acumulan en vez de
 reemplazarse (`fusionar_cambios`). Sin eso, tocar `index.html` dejaba el panel
@@ -277,16 +284,19 @@ Las dependencias van con versión y huella exactas (`pip` rechaza lo demás), as
 que no se ha podido releer; `validar_meta.py` lo escribe como nota en el registro. **Desde el 2026-12-25, a los 7 días sí
 genera `warnings`** (`avisos_por_viejo`, `DIAS_SIN_RELEER`): correo diario y cabecera de
 la web hasta que se relea. Antes de eso, ni correo ni rojo. Cuenta días de calendario,
-porque el cron corre cada día a una hora distinta. Un arma que nunca se ha podido leer no
-tiene fecha y no entra aquí. Las armas de un modo conservado mantienen
+porque el cron corre cada día a una hora distinta. Un arma que **nunca** se ha podido leer
+va en `sin_accesorios` (raíz del JSON) y avisa **una sola vez** a los 7 días: X52 RESONATOR
+estuvo 78 días sin accesorios porque no lleva, y un correo diario habría sido mentira. Las armas de un modo conservado mantienen
 sus accesorios; las que bajan de A a B los pierden, y es a propósito.
 
 `meta.json` se escribe en un `.tmp` y se cambia de golpe. Si el anterior está roto, el
-scraper sale con 1 sin tocarlo (`PrevioIlegible`): se recupera con git.
+scraper sale con 1 sin tocarlo (`PrevioIlegible`), también si es JSON pero con otra forma.
+Qué hacer lo dice el README, «El `meta.json` guardado está roto».
 
 **Ojo: `comprobar.ps1` no es una red de seguridad.** Desde el 2026-12-23 nadie lo lanza
 a diario: corre cuando alguien lo lanza, solo o con `revisar-todo.ps1`. Lo que avisa solo
-es el correo del job `avisar`. **Si el cron deja de correr del todo no hay correo**,
+es el correo del job `avisar`, que en un `push` solo mira si se ha publicado: los avisos del
+JSON son de otro día y ya mandaron su correo. **Si el cron deja de correr del todo no hay correo**,
 porque no hay ejecución que falle: solo lo dice la cabecera de la web, pasadas 48 h.
 
 **Que falte un modo** lo avisa el propio scraper cada día que falte (`warnings` →
@@ -336,17 +346,12 @@ Season 5 Reloaded, 2026»), para que un «Season 1» de Modern Warfare 4 en
 noviembre no se lea igual que el «Season 1» de Black Ops 7 de hace un año.
 `validar_meta.py` exige que no esté vacío.
 
-`detectar_mw4()` mira, tras cada raspado, si algún arma de los modos de
-Warzone (`WARZONE_MODE_IDS`: `resurgence`, `resurgence_ranked`,
-`battle_royale` — no los de Black Ops 7) trae ya el sufijo `-mw4` en su slug.
-Si lo ve y `BASE_GAME` todavía no es `"Modern Warfare 4"`, añade un aviso a
-`payload["warnings"]`: sale en la cabecera de la web (`renderAvisos()` en
-`index.html` ahora sí lee `DATA.warnings`, además de las dos comprobaciones de
-frescura que ya hacía), hace fallar el job `avisar` del workflow (manda
-correo) y pone en rojo `comprobar.ps1`. **Saltó el 2026-11-06, el día que salió la temporada 1 de MW4, y ya está apagado.
-Ver «Warzone sobre Modern Warfare 4» abajo.** Era el recordatorio de la fase C del plan
-`documentacion/plan-2026-09-08-fases.md`; se apaga haciendo esa fase (cambiar
-`BASE_GAME` a `"Modern Warfare 4"`).
+`juegos_nuevos()` mira, tras cada raspado, si algún arma de los modos de Warzone
+(`WARZONE_MODE_IDS`) trae en el slug la marca de un juego que no está en `JUEGOS_CONOCIDOS`
+(`-mw4` y `-bo7` lo están). Si aparece otro, añade un warning: correo y cabecera de la web
+hasta que alguien revise `BASE_GAME` y `MODES` y lo añada a la lista. Hasta el 2026-12-28 solo
+reconocía Modern Warfare 4: saltó el 2026-11-06, el día que salió, y se quedó apagado para
+el juego siguiente. Solo ve marcas del tipo `-mwN` o `-boN`.
 
 ## Warzone sobre Modern Warfare 4 (comprobado el 2026-11-06)
 
@@ -478,7 +483,10 @@ aportarían. Fue una petición explícita del usuario, no lo conviertas en filtr
 
 Tres pasos. Los dos primeros lanzan `pruebas.py` y `validar_meta.py` con Python; el
 tercero mira **el `meta.json` ya publicado**, que es el único que ve el producto de
-verdad. Sale 0 si todo va bien.
+verdad. Sale 0 si todo va bien. Desde el 2026-12-28 dice cuántas armas ha visto y de cuándo
+son; lo que no mira sale como «sin mirar» y el titular no dice «bien»; **si no ha podido
+mirar nada, sale 1**; y un 404, un JSON que no es el nuestro, una fecha futura o un modo
+vacío son fallo, no «sin conexión». `-Url` y `-SoloPublicado` son para probarlo.
 
 **Dos situaciones se declaran «no concluyente» y NO cuentan como fallo**, porque una
 alarma que salta cuando no pasa nada enseña a no mirar la alarma:
@@ -524,20 +532,9 @@ temporal.
 - Windows 11, proyecto en `F:\COMPARTIDO\Claude\Warezone`.
 - Hizo falta `git config --global --add safe.directory F:/COMPARTIDO/Claude/Warezone`
   porque la unidad F: pertenece a otro usuario de red.
-- **Node NO está instalado. `gh` NO está instalado.** Ninguno hace falta.
-- Python 3.13 (en Worker; en Gamer, 3.12) y git 2.55 sí.
-
-**Son dos Windows, y este proyecto se gestiona entero desde cualquiera de los
-dos** (decidido por el usuario el 2026-09-10). `Worker` tiene Python 3.13;
-`DESPACHO_GAMER` —desde donde se juega y se mira el panel— tiene **Python 3.12
-desde el 2026-09-10**, la misma versión que usa el CI, instalada con
-`winget install --id Python.Python.3.12 --scope user`.
-
-Que se pueda es porque **este proyecto es estanco**: no depende de ningún otro,
-nadie depende de él y su cron vive en los servidores de GitHub, no en un PC.
-Python no se comparte por el disco `F:` —es una instalación local de cada
-Windows—, así que tenerlo en los dos no le quita nada a ninguno. (El repaso
-diario de las 09:00 de la casa ya no existe desde el 2026-12-23.)
+- **`gh` NO está instalado** y no hace falta. Node sí está, y `pruebas.py` lo usa para la
+  página y el service worker (sin Node, esas pruebas salen como «SIN MIRAR»).
+- Python 3.13 y git 2.55 sí.
 
 > **La trampa del `python.exe` de 0 bytes, que reaparece cada vez.** Aunque no
 > haya Python, el PATH trae igualmente
@@ -549,20 +546,9 @@ diario de las 09:00 de la casa ya no existe desde el 2026-12-23.)
 > Y tras instalarlo, **el PATH no se recarga en las ventanas ya abiertas**: hay
 > que abrir una nueva, o el señuelo sigue ganando. Costó un rato el 2026-09-10.
 
-**Dos accesos directos, con dos oficios distintos**, en
-`F:\COMPARTIDO\Claude\...Accesos directos\` (fuera de este proyecto; se tocan
-solo con permiso del usuario):
-
-| Acceso directo | Qué hace |
-|---|---|
-| **Warezone - PANEL - la Armeria publicada (web)** | abre la web publicada. Es el uso diario y no necesita nada instalado |
-| **Warezone - EJECUTAR - servidor de pruebas (ver la web antes de publicar)** | lanza `scripts\servidor-pruebas.ps1`: sirve tu `docs\` local para ver un cambio **antes** de publicarlo |
-
-**El segundo se quita (2026-12-26, con el sí del usuario; lo hace el supervisor).** El script se queda.
-
-La lógica del segundo vive en `scripts\servidor-pruebas.ps1` y no dentro del
-`.lnk` a propósito: así está versionada y se puede arreglar. Si no encuentra
-Python, lo dice a la cara en vez de morir con el mensaje críptico de la Store.
+**Un acceso directo**, en `F:\COMPARTIDO\Claude\...Accesos directos\` (fuera de este
+proyecto): «Warezone - PANEL - la Armeria publicada (web)». El del servidor de pruebas se
+quitó el 2026-12-26 con el sí del usuario; el script `scripts\servidor-pruebas.ps1` se queda.
 
 - El usuario escribe en español; responderle en español.
 
@@ -588,8 +574,13 @@ Verificado apagando el servidor local y recargando: armas, accesorios y códigos
 seguían saliendo. **Al tocar cualquier archivo de `docs/` hay que subir `VERSION`
 en `sw.js`**, o un usuario puede quedarse con la interfaz vieja cacheada. Y a la
 vez `UI_VERSION` en `index.html`, que es lo que el usuario lee en el pie para
-saber desde el Gamer si ya tiene lo nuevo: **si hay dos publicaciones el mismo
+saber si ya tiene lo nuevo: **si hay dos publicaciones el mismo
 día se le añade letra** (`2026-09-08b`), o las dos se leerían igual.
+
+**Desde el 2026-12-28 el service worker mira lo que llega y no solo el 200**: un error de
+GitHub, la página de entrada de un WiFi o una red que no contesta en 15 s no pisan la copia
+guardada, y se enseña la copia. Sin la página no se instala la versión nueva, y los datos
+guardados pasan de una versión a otra. Probado con Chrome de verdad, viniendo de la v11.
 
 Al probar en local, acuérdate de desregistrar el service worker
 (`navigator.serviceWorker.getRegistrations()` → `unregister()`) o seguirás viendo

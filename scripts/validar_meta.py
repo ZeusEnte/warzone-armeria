@@ -40,14 +40,67 @@ PERK_KINDS_VALIDOS = {"perk", "lethal", "tactical", "wildcard", "field_upgrade",
 PERKS_MINIMAS_POR_MODO = 3
 
 
+def fallos_de_forma(datos) -> list:
+    """Lo que la web da por hecho al pintar: sin ello se queda a medias."""
+    if not isinstance(datos, dict):
+        return ["el fichero no es un objeto JSON"]
+    malos: list = []
+
+    def mirar(quien: str, cosa, campos: dict) -> bool:
+        if not isinstance(cosa, dict):
+            malos.append(f"{quien}: no es un objeto")
+            return False
+        for campo, tipo in campos.items():
+            if not isinstance(cosa.get(campo), tipo):
+                malos.append(f"{quien}: '{campo}' falta o no es del tipo que toca")
+                return False
+        return True
+
+    raiz = {"modes": dict, "perks": dict, "builds": dict, "changes": list, "season": str}
+    if "warnings" in datos:
+        raiz["warnings"] = list
+    if not mirar("raiz", datos, raiz):
+        return malos
+    if not datos["season"].strip():
+        malos.append("'season' esta vacia")
+    for a in datos.get("warnings", []):
+        if not isinstance(a, str):
+            malos.append(f"un aviso no es texto: {a!r}")
+    for c in datos["changes"]:
+        mirar("un cambio", c, {"mode": str, "weapon": str, "kind": str})
+    for mid, modo in datos["modes"].items():
+        if mirar(f"modo {mid}", modo, {"label": str, "url": str, "context": str, "weapons": list}):
+            for w in modo["weapons"]:
+                quien = f"modo {mid}, arma {w.get('name', '?')!r}" if isinstance(w, dict) else f"modo {mid}, un arma"
+                if mirar(quien, w, {"name": str, "slug": str, "tier": str, "weapon_type": str,
+                                    "positions": list, "tags": list}):
+                    for p in w["positions"]:
+                        mirar(f"{quien}, un puesto", p, {"range": str})
+    for mid, lista in datos["perks"].items():
+        if mirar(f"ventajas de {mid}", lista, {"items": list}):
+            for it in lista["items"]:
+                mirar(f"ventajas de {mid}, una", it, {})
+    for slug, entrada in datos["builds"].items():
+        if mirar(f"build {slug}", entrada, {"builds": list}):
+            for b in entrada["builds"]:
+                if mirar(f"build {slug}", b, {"context": str, "label": str, "attachments": list}):
+                    for a in b["attachments"]:
+                        mirar(f"build {slug}, un accesorio", a, {"slot": str, "name": str, "unlock": str})
+    return malos
+
+
 def validar(datos: dict) -> tuple[list, list]:
     """Devuelve (errores, observaciones). Errores = no publicar."""
     errores: list = []
     notas: list = []
 
-    faltan = CLAVES_RAIZ - set(datos)
+    faltan = CLAVES_RAIZ - set(datos) if isinstance(datos, dict) else set()
     if faltan:
         errores.append(f"faltan claves en la raiz: {', '.join(sorted(faltan))}")
+        return errores, notas
+    # Con la forma rota no se sigue: lo de abajo reventaria sin decir que falla.
+    errores += fallos_de_forma(datos)
+    if errores:
         return errores, notas
 
     if not str(datos.get("base_game") or "").strip():
@@ -95,7 +148,7 @@ def validar(datos: dict) -> tuple[list, list]:
             if desde is not None:
                 try:
                     dia = datetime.strptime(str(desde), "%Y-%m-%d").replace(tzinfo=timezone.utc)
-                    if (dia - datetime.now(timezone.utc)).days > 0:
+                    if dia.date() > datetime.now(timezone.utc).date():
                         errores.append(f"{quien}: 'desde' esta en el futuro ({desde})")
                 except ValueError:
                     errores.append(f"{quien}: 'desde' no es una fecha AAAA-MM-DD ({desde!r})")
@@ -167,7 +220,9 @@ def validar(datos: dict) -> tuple[list, list]:
             if not b.get("attachments"):
                 errores.append(f"build {slug} ({b.get('label')}): sin accesorios")
             ctx = b.get("context")
-            if ctx and ctx not in contextos:
+            if not ctx:
+                errores.append(f"build {slug} ({b.get('label')}): no dice de que modo es")
+            elif ctx not in contextos:
                 huerfanos.add(ctx)
     if huerfanos:
         # No es un error: wzstats publica builds de modos que no seguimos y el

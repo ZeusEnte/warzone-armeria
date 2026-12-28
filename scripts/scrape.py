@@ -64,9 +64,15 @@ MODES = [
 
 # Cuantas fichas de arma abrimos para sacar los accesorios completos. Cubrimos
 # todas las S y A porque la web deja pinchar cualquier arma de la tabla y hay
-# que tener su build lista.
-BUILD_BUDGET = 80
+# que tener su build lista. Nunca han pasado de 69 (134 dias mirados): el tope solo
+# esta por si wzstats cambia algo y salen cientos, y si se llega a el, se avisa.
+BUILD_BUDGET = 150
 REQUEST_PAUSE = 1.5
+
+# Tope de cada descarga. La pagina mas grande pesa 2,3 MB y tarda segundos: sin esto,
+# una respuesta sin fin se come la memoria o los 20 minutos del job.
+MAX_BYTES = 20_000_000
+MAX_SEGUNDOS = 120
 
 # Un fallo suelto de una ficha o de la temporada no avisa; a los 7 dias, si.
 DIAS_SIN_RELEER = 7
@@ -75,11 +81,15 @@ TIER_ORDER = ["S", "A", "B", "C", "D", "E", "F"]
 
 # Juego sobre el que corre Warzone hoy. Cambiado a Modern Warfare 4 el
 # 2026-11-06, el dia que salio su temporada 1 y wzstats paso a servir sus armas
-# en Warzone. Con este valor, detectar_mw4 ya no dispara el aviso.
+# en Warzone.
 BASE_GAME = "Modern Warfare 4"
 
-# Los modos de Warzone (no los de Black Ops 7 multijugador), para el detector
-# de Modern Warfare 4: solo importa si SUS armas ya llevan el sufijo "-mw4".
+# wzstats marca las armas de cada juego en el slug ("m4-mw4", "knife-bo7"). Uno que
+# no este aqui es un juego nuevo: hay que revisar BASE_GAME y MODES, y anadirlo.
+JUEGOS_CONOCIDOS = {"mw4", "bo7"}
+JUEGO_RE = re.compile(r"-((?:mw|bo)\d+)$")
+
+# Los modos de Warzone (no los multijugador), para el detector de juego nuevo.
 WARZONE_MODE_IDS = {"resurgence", "resurgence_ranked", "battle_royale"}
 
 # Warzone ordena sus rankings por alcance ("Long Range") y Black Ops 7 por tipo
@@ -124,16 +134,22 @@ def get(url: str, session: requests.Session, tries: int = 3) -> str:
     last = None
     for attempt in range(tries):
         try:
-            r = session.get(url, headers=HEADERS, timeout=45)
-            # Un 404 o un 403 no se arreglan esperando: reintentarlos solo gasta
-            # tiempo y peticiones. El 429 si, que es "vas demasiado rapido".
-            if 400 <= r.status_code < 500 and r.status_code != 429:
-                raise ErrorDeDescarga(f"{url}: HTTP {r.status_code}")
-            r.raise_for_status()
+            tope = time.monotonic() + MAX_SEGUNDOS
+            # timeout=45 solo cuenta el silencio entre trozos: el tope total es aparte.
+            with session.get(url, headers=HEADERS, timeout=45, stream=True) as r:
+                # Un 404 o un 403 no se arreglan esperando: reintentarlos solo gasta
+                # tiempo y peticiones. El 429 si, que es "vas demasiado rapido".
+                if 400 <= r.status_code < 500 and r.status_code != 429:
+                    raise ErrorDeDescarga(f"{url}: HTTP {r.status_code}")
+                r.raise_for_status()
+                cuerpo = bytearray()
+                for trozo in r.iter_content(65536):
+                    cuerpo += trozo
+                    if len(cuerpo) > MAX_BYTES or time.monotonic() > tope:
+                        raise ErrorDeDescarga(f"{url}: respuesta demasiado grande o lenta, se corta")
             # La cabecera no siempre trae charset y los nombres llevan acentos
             # (JAGER 45, etc.), asi que forzamos utf-8.
-            r.encoding = "utf-8"
-            return r.text
+            return cuerpo.decode("utf-8", errors="replace")
         except ErrorDeDescarga:
             raise
         except Exception as exc:  # red inestable en el runner
@@ -162,14 +178,19 @@ def imagen_buena(url: str) -> str:
 
 
 def parse_meta_page(html: str) -> list:
-    """Devuelve las armas de una pagina de meta, con su tier y su ranking."""
+    """Devuelve las armas de una pagina de meta, con su tier y su ranking.
+
+    Una cabecera que no se entiende ("B+ Tier") es un ValueError: main() conserva
+    ese modo y avisa. Seguir leyendo metia sus armas en el tier de al lado o,
+    con el tier "?", el validador tumbaba la publicacion de los cinco modos.
+    """
     soup = BeautifulSoup(html, "html.parser")
     tier_list = soup.select_one(".tier-list")
     if tier_list is None:
         return []
 
     weapons = []
-    # El primer bloque no lleva cabecera "X Tier": es el top 10, o sea el S.
+    # El primer bloque no pone "S Tier" sino "Warzone Meta" (o el juego que sea).
     current = "S"
     seen_header = False
 
@@ -180,12 +201,12 @@ def parse_meta_page(html: str) -> list:
 
         if "tier-header" in classes:
             label = txt(el)
-            m = re.match(r"([SABCDEF])\s*tier", label, re.I)
+            m = re.fullmatch(r"([SABCDEF])\s*tier", label, re.I)
             if m:
                 current = m.group(1).upper()
-                seen_header = True
-            elif seen_header:
-                current = "?"
+            elif seen_header or not re.search(r"\bmeta$", label, re.I):
+                raise ValueError(f"cabecera de tier desconocida: {label[:40]!r}")
+            seen_header = True
             continue
 
         if "loadout-container" not in classes:
@@ -315,12 +336,13 @@ def parse_builds(html: str) -> list:
         if not attachments:
             continue
 
-        # El codigo de canje vive junto a la lista, no dentro de ella.
+        # El codigo de canje vive junto a la lista, no dentro de ella. Donde ya hay
+        # dos listas, el codigo puede ser el de la build de al lado: mejor ninguno.
         code = ""
         node = el
         for _ in range(4):
             node = node.parent
-            if node is None:
+            if node is None or len(node.select("ul.weapon-visual-no-image-container")) > 1:
                 break
             found = node.select_one(".weapon-build-code")
             if found:
@@ -419,13 +441,43 @@ def detect_season(session: requests.Session) -> str:
     """
     try:
         html = get("https://wzranked.com/games/call-of-duty-warzone/meta", session)
-        text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
+        # Solo el titulo de la pagina: en el texto puede salir una temporada vieja.
+        text = txt(BeautifulSoup(html, "html.parser").title)
         m = re.search(r"Season\s+\d+(?:\s+Reloaded)?,?\s*20\d\d", text)
         if m:
             return m.group(0)
         aviso("aviso: wzranked no traia el numero de temporada")
     except Exception as exc:
         aviso(f"aviso: no se pudo leer la temporada ({exc})")
+    return ""
+
+
+def ficha_a_medias(hoy: list, ayer: list) -> str:
+    """Por que las builds de hoy no son de fiar, o "" si lo son.
+
+    Una ficha leida a medias no viene vacia, asi que se publicaba callada y pisaba la
+    buena. Con estas reglas no habria saltado ninguna en los 134 dias guardados
+    en git (20-08 a 27-12-2026).
+    """
+    if any(not b["context"] for b in hoy):
+        return "no se entiende de que modo es cada build"
+    if not ayer:
+        return ""
+    if (any(b["context"] in TRACKED_CONTEXTS for b in ayer)
+            and not any(b["context"] in TRACKED_CONTEXTS for b in hoy)):
+        return "ya no trae ninguna build de los modos que seguimos"
+
+    def tamanos(builds: list) -> dict:
+        t: dict = {}
+        for b in builds:
+            clave = (b["context"], b["label"])
+            t[clave] = min(len(b["attachments"]), t.get(clave, 99))
+        return t
+
+    antes, ahora = tamanos(ayer), tamanos(hoy)
+    if (any(n * 2 < antes.get(clave, 0) for clave, n in ahora.items())
+            or max(ahora.values()) * 2 < max(antes.values())):
+        return "trae menos de la mitad de los accesorios que tenia"
     return ""
 
 
@@ -473,7 +525,7 @@ def parse_perks(html: str) -> list:
     for cabecera in soup.select(".tier-header"):
         tier = next((PERK_TIERS[c] for c in (cabecera.get("class") or []) if c in PERK_TIERS), "")
         if not tier:
-            continue
+            raise ValueError(f"cabecera de tier desconocida: {txt(cabecera)[:40]!r}")
 
         contenido = None
         nodo = cabecera
@@ -517,22 +569,21 @@ def recuperar_perks(previo: dict, mode_id: str) -> dict:
     return copia
 
 
-def detectar_mw4(modes: dict) -> bool:
-    """True si algun modo de Warzone (no Black Ops 7) ya trae armas de Modern
-    Warfare 4. wzstats les pone el sufijo "-mw4" en el slug: verlo ahi es el
-    aviso de que hay que hacer la fase C del plan del 2026-09-08.
+def juegos_nuevos(modes: dict) -> list:
+    """Juegos que no conocemos entre las armas de los modos de Warzone.
 
-    Los modos "conservados" (stale) son una copia del dia anterior, asi que no
-    dicen nada nuevo sobre lo que sirve wzstats hoy.
+    Un modo conservado (stale) es una copia de otro dia: no dice nada de hoy.
     """
+    vistos = set()
     for mode_id in WARZONE_MODE_IDS:
         modo = modes.get(mode_id) or {}
         if modo.get("stale"):
             continue
         for w in modo.get("weapons") or []:
-            if (w.get("slug") or "").endswith("-mw4"):
-                return True
-    return False
+            m = JUEGO_RE.search(w.get("slug") or "")
+            if m and m.group(1) not in JUEGOS_CONOCIDOS:
+                vistos.add(m.group(1).upper())
+    return sorted(vistos)
 
 
 def diff_modes(old: dict, new: dict) -> list:
@@ -642,15 +693,44 @@ def cargar_previo(ruta: pathlib.Path) -> dict:
         datos = json.loads(ruta.read_text(encoding="utf-8"))
     except Exception as exc:
         raise PrevioIlegible(f"{ruta} existe pero no se puede leer: {exc}") from exc
-    if not isinstance(datos, dict):
-        raise PrevioIlegible(f"{ruta} existe pero no es un objeto JSON")
+    if not forma_buena(datos):
+        raise PrevioIlegible(f"{ruta} es JSON pero no tiene la forma de siempre")
     return datos
+
+
+def forma_buena(datos) -> bool:
+    """Lo justo para poder comparar con el sin reventar a mitad del raspado."""
+    def dicts(cosas) -> bool:
+        return isinstance(cosas, list) and all(isinstance(c, dict) for c in cosas)
+
+    if not isinstance(datos, dict):
+        return False
+    if not all(isinstance(datos.get(k, ""), str)
+               for k in ("generated_at", "previous_generated_at", "season", "season_stale_since")):
+        return False
+    if not dicts(datos.get("changes") or []):
+        return False
+    for clave, lista, campos in (("modes", "weapons", ("name", "slug", "tier")),
+                                 ("perks", "items", ("name",)),
+                                 ("builds", "builds", ("context", "label", "attachments")),
+                                 ("sin_accesorios", None, ())):
+        bloque = datos.get(clave, {})
+        if not isinstance(bloque, dict) or not dicts(list(bloque.values())):
+            return False
+        for entrada in bloque.values():
+            if not isinstance(entrada.get("stale_since", ""), str):
+                return False
+            if lista and not (dicts(entrada.get(lista))
+                              and all(c in x for x in entrada[lista] for c in campos)):
+                return False
+    return True
 
 
 def escribir_json(ruta: pathlib.Path, datos: dict) -> None:
     """Escribe al lado y cambia de golpe: un corte a medias no rompe el bueno."""
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    temporal = ruta.with_name(ruta.name + ".tmp")
+    # Con el numero de proceso: dos raspados a la vez no se pisan el temporal.
+    temporal = ruta.with_name(f"{ruta.name}.{os.getpid()}.tmp")
     try:
         with open(temporal, "w", encoding="utf-8") as f:
             json.dump(datos, f, ensure_ascii=False, indent=1)
@@ -669,41 +749,71 @@ def heredar_build(entrada: dict, previo: dict) -> dict:
 
 
 def aviso_por_corta(que: str, clave: str, nuevo: dict, anterior: dict) -> list:
-    """Aviso si una lista trae menos de la mitad que la vez anterior.
+    """Aviso si una lista trae menos de la mitad que en su mejor dia.
 
     Una lista a medias no esta vacia, asi que pasaba por buena y se publicaba
     callada. Se publica igual: si el recorte es de verdad, conservar la vieja
     dejaria la web parada hasta que alguien tocase el codigo. Si la pagina es
     otra (cambio de juego), el tamano no se compara, como en diff_modes().
+
+    Se compara con "referencia", el tamano mayor visto, y no con el de ayer:
+    encogiendo un poco cada dia nunca se perdia la mitad de golpe. Al avisar,
+    la referencia baja a lo de hoy, y por eso avisa una vez y no cada dia.
     """
-    antes, ahora = len((anterior or {}).get(clave) or []), len(nuevo[clave])
-    if ahora * 2 >= antes or anterior.get("url") != nuevo["url"]:
+    anterior = anterior or {}
+    ahora = len(nuevo[clave])
+    nuevo["referencia"] = ahora
+    if anterior.get("url") != nuevo["url"]:
         return []
-    return [f"{que}: la lista ha pasado de {antes} a {ahora} de golpe, puede haber llegado a medias"]
+    antes = max(len(anterior.get(clave) or []), anterior.get("referencia") or 0)
+    if ahora * 2 >= antes:
+        nuevo["referencia"] = max(antes, ahora)
+        return []
+    return [f"{que}: la lista ha bajado de {antes} a {ahora}, puede estar llegando a medias"]
+
+
+def apuntar_sin_accesorios(pendientes: dict, previo: dict, hoy: date) -> tuple[dict, list]:
+    """Fecha las armas S y A de las que nunca se han tenido accesorios.
+
+    No hay nada que conservar, asi que tampoco habia fecha ni aviso. Avisa UNA vez,
+    a los DIAS_SIN_RELEER: hay armas que de verdad no llevan accesorios (X52
+    RESONATOR estuvo asi 78 dias) y un correo diario seria mentira.
+    """
+    antes = previo.get("sin_accesorios") or {}
+    salida, nuevas = {}, []
+    for slug, nombre in pendientes.items():
+        apunte = dict(antes.get(slug) or {"desde": hoy.isoformat()}, name=nombre)
+        if not apunte.get("avisado") and vencido(apunte.get("desde") or "", hoy):
+            apunte["avisado"] = True
+            nuevas.append(f"{nombre} (desde el {apunte['desde']})")
+        salida[slug] = apunte
+    if not nuevas:
+        return salida, []
+    return salida, ["Armas de las que nunca he podido leer los accesorios: " + ", ".join(nuevas)
+                    + ". Puede que no lleven; se avisa una sola vez"]
+
+
+def vencido(marca: str, hoy: date) -> bool:
+    """Si han pasado DIAS_SIN_RELEER dias. De calendario y no horas: el cron corre
+    cada dia a una hora distinta y por horas el aviso podria irse al octavo dia."""
+    try:
+        return (hoy - date.fromisoformat(marca[:10])).days >= DIAS_SIN_RELEER
+    except ValueError:
+        return False
 
 
 def avisos_por_viejo(builds: dict, temporada_desde: str, hoy: date) -> list:
-    """Avisos de lo que lleva DIAS_SIN_RELEER dias o mas sin poder releerse.
-
-    Cuenta dias de calendario y no horas: el cron corre cada dia a una hora
-    distinta y por horas el aviso podria irse al octavo dia.
-    """
-    def vencido(marca: str) -> bool:
-        try:
-            return (hoy - date.fromisoformat(marca[:10])).days >= DIAS_SIN_RELEER
-        except ValueError:
-            return False
-
+    """Avisos de lo que lleva DIAS_SIN_RELEER dias o mas sin poder releerse."""
     avisos = []
     viejas = sorted((b["stale_since"][:10], b.get("name") or slug)
-                    for slug, b in builds.items() if vencido(b.get("stale_since") or ""))
+                    for slug, b in builds.items() if vencido(b.get("stale_since") or "", hoy))
     if viejas:
         # Sale en la cabecera de la web: con un modo entero caido serian decenas.
         texto = ", ".join(f"{nombre} (dato del {dia})" for dia, nombre in viejas[:5])
         if len(viejas) > 5:
             texto += f" y {len(viejas) - 5} mas"
         avisos.append(f"Accesorios que llevan {DIAS_SIN_RELEER} dias o mas sin poder releerse: {texto}")
-    if vencido(temporada_desde):
+    if vencido(temporada_desde, hoy):
         avisos.append(f"El nombre de la temporada no se puede releer desde el {temporada_desde[:10]}: "
                       "puede no ser la actual")
     return avisos
@@ -728,7 +838,10 @@ def parsear_argumentos(argv=None) -> argparse.Namespace:
                    help="donde escribir el JSON (por defecto docs/data/meta.json)")
     p.add_argument("--simular", action="store_true",
                    help="hacerlo todo pero no escribir nada en disco")
-    return p.parse_args(argv)
+    args = p.parse_args(argv)
+    if args.limite_builds < 0 or args.pausa < 0:
+        p.error("--limite-builds y --pausa no pueden ser negativos")
+    return args
 
 
 def main(argv=None) -> int:
@@ -751,7 +864,8 @@ def main(argv=None) -> int:
     try:
         previo = cargar_previo(args.salida)
     except PrevioIlegible as exc:
-        print(f"ERROR: {exc}. No se toca: recuperalo con git antes de raspar.", file=sys.stderr)
+        print(f"ERROR: {exc}. No se toca. Que hacer: README, «El meta.json guardado esta roto».",
+              file=sys.stderr)
         return 1
     modes: dict = {}
     avisos: list = []
@@ -803,18 +917,22 @@ def main(argv=None) -> int:
         print("ERROR: ningun modo se pudo raspar, no se sobrescribe el JSON", file=sys.stderr)
         return 1
 
-    if BASE_GAME != "Modern Warfare 4" and detectar_mw4(modes):
-        avisos.append(
-            "wzstats ya sirve armas de Modern Warfare 4 en Warzone: toca la fase C "
-            "del plan del 2026-09-08"
-        )
+    nuevos = juegos_nuevos(modes)
+    if nuevos:
+        avisos.append(f"wzstats ya sirve en Warzone armas de un juego nuevo ({', '.join(nuevos)}): "
+                      "hay que poner al dia el juego y los modos en el codigo")
 
     builds = dict(previo.get("builds") or {}) if args.sin_builds else {}
+    pendientes: dict = {}
     if args.sin_builds:
         print("-> accesorios: omitidos (--sin-builds), se conservan los del JSON anterior")
     else:
         frescos = {k: v for k, v in modes.items() if not v.get("stale")}
-        targets = pick_for_builds(frescos or modes, args.limite_builds)
+        candidatas = pick_for_builds(frescos or modes, 10_000)
+        targets = candidatas[:args.limite_builds]
+        if not parcial and len(candidatas) > len(targets):
+            avisos.append(f"Hay {len(candidatas)} armas en S y A y solo se leen los accesorios de "
+                          f"{len(targets)}: las demas salen sin ellos")
         # Partimos de los accesorios que ya teniamos para estas mismas armas: si
         # hoy falla la ficha de una, se queda la de ayer en vez de desaparecer.
         # Solo las de la lista de hoy, para que el JSON no crezca sin control con
@@ -845,7 +963,11 @@ def main(argv=None) -> int:
                 fallos += 1
                 aviso(f"{slug}: {exc}")
                 continue
-            if found:
+            pega = ficha_a_medias(found, (anteriores.get(slug) or {}).get("builds") or [])
+            if pega:
+                fallos += 1
+                aviso(f"{slug}: {pega}, no se usa la ficha de hoy")
+            elif found:
                 builds[slug] = {
                     "name": name,
                     "max_level": parse_max_level(page),
@@ -857,6 +979,7 @@ def main(argv=None) -> int:
                 aviso(f"{slug}: la ficha no traia ninguna build")
             time.sleep(args.pausa)
 
+        pendientes = {slug: name for slug, name in targets if slug not in builds}
         heredados = sum(1 for b in builds.values() if b.get("stale_since"))
         if heredados:
             print(f"   {heredados} armas conservan los accesorios de la actualizacion anterior")
@@ -939,6 +1062,13 @@ def main(argv=None) -> int:
         "perks": perks,
         "builds": builds,
     }
+    if args.sin_builds:
+        apuntes = previo.get("sin_accesorios") or {}
+    else:
+        apuntes, de_apuntes = apuntar_sin_accesorios(pendientes, previo, ahora.date())
+        avisos.extend(de_apuntes)
+    if apuntes:
+        payload["sin_accesorios"] = apuntes
 
     # Que la temporada sea la guardada no se nota a simple vista: se anota desde cuando.
     if not temporada:

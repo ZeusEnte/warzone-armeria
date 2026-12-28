@@ -1,6 +1,6 @@
 # Resumen de estado — Armería Warzone
 
-**Última actualización: 2026-12-28** (cuarta auditoría de Muse, sin publicar).
+**Última actualización: 2026-12-28** (cuarta auditoría de Muse, publicada).
 
 El contexto técnico detallado vive en **[CLAUDE.md](CLAUDE.md)**: arquitectura,
 formato de los datos, trampas del scraping y cómo probarlo. Este fichero es la
@@ -10,9 +10,10 @@ bitácora: en qué punto está, qué se decidió y qué viene después.
 
 ## 2026-12-28 — Reparto de la cuarta auditoría (interfaz `2026-12-28`)
 
-**Hecho y guardado en la rama `auditoria-4`, SIN PUBLICAR: espera el sí del usuario.** Para
-publicar: `git checkout main`, `git pull --rebase origin main`, `git merge --no-ff auditoria-4`,
-`git push`, y mirar que el run acaba en verde. Se deshace con `git revert -m 1` de esa fusión.
+**Publicado el 28-12-2026 con el sí del usuario** (fusión `86ba908`; se deshace con
+`git revert -m 1 86ba908`). Run #150 en verde. Comprobado: la página, `sw.js` y los datos que sirve
+la web son byte a byte los de `main`, y en un Chrome limpio sale `interfaz 2026-12-28` con armas y
+sin errores. La rama `auditoria-4` se queda en local hasta ver el primer cron con este código.
 
 Pruebas: de 126 a 222. Con el código anterior fallan 72, por el motivo que toca. Además:
 raspado real a un fichero aparte (5 modos, 680 armas, 59 con accesorios idénticos a los de
@@ -43,8 +44,12 @@ ayer, sin avisos) y la web en Chrome sin ventana, viniendo de la versión public
 | WAR-8 | No se hace: avisos automáticos de GitHub serían más correos. Mirado el 28-12-2026 en osv.dev: ninguna de las 8 dependencias tiene fallos conocidos |
 | Menores | Hechos los de pocas líneas. No: aviso rojo por republicar datos de más de 48 h (ya lo dice la web) ni límite de tiempo en `comprobar.ps1` (lo pone `revisar-todo.ps1`) |
 
-**Sin comprobar:** el workflow cambiado corriendo en GitHub (solo se ve al publicar), la app
-instalada en el móvil, y un WiFi de hotel real.
+**Sin comprobar:** el raspado con el código nuevo en GitHub (un push no raspa; lo hará el cron de
+hoy, que suele correr entre las 11:54 y las 14:58 UTC), la app instalada en el móvil, y un WiFi de
+hotel real.
+
+**Los 60 días de GitHub** se cuentan desde el último commit que no sea del bot: 28-12-2026, o sea
+**26-02-2027**. Cualquier commit de una persona lo vuelve a poner a cero.
 
 ---
 
